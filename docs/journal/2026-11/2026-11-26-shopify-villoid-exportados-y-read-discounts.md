@@ -88,6 +88,9 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
 
 ## Blockers
 - Ninguno técnico. Falta que Villoid abra la app y acepte `read_discounts`.
+  - 29/11: terminó la vigilancia de 72 h y ninguna tienda aceptó. Comprobado a mano: demo, Gladkokken, Makeup Mekka,
+    Villoid y Careless dan token 200 con los 15 permisos de antes, sin `read_discounts`; Floyd sigue en 409 `no_session`.
+    La tarjeta de Alan no está creada: falta el OK de Angelo y saber si Alan tiene acceso al admin de `vio-demo`.
 - **Mensaje a Villoid:** listo abajo; lo mandan Angelo o Michael. **En espera** (Angelo, 26/11): antes, Alan
   comprueba en prod el 27/11 lo mismo que hará Daniel, en la tienda demo (`vio-demo`, cuenta 1322, misma build y
   misma versión de la app): la pantalla del permiso, Update, la lista de exportados y que Vio lea los códigos.
