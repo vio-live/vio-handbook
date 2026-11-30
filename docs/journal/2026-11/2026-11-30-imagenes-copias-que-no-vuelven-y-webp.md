@@ -84,6 +84,11 @@ Kondomeriet × VG y por qué son bajos.
   - Informe diario de Boots: el CronJob `campaigns-report-daily` de prod salió bien el 28, 29 y 30/11
     (`checked 1, sent 1, failed 0`); borrado el respaldo local del Secret que quedaba del 26/11.
 
+- **SDK 0.44.0 en npm** (publicada por Angelo; npm la aceptó a las 13:30 UTC con un 202 y apareció en el registro
+  hacia las 13:33 UTC, `latest`). El paquete publicado lleva `imageSources`, `sizes` en la consulta y el reintento
+  `image_sizes`. Texto para Replit entregado a Angelo y guardado en el
+  [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
+
 ## Decisions
 - No se añadieron tamaños nuevos (300 y 600 px): los tres de siempre (150, 500, 1024), cada uno también en WebP.
 - La foto lleva sólo las WebP; las del formato original se deducen de `url`.
