@@ -90,6 +90,12 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
 - Ninguno técnico. Falta que Villoid abra la app y acepte `read_discounts`.
   - 29/11: terminó la vigilancia de 72 h y ninguna tienda aceptó. Comprobado a mano: demo, Gladkokken, Makeup Mekka,
     Villoid y Careless dan token 200 con los 15 permisos de antes, sin `read_discounts`; Floyd sigue en 409 `no_session`.
+- > [claude, 2026-11-30] **La espera terminó.** Alan probó KSIF4mm8 el 30/11 en la demo (18 de 19 puntos; «Cancel»
+  > no se puede repetir). Lo que encontró se arregló y está en las seis apps, mergeado:
+  > [#141](https://github.com/vio-live/vio-shopify-sync/pull/141) (el «200» tras «Update», el menú y el contador) y
+  > [#142](https://github.com/vio-live/vio-shopify-sync/pull/142) («All statuses»). Vio lee en prod los códigos de la
+  > demo con el token de la app. El mensaje a Daniel ya se puede mandar. Detalle en el
+  > [journal de la guardia](2026-11-30-seguimiento-alan.md).
 - **Mensaje a Villoid:** listo abajo; lo mandan Angelo o Michael. **En espera** (Angelo, 26/11) de que Alan pruebe en
   la demo lo que verá un cliente al abrir la app actualizada. Tarjeta [KSIF4mm8](https://trello.com/c/KSIF4mm8)
   (Dev / To do, Alan, creada el 30/11 con el OK de Angelo, «hazlo»). Angelo pidió que la tarjeta no mezcle a Villoid.
@@ -205,3 +211,13 @@ Careless `vio-sync-5`, Villoid `vio-sync-6`.
    - con Daniel, elegir el código de la campaña y hacer una compra de prueba en prod (código y uso +1 en Shopify,
      Vipps cobra el neto) y cancelarla.
 3. Si se decide, mandar a Gladkokken, Makeup Mekka y Careless el aviso del permiso nuevo (texto arriba).
+4. > [claude, 2026-11-30] **La app pública (`master` de vio-shopify-sync) tiene dos de los fallos** arreglados solo
+   > en `custom/client-app`:
+   > - el «200» al abrir la app tras un permiso nuevo y el menú que desaparece: la ruta `/` llama a
+   >   `authenticate.admin` sin `boundary` ni `clientLoader` (#141);
+   > - el 0 de exportados con catálogos grandes: `listings` sin `variants=false` (#138).
+   >
+   > Los filtros de #140 y #142 no le afectan, porque su pantalla de productos es otra. Hay que portarlos antes de la
+   > próxima versión de la app pública.
+5. > [claude, 2026-11-30] La demo (`vio-demo`, cuenta 1322) se queda con 211 productos (200 de prueba «Vio Test», sin
+   > stock) y con `read_discounts` aceptado. Si se borran o se quedan, lo decide Angelo.
