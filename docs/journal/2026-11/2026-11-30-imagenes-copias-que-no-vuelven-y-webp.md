@@ -122,6 +122,13 @@ Kondomeriet × VG y por qué son bajos.
   copia. Es escribir en prod por marca; no se ha pedido.
 
 ## Next session
+- **Nota de la guardia sobre Alan (30/11, 19:20 UTC):** la copia de imágenes por usuario se atascaba con catálogos
+  grandes. En QA, con el feed de Boots (4.002 productos), el mensaje duraba horas, el bloqueo del bus caducaba, Service
+  Bus lo reentregaba por delante de los demás y la DLQ lo devolvía a la cola; las copias de otras cuentas no empezaban.
+  Ahora va por lotes de 25: [products#74](https://github.com/vio-live/vio-products-microservice/pull/74) en QA y
+  [#75](https://github.com/vio-live/vio-products-microservice/pull/75) en prod desde las 19:19 UTC. Detalle en el
+  [journal de la guardia](2026-11-30-seguimiento-alan.md). Lo de que el job no reintenta las imágenes rotas sigue igual:
+  ahora se saltan, sin bucle.
 - 1/12, tras la corrida del feed de las 04:13 UTC: comprobar que las imágenes de Boots siguen en
   `container.vio.live` (es la prueba real del arreglo; en QA no se lanzó una importación).
 - Las copias con nombre de reloj se convierten solas: al primer cambio del feed vuelven una vez a la url del feed y

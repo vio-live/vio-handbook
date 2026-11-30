@@ -192,6 +192,18 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     `container-staging…/product-images/<40>`, y las variantes S y M de 420294 con su copia cada una (A6). Boots,
     2.768/4.002 a las 19:01.
   - **19:01 UTC, respuesta a Alan:** el fallo, el arreglo, lo comprobado y que siga con A1 a A5.
+- **19:00–19:20 UTC, products#74 comprobado en QA y llevado a prod.**
+  - QA: las cadenas desde `afterId: 0` son solo los tres mensajes de 1348 que esperaban en la cola (18:59–19:00); después,
+    ninguna más y nada por la DLQ. **Boots terminó a las 19:16 UTC**: 4.002/4.002 productos con copia, y las 4.007
+    imágenes de 1348 en `container-staging`.
+  - Prod: en las últimas 12 h no hubo ningún `consolidate-images-user`, así que hoy no estaba pasando. Pero mañana a las
+    04:13 corre Boots y, según el journal de imágenes, una parte de sus copias vuelve una vez a la URL del feed y se
+    encola una copia grande. Release [products#75](https://github.com/vio-live/vio-products-microservice/pull/75)
+    (`release/consolidacion-por-tandas` desde `master`, cherry-pick de `743dd1d`; solo los 3 archivos; el código
+    fuente queda idéntico al de `develop`). Mergeado a las 19:11 UTC (`5672bd2`); run 46492449684 en verde a las
+    19:19. Products en prod: 2/2 réplicas nuevas, Nest arrancado, procesando el bus sin errores; API 200. Para
+    volver atrás: revertir `5672bd2` en `master`.
+  - 19:21 UTC, aviso a Alan: A1 ya se puede cerrar y el arreglo está en prod.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
@@ -203,4 +215,5 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
+- 1/12, después de las 04:13 UTC: en prod, que el `consolidate-images-user` de Boots vaya por lotes (`processed:… lastId:… more:`) y termine, sin reentregas ni DLQ. La sesión de imágenes también tiene programada la comprobación de Boots.
 - Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página y el número de resultados por búsqueda que propone Alan.
