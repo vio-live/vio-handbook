@@ -126,7 +126,7 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
     la vista normal y 0 en «Exported to Vio»; «vio test 1» da 200 en la normal y 0 en la de exportados. No tiene que
     ver con #138 ni bloquea a Villoid.
   - **Arreglado en [vio-shopify-sync#140](https://github.com/vio-live/vio-shopify-sync/pull/140)** (Angelo,
-    «arréglalo»; abierto, sin mergear ni desplegar). Al arreglarlo apareció cómo busca Shopify de verdad (sonda de
+    «arréglalo»). Al arreglarlo apareció cómo busca Shopify de verdad (sonda de
     24 búsquedas en la demo): por **palabras que empiezan por** lo escrito («board» no encuentra «Snowboard», «o» da
     2 y no 215; el `*` inicial de `title:*…*` no hace nada), y en `title:*a b*` **solo la primera palabra se limita
     al título**: las demás buscan en todos los campos, por eso «vio test 1» daba 200. El PR pone `title:` en cada
@@ -135,8 +135,17 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
     por palabra, Shopify coincide al 100 % con esa regla; en 28 combinaciones de búsqueda × estado, «Exported to
     Vio» y «Not exported» son exactamente lo de «All products» exportado y sin exportar. vitest 258/258, `tsc`
     limpio.
-  - A la tarjeta de Alan se le añadió la lista «3. Filtros» (8 puntos, con los números de la demo); los dos de
-    búsqueda de varias palabras necesitan #140 desplegado.
+  - **#140 desplegado y mergeado** (Angelo, «despliégalo y mergea tú», otra excepción puntual a ADR-0001):
+    - desplegada la punta del PR, `3e98d99` = `custom/client-app` (`1fd057c`) + el arreglo, con vitest 258/258;
+    - deploys: `vio-sync-demo-b895jasot`, `vio-sync-gladkokken-4kslmvd6h`, `vio-sync-makeupmekka-p5203oc83`,
+      `vio-sync-client-ei8pysj8i`, `vio-sync-careless-601rwnwuu`, `vio-sync-floyd-dpbj7vsc0`. Los seis dominios
+      apuntan a ellos, `healthz` da ok y en los logs de los 15 minutos siguientes no hay errores;
+    - para volver atrás: los deploys de #138 (`…-ofpc7us87`, `…-6w01ffwg0`, `…-e2bxval3b`, `…-3aws1fw9s`,
+      `…-6gbi1d9yk`, `…-ds4u8r1j1`);
+    - mergeado a las 11:18 UTC con los 14 checks de CI en verde (merge commit `d671672`). `custom/client-app` queda
+      idéntica a lo desplegado.
+  - A la tarjeta de Alan se le añadió la lista «3. Filtros» (8 puntos, con los números de la demo), y quedó anotado
+    que #140 ya está desplegado.
   - La tarjeta quedó en dos listas: «Al abrir la app» (pantalla, Cancel, Update, no lo vuelve a pedir) y «Dentro de
     la app» (211 en «Exported to Vio» y en «Connection & log», nunca 0 al recargar).
   - Los productos de prueba se quedan en la tienda y en Vio prod hasta que Angelo decida.
