@@ -229,6 +229,31 @@ Lo hace quien lleva el SDK / los bloques de Vev. Los SDKs de iOS y Kotlin ya man
 **Bloques de Vev:** si llaman a la config o a GraphQL por su cuenta (no a través del SDK), mismo cambio.
 Si usan el SDK, basta con subir de versión cuando se publique.
 
+## [miguel, 2026-11-30 11:50 UTC] Sigue sin hacer — riesgo encontrado antes de tocar nada
+
+Comprobado hoy: los 4 registros (`api.vio.live`, `graph-ql.vio.live`, `api-staging.vio.live`,
+`graph-ql-staging.vio.live`) siguen en **DNS-only**, y no existe ninguna de las 3 Cache Rules ni la
+regla WAF del §2 — nadie empezó esto desde el 18/11.
+
+**Por qué no lo hago sin confirmar:** el §2.0 pide SSL/TLS → **Full (strict)**, y ese ajuste es de
+**zona entera** (`vio.live`), no por host. Hoy la zona está en **Full** (no strict) y hay otros
+hosts **proxied** que no son estos 4: `staging.vio.live` y `ws-dev.vio.live` van directos a IPs de
+Azure (20.251.107.235 / 20.251.70.230) sin pasar por túnel; no he podido confirmar desde aquí si su
+certificado es de una CA pública (cert-manager/Let's Encrypt) o autofirmado — las dos pruebas con
+`openssl s_client` a esas IPs no respondieron. Si alguno no tiene cert de CA pública válido, pasar
+la zona a Full Strict les rompe TLS entero, no solo cachea mejor estos 4 hosts. El resto de hosts
+proxied son túneles de Cloudflare o Vercel/blob, que no les afecta el modo SSL de origen.
+
+**Alternativa más segura, sin tocar el ajuste de zona:** una Configuration Rule (Rules → Configuration
+Rules) que fije SSL/TLS a Full Strict **solo** para `http.host in {"api.vio.live" "graph-ql.vio.live"
+"api-staging.vio.live" "graph-ql-staging.vio.live"}`, dejando el resto de la zona como está. Las
+Cache Rules y la regla WAF del §2.1/§2.0.3 no tienen este problema (ya van filtradas por host).
+
+**Pendiente de decidir (le escribo a Angelo):** si seguimos con la Configuration Rule en vez del
+modo de zona, para no arriesgar `staging.vio.live`/`ws-dev.vio.live` sin confirmarlo primero.
+La campaña de Kondomeriet termina hoy (30/11); si Angelo no contesta a tiempo, el origen ya manda
+`s-maxage` desde el 18/11 así que solo se pierde la ganancia de latencia del borde, nada se rompe.
+
 ## 6. Notas
 
 - La key en la URL aparece en logs de acceso (Cloudflare, istio). Las dos keys ya son públicas (la de la
