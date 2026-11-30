@@ -117,6 +117,22 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     8791, porque el 8765 lo ocupa un `http.server` de otra sesión del 25/11. Se borró al acabar.
   - **14:18 UTC, respuesta a Alan:** el arreglo, cómo volver a probarlo (punto nuevo en la lista 3), la aclaración de
     las búsquedas y que le queda la lista 4.
+- **#142 desplegado en las cinco apps de clientes y mergeado** (Angelo: «despliégalo en todas, mergea tú y le
+  avisas»):
+  - desplegado `3053bbd` = `custom/client-app` (`a528ea4`) más el arreglo, con vitest 270/270, entre las 14:26 y las
+    14:27 UTC. Deploys: `vio-sync-gladkokken-gjp9r29p1`, `vio-sync-makeupmekka-jmc7601f2`,
+    `vio-sync-client-3r88r4gaf`, `vio-sync-careless-8xn26zoic`, `vio-sync-floyd-8d43dde5j`; la demo ya tenía
+    `vio-sync-demo-9q9a5hivb`;
+  - en las seis, `healthz` da ok y el bundle del home lleva `="all"`. En los logs de los 10 minutos siguientes, ningún
+    error;
+  - para volver atrás: los deploys de #141 (`…-i3ae8qp0g`, `…-dkmyb59mh`, `…-4jxsanuh3`, `…-95vqachfj`,
+    `…-h456cemi3`; demo `…-r0egenpd6`);
+  - mergeado a las 14:28 UTC (merge commit `bb53890`), con los 14 checks en verde. `custom/client-app` es idéntica a
+    lo desplegado.
+- **14:26 UTC, Alan valida #142 en la demo** («Ahora sí»; él lo tildó). Propone enseñar el número de productos que
+  encuentra cada búsqueda o filtro, porque comprobar la lista 3 página a página fue tedioso.
+- **14:29 UTC, aviso a Alan:** #142 en todas las apps y mergeado; sus propuestas, apuntadas para Angelo; le queda la
+  lista 4.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
@@ -128,4 +144,4 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
-- Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página que propone Alan.
+- Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página y el número de resultados por búsqueda que propone Alan.
