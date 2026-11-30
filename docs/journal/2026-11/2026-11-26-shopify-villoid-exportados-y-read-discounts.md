@@ -98,11 +98,22 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
   - **Simular el fallo de Villoid:** con los 11 productos de la demo no sale nunca. Medido el 30/11 en prod con la
     llamada de antes (`/api/listings?page=0&size=1000`, con variantes): demo 0,4 s; Villoid **12,05 s** (166
     productos), por encima del corte de 10 s; con `variants=false`, 1,7 s.
-  - Por eso la tarjeta lleva un CSV adjunto con 200 productos × 6 variantes (1.200 variantes, vendor «Vio Test»,
-    etiqueta `vio-test-katalog`, plantilla oficial de Shopify). Alan lo importa en el admin, acepta el permiso, los
-    exporta desde la app y Claude mide en prod la llamada de antes (debe pasar de 10 s) y la de ahora. Después,
-    «Exported to Vio» y «Connection & log» tienen que enseñar 211. El tamaño es una estimación (~13 ms por variante
-    en Villoid; los de la demo están en USD); si no pasa de 10 s, se añaden más.
+  - **Preparado por Claude el 30/11** (Angelo: «osea preparar», «impórtalos tú»), para que Alan solo haga lo que hará
+    un cliente (abrir la app, el permiso y ver sus productos):
+    - CSV de 200 productos × 6 variantes (plantilla oficial de Shopify; vendor «Vio Test», etiqueta
+      `vio-test-katalog`) importado en el admin de `vio-demo` desde el Chrome de Angelo, sin publicar en todos los
+      canales (solo Online Store). El campo de archivo de Shopify vive en un shadow DOM que las herramientas del
+      navegador no alcanzan: el CSV se generó dentro de la página y se cargó con `DataTransfer`. El stock quedó en 0
+      (la plantilla nueva no lo aplicó en una tienda con varias ubicaciones); da igual para la lista.
+    - Comprobado por la Admin API (token de la app demo): 200 productos, 1.200 variantes.
+    - Exportados a Vio con la misma llamada que «Export selected» (`POST /api/products/shopify-sqs {ids}` con la
+      key de 1322), en 10 tandas de 20: las 10 dieron 200. Vio tardó ~8 min en importarlos; las tandas 7 y 8
+      llegaron las últimas, y por un momento pareció que se habían perdido. Resultado: 211 productos de 1322 en Vio.
+    - **Fallo reproducido**: `/api/listings` de 1322 con variantes, 15,0 y 15,4 s (211 productos, 1.211
+      variantes, 1,66 MB); sin variantes, 1,6 y 2,3 s.
+    - La demo sigue sin aceptar `read_discounts`.
+  - La tarjeta quedó en dos listas: «Al abrir la app» (pantalla, Cancel, Update, no lo vuelve a pedir) y «Dentro de
+    la app» (211 en «Exported to Vio» y en «Connection & log», nunca 0 al recargar).
   - Los productos de prueba se quedan en la tienda y en Vio prod hasta que Angelo decida.
   - Fuera de la tarjeta: los códigos (el cliente no los ve en la app) y la compra con código en prod, que se hace con
     Villoid cuando acepten (comprar con código ya está probado en QA, #490 33/33).
