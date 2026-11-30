@@ -45,12 +45,32 @@ Kondomeriet × VG y por qué son bajos.
   - Comprobado en QA: el gateway devuelve `sizes` para las imágenes nuestras y null para las de fuera; la consulta
     vieja sigue igual; las cuatro urls responden 200; pasada de la foto `surfaces=10 written=80 failed=0` con
     `sizes` en los ficheros.
-- **Release a prod preparada, sin mergear:** ramas `release/imagenes-reescaladas` con sólo el commit de hoy sobre
-  la rama de prod: products [#73](https://github.com/vio-live/vio-products-microservice/pull/73), base-api
-  [#76](https://github.com/vio-live/vio-base-api/pull/76), api
-  [#83](https://github.com/vio-live/vio-api-microservice/pull/83), graphql
-  [#50](https://github.com/vio-live/graphql/pull/50), campaigns
-  [#58](https://github.com/vio-live/vio-campaigns-microservice/pull/58).
+- **Prod, hecho el 30/11 con las tres frases de Angelo** (desplegar, backfill de WebP, copiar las imágenes de
+  Boots), en este orden. Ramas `release/imagenes-reescaladas` con sólo el commit de hoy sobre la rama de prod:
+  - 12:36–12:43 UTC: products [#73](https://github.com/vio-live/vio-products-microservice/pull/73) y base-api
+    [#76](https://github.com/vio-live/vio-base-api/pull/76).
+  - 12:46 UTC: copiadas las imágenes de los 17 productos del artículo de Boots
+    (`GET http://products/images/consolidate/:productId` desde el pod de users, 15 s); después el job del usuario
+    1308 (`/images/consolidate/by-user/1308`): a las 13:13 UTC las 4.425 imágenes de Boots están en
+    `container.vio.live`, ninguna en `boots.no`.
+  - 12:44–12:59 UTC: backfill en pod propio (imagen de base-api por digest), 18.092 imágenes, 54.276 WebP creadas,
+    0 copias, 0 fallos; muestra de 60 comprobada dentro del cluster.
+  - 13:00–13:06 UTC: api [#83](https://github.com/vio-live/vio-api-microservice/pull/83) y graphql
+    [#50](https://github.com/vio-live/graphql/pull/50). El gateway de prod devuelve `sizes` (canal de Boots: 18
+    productos, 18 con `sizes`; la consulta vieja, igual).
+  - 13:08–13:12 UTC: campaigns [#58](https://github.com/vio-live/vio-campaigns-microservice/pull/58). Pasada de las
+    13:13 UTC: `surfaces=2 written=16 failed=0`; la foto de Aller lleva `sizes` en 356 imágenes y null en 246 (las
+    que siguen en los hosts de las tiendas); pesa 57,6 KB en la red (antes 50,9).
+  - Artículo de Boots en la web real, 13:12 UTC: 26 tarjetas, las 26 desde `container.vio.live` (`…medium.jpg`).
+    Los 17 `medium.jpg` suman 690 KB y los 17 `medium.webp` 269 KB; antes, 4,8 MB.
+- **SDK web 0.44.0, en `main` sin publicar** ([#180](https://github.com/vio-live/vio-web-sdk/pull/180), release
+  [#181](https://github.com/vio-live/vio-web-sdk/pull/181)): `imageSources(image, role)` y `primaryImage(product)`;
+  `<vio-product image-srcset image-sizes>`; el carrusel, el reel y la ficha cargan la variante WebP de su sitio;
+  la consulta de productos pide `images { sizes }`. Comprobado en el navegador contra QA con la página de ejemplo:
+  tarjetas y ficha con `srcset` y cargando `.webp`. Copia lista para publicar en
+  `~/vio-commerce/worktrees/sdk-publish-0440` (en `main`, `43ea4b4`).
+- **Tarjeta para Alan:** [S8MLhT5c](https://trello.com/c/S8MLhT5c), en To do, 32 puntos en seis bloques (feed,
+  Shopify y Woo, WebP, API, SDK, prod sólo mirar).
 
 ## Decisions
 - No se añadieron tamaños nuevos (300 y 600 px): los tres de siempre (150, 500, 1024), cada uno también en WebP.
@@ -61,15 +81,18 @@ Kondomeriet × VG y por qué son bajos.
   los datos.
 
 ## Blockers
-- Prod: faltan las frases de Angelo para desplegar, para el backfill de WebP y para volver a copiar las imágenes de
-  Boots (usuario 1308).
-- La SDK web y Replit todavía no usan `sizes`: hasta entonces la ganancia en prod es que las imágenes vuelven a
-  nuestro almacenamiento (Replit ya pide la de 500 px).
+- La SDK 0.44.0 la publica Angelo; después Replit tiene que usar `imageSources` en sus tarjetas (texto en el
+  [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md)). Hasta entonces Replit carga `…medium.jpg`.
+- 246 imágenes de la foto de Aller siguen en los hosts de las tiendas (Faves, QKC, Shopify): nadie ha lanzado su
+  copia. Es escribir en prod por marca; no se ha pedido.
 
 ## Next session
-- Prod, en orden: products y base-api → backfill → api → graphql → campaigns → copiar las imágenes de Boots.
+- 1/12, tras la corrida del feed de las 04:13 UTC: comprobar que las imágenes de Boots siguen en
+  `container.vio.live` (es la prueba real del arreglo; en QA no se lanzó una importación).
 - Las copias con nombre de reloj se convierten solas: al primer cambio del feed vuelven una vez a la url del feed y
   el job encolado las copia con el nombre nuevo.
-- SDK: usar `sizes` en tarjetas, ficha y carrito (`srcset` con 500 y 1024).
+- Publicar la SDK 0.44.0 (Angelo) y pasar el texto a Replit; medir el artículo de Boots con Lighthouse.
+- Decidir si se copian las imágenes de las demás marcas.
+- Miniaturas del carrito y del checkout: siguen cargando la imagen grande.
 - Kondomeriet: subir el carrusel, cambiar el primer producto, botón de Vipps fijo en la ficha, pintar nombre y foto
   en el HTML publicado.
