@@ -204,6 +204,8 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     19:19. Products en prod: 2/2 réplicas nuevas, Nest arrancado, procesando el bus sin errores; API 200. Para
     volver atrás: revertir `5672bd2` en `master`.
   - 19:21 UTC, aviso a Alan: A1 ya se puede cerrar y el arreglo está en prod.
+- **19:27 UTC:** Alan tilda el A1 de S8MLhT5c. Prod a las 19:47: products sin errores propios del cambio; un
+  `addShippingOrReturnPrevious … 503` puntual en la importación Shopify del producto 421187 (19:40), ajeno a #75.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
