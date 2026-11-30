@@ -206,6 +206,10 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   - 19:21 UTC, aviso a Alan: A1 ya se puede cerrar y el arreglo está en prod.
 - **19:27 UTC:** Alan tilda el A1 de S8MLhT5c. Prod a las 19:47: products sin errores propios del cambio; un
   `addShippingOrReturnPrevious … 503` puntual en la importación Shopify del producto 421187 (19:40), ajeno a #75.
+- **20:08–20:10 UTC, Alan cierra la lista A de S8MLhT5c** (A2–A6, con capturas). Verificado en la base de QA y en
+  su feed (`containerqasc…/vio-qa-feed-imagenes.xml`): 420291 a 1000.00 con la misma copia (`7053a012…e15f270d.jpg`);
+  420292 con la imagen nueva copiada; 420293 con la primera copia intacta (`86708d40…`) y la segunda copiada aparte
+  (`8b346695…`); 420294 con S y M copiadas. 20:20 UTC, confirmación a Alan; le quedan B–F.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
