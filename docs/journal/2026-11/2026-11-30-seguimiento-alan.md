@@ -119,9 +119,12 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     las búsquedas y que le queda la lista 4.
 
 ## Decisions
+- **Angelo, 14:28 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
+  reporte Alan hoy se despliegan en las seis apps y se mergean sin volver a preguntar, y se le avisa en la tarjeta.
+  Antes, para #141 y #142, lo pidió explícitamente («despliégalo en todas, mergea tú y le avisas»). Vale solo para
+  hoy, 30/11.
 
 ## Blockers
-- **#142 en las apps de clientes:** necesita el OK de Angelo para desplegar en las cinco y mergear.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
