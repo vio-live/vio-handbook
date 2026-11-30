@@ -165,6 +165,9 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     420200/420201), y un feed pequeño adjunto (`vio-qa-feed-imagenes.xml`, 5 entradas, una por punto de la lista A,
     dos de ellas variantes) para subir como Gist secreto. Le aviso de que lo que importe antes de las 18:20 puede
     esperar en la cola.
+- **17:42 UTC, la copia de Boots en QA se frena:** de 418010 (17:05) a 418392 (17:42), unos 10 productos/min frente a
+  28 antes. Estimación corregida a Alan en la tarjeta: acaba hacia las 21:00 UTC, no a las 18:20. Alan sin actividad
+  en Trello desde las 16:46 UTC.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
@@ -176,4 +179,5 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
+- 1/12: comprobar en QA que los 4.002 productos de la cuenta 1348 tienen todas sus imágenes en `container-staging` (la copia debía acabar hacia las 21:00 UTC del 30/11).
 - Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página y el número de resultados por búsqueda que propone Alan.
