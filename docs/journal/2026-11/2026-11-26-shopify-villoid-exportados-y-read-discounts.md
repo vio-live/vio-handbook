@@ -124,8 +124,19 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
     `\ : * " ( )` del texto buscado pero no del título. El mismo texto da resultados distintos según el filtro:
     «Collection Snowboard: Liquid» (el título exacto de un producto exportado) o «collection liquid» encuentran 1 en
     la vista normal y 0 en «Exported to Vio»; «vio test 1» da 200 en la normal y 0 en la de exportados. No tiene que
-    ver con #138 ni bloquea a Villoid. Arreglo propuesto, sin hacer: que `pageExported` normalice el título igual y
-    busque por palabras.
+    ver con #138 ni bloquea a Villoid.
+  - **Arreglado en [vio-shopify-sync#140](https://github.com/vio-live/vio-shopify-sync/pull/140)** (Angelo,
+    «arréglalo»; abierto, sin mergear ni desplegar). Al arreglarlo apareció cómo busca Shopify de verdad (sonda de
+    24 búsquedas en la demo): por **palabras que empiezan por** lo escrito («board» no encuentra «Snowboard», «o» da
+    2 y no 215; el `*` inicial de `title:*…*` no hace nada), y en `title:*a b*` **solo la primera palabra se limita
+    al título**: las demás buscan en todos los campos, por eso «vio test 1» daba 200. El PR pone `title:` en cada
+    palabra (`shopifyTitleQuery`) y hace que `pageExported` corte el título en palabras como Shopify y exija que
+    cada palabra buscada sea el principio de alguna (`searchWords`). Comprobado con datos de la demo: con `title:`
+    por palabra, Shopify coincide al 100 % con esa regla; en 28 combinaciones de búsqueda × estado, «Exported to
+    Vio» y «Not exported» son exactamente lo de «All products» exportado y sin exportar. vitest 258/258, `tsc`
+    limpio.
+  - A la tarjeta de Alan se le añadió la lista «3. Filtros» (8 puntos, con los números de la demo); los dos de
+    búsqueda de varias palabras necesitan #140 desplegado.
   - La tarjeta quedó en dos listas: «Al abrir la app» (pantalla, Cancel, Update, no lo vuelve a pedir) y «Dentro de
     la app» (211 en «Exported to Vio» y en «Connection & log», nunca 0 al recargar).
   - Los productos de prueba se quedan en la tienda y en Vio prod hasta que Angelo decida.
