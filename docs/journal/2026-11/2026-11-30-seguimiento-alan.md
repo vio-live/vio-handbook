@@ -52,6 +52,28 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     tienen los clientes.
 - **12:58 UTC, respuesta a Alan en la tarjeta:** qué era, el arreglo y que no puede repetir «Update» ni «Cancel» en
   la demo (Shopify solo enseña la pantalla una vez por tienda). Le pedí seguir con las listas 2, 3 y 4.
+- **13:10–13:27 UTC, Alan en las listas 2 y 3:** unas 40 cargas de la lista y 4 de «Connection & log», sin errores.
+  A las 13:15 hubo un `GET /auth/login` suelto, sin carga que lleve a él; 36 s después volvió a entrar bien desde el
+  admin. Anotado por si se repite.
+- **13:29 UTC, reporte de la lista 2:** 211 en «Exported to Vio» (todas las páginas) y en «Connection & log»,
+  también al recargar (tildado por él). Dos observaciones:
+  1. **Desde «Connection & log», pulsar «Vio Sync» en el menú del admin quitaba el menú de la app** (Home,
+     Connection & log) hasta recargar. La captura enseña la portada pública «Vio Sync for Shopify». Causa: App
+     Bridge navega *dentro* de la app a `/`, sin `shop`, y el loader del índice devuelve la portada, que está fuera
+     del layout de `app.tsx` (sin `s-app-nav`). No hay petición de documento a esa hora; las otras veces que pulsó
+     el nombre se recargó la página entera, con `shop`, y funcionó. Arreglo: `clientLoader` en el índice, que dentro
+     del iframe va a `/app`. Descartado `rel="home"`: según los tipos de App Bridge, oculta «Home» del menú.
+  2. **«N selected · Products» se quedaba en 20**: contaba la selección de otras páginas, pero Export/Remove solo
+     actúan sobre la visible y «Select all» la reemplaza. Arreglo: la selección se limpia al cambiar de página o de
+     filtro.
+  - Los dos van en #141, segundo commit `2925c2c`. Los tres tests nuevos fallan sin el cambio; vitest 265/265.
+  - Desplegado solo en `vio-sync-demo` a las 13:34 UTC (`vio-sync-demo-r0egenpd6`). Comprobado en el bundle
+    desplegado: el módulo de `/` lleva `if(window.top!==window.self)throw r("/app")`.
+  - Ojo: el `rm -rf .vercel` de los despliegues borra `.vercel/react-router-build-result.json`, que está versionado
+    (lo subió `698bc77`). Lo restauré antes de commitear. Los despliegues no dependen de él, porque Vercel lo
+    regenera al compilar.
+- **13:34 UTC, respuesta a Alan en la tarjeta:** qué era cada cosa, cómo volver a probarla y que siga con las listas 3
+  y 4.
 
 ## Decisions
 
