@@ -325,6 +325,22 @@ de 1024x1024.
 | `vio-api-microservice` `transform/image-size-url.ts` | `sizedImageUrl`: imágenes bajo `${AZURE_STORAGE_URL_REACHU}/${AZURE_BUCKET}/` en `product-images/` o `products/`, jpg/jpeg/png/webp y sin query → URL directa de la variante (y el original para `full`). Todo lo demás (Shopify, otras carpetas, gif/svg, URLs con query, o si falta una de las dos env) sigue con `?size=`. |
 | Resizer de base-api + regla de Cloudflare | Siguen igual, para las URLs viejas con `?size=` (cachés, clientes antiguos). No hace falta tocar Cloudflare. |
 
+**Desde 2026-11-30: gemelas WebP, copias con nombre fijo y `sizes`.**
+
+- Cada variante se escribe también en WebP: `<base><size>.webp` (calidad 80). Un original `.webp` tiene tres
+  variantes, no seis. El backfill de siempre, sin `--overwrite`, escribe las gemelas que falten.
+- La copia de una imagen de fuera (`centralizedImages`) se llama `product-images/<sha1(url de origen)>.jpg`, no
+  `<Date.now()>.jpg`. Así la url del feed y su copia se reconocen como la misma imagen (`storedImageUrl`): la
+  huella del feed no ve un cambio, `replaceFeedImages` no devuelve la imagen a la tienda y una copia completa no
+  se vuelve a bajar. Antes, cada cambio del feed mandaba las imágenes copiadas de vuelta al host de la tienda y
+  sólo se volvían a copiar si la corrida creaba un producto (Boots, prod 30/11: 2.562 imágenes en `boots.no`).
+- La corrida del feed encola `consolidate-images-user` cuando crea un producto **o** deja una imagen fuera de
+  nuestro almacenamiento.
+- `images[].sizes` (api) / `Image.sizes` (gateway): las seis urls de una imagen nuestra, null para una de fuera.
+  La foto del CDN lleva las tres WebP.
+- Orden en cada entorno: products y base-api → backfill → api → graphql → campaigns. campaigns pide el campo: con
+  un gateway viejo su consulta entera falla y la foto no se rehace.
+
 **Orden obligatorio en cada entorno:** base-api (y products) desplegados → backfill → api. Si
 el API publica la URL directa antes de que exista la variante, la tienda ve una imagen rota y
 **Cloudflare cachea el 404** unos minutos. Por lo mismo: **nunca hacer HEAD/GET a una variante
