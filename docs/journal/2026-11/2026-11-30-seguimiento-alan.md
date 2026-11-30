@@ -147,6 +147,10 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   - Tildada la lista 4, con la salida en la tarjeta.
 - **Estado de KSIF4mm8:** 1) 3/4 (falta «Cancel», que ya no se puede repetir en la demo), 2) 3/3, 3) 9/9, 4) 3/3.
   Cómo se cierra lo decide Angelo.
+- **15:12 UTC, Alan pasa a [S8MLhT5c](https://trello.com/c/S8MLhT5c)** (imágenes de producto: copias que no
+  vuelven a la tienda, WebP y tamaños; 32 puntos en QA y, en prod, solo mirar). La creó la sesión de imágenes de hoy
+  ([journal](2026-11-30-imagenes-copias-que-no-vuelven-y-webp.md)). La guardia sigue sus reportes ahí también;
+  antes de tocar nada de imágenes, mirar ese journal por si esa sesión ya está en ello.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
