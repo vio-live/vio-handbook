@@ -213,6 +213,12 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - **20:55 y 21:06 UTC, lista B de S8MLhT5c (Woo y Shopify):** Alan tilda B1–B3. Verificado en QA: Shopify 420296
   (cuenta 1340, editado a las 21:05, 1 imagen nuestra y sin duplicar) y Woo 420295 (cuenta 1331, `WOOCOMMERCE`,
   editado a las 20:53, 2 imágenes nuestras y distintas). 21:19 UTC, confirmación a Alan; le queda B4.
+- **21:48–22:14 UTC, S8MLhT5c:** Alan tilda B4, C1, C2 y C4 con capturas.
+  - **B4 no cubre lo que pide:** probó páginas de Vev y GraphQL (Vio lee las imágenes copiadas), pero B4 es publicar
+    desde Vio hacia la tienda y ver que la imagen llega. Lo dejé tildado como él lo marcó, con la nota, y se lo pedí
+    para mañana.
+  - C1, C2 y C4 van por su palabra y sus capturas; no los verifiqué en la base.
+  - 22:16 UTC: cola para mañana en la tarjeta (B4, C3, D, F; E espera a la SDK 0.44.0).
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
