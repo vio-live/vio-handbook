@@ -88,6 +88,14 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     idéntica a lo desplegado. Esta vez no se borró el archivo versionado de `.vercel`: solo se quitan `project.json`
     y `README.txt` entre enlaces;
   - 13:40 UTC: aviso a Alan en la tarjeta.
+- **13:42 UTC, Alan valida los dos arreglos** (el menú y el contador funcionan bien). Pregunta si hay forma de
+  exportar todo de una vez o si con muchos productos hay que ir página a página.
+  - **13:44 UTC, respuesta:** hoy sí, de 20 en 20. Lo más rápido: «Not exported» → «Select all» → «Export selected» →
+    «Next» y repetir. Primero escribí que los 20 siguientes entraban en la misma página; lo corregí en el mismo
+    comentario: la app marca los exportados al momento, pero Vio tarda unos segundos por producto en importarlos y,
+    al recargar antes, vuelven a salir un rato como no exportados.
+  - **Para Angelo (producto):** exportar todo lo filtrado de una vez, o por colección. Villoid tiene más de 10.000
+    productos en Shopify y para exportar 136 hizo unas 30 tandas. La acción del servidor ya acepta hasta 1.000 ids.
 
 ## Decisions
 
@@ -95,3 +103,4 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
+- Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync.
