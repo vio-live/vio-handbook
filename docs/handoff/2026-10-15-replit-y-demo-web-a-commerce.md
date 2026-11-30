@@ -822,7 +822,7 @@ cards are in the HTML the server sends, in their place in the article, and React
 
 ## Tamaños de imagen en las tarjetas de Replit (30/11) — texto para el agente de Replit
 
-> [claude, 2026-11-30] Para pasar **después** de que Angelo publique la SDK 0.44.0. Contexto en el
+> [claude, 2026-11-30] SDK 0.44.0 publicada por Angelo el 30/11 (npm la aceptó a las 13:30 UTC). Contexto en el
 > [journal del 30/11](../journal/2026-11/2026-11-30-imagenes-copias-que-no-vuelven-y-webp.md).
 
 ```text
@@ -830,7 +830,7 @@ Product images: load the size variant, as WebP (SDK 0.44.0)
 
 Commerce now gives, for every product image kept in its own storage, WebP variants of 150, 500 and 1024 px:
 image.sizes { thumbnail_webp, medium_webp, large_webp }. It is null for an image that is still on the merchant's
-host. The SDK has a function that says which file to load for each place.
+host. The SDK has a function that says which file to load for each place. This goes straight to the live site.
 
 1. Bump @vio-live/web-sdk to 0.44.0.
 
@@ -839,23 +839,30 @@ host. The SDK has a function that says which file to load for each place.
      import { imageSources, primaryImage } from '@vio-live/web-sdk'
      const s = imageSources(primaryImage(product), 'card')   // { src, srcset?, sizes? } or undefined
 
-   Write the <img> with sizes, srcset and src in that order, and leave sizes and srcset out when they are
+   Write the <img> with sizes, srcset and src, in that order, and leave sizes and srcset out when they are
    undefined (then src is the only file there is). Keep your loading rule as it is: eager for the cards on
    screen, lazy for the rest. No fetchpriority, no preload.
 
    The function is pure and has no DOM: use the same call in the server render and in the client, so both
    write the same attributes.
 
-3. Nothing else changes: product detail, cart and checkout are the SDK's own and already do this in 0.44.0.
+3. If you add to the cart with Vio.cart.addManual(...), also pass imageSizes: image.sizes (the same image whose
+   url you pass as imageUrl). With Vio.cart.addProduct(...) there is nothing to do. The cart and the checkout
+   then load a 150 px thumbnail instead of the 1024 px file. Do not change imageUrl.
 
-4. Rollback target: the build that is live now. Roll back only if a check below fails.
+4. Nothing else changes: product detail, cart and checkout are the SDK's own and already do this in 0.44.0.
 
-5. Checks on the live Boots article, with ?vio_internal=1:
+5. Rollback target: the build that is live now. Roll back only if a check below fails, never on speed numbers
+   alone.
+
+6. Checks on the live Boots article, with ?vio_internal=1:
    - every card image is …medium.webp or …large.webp from container.vio.live; none is a .jpg or from boots.no;
+   - the server HTML and the mounted page have the same src, srcset and sizes on each card image;
    - 26 cards once, CLS under 0.05 at mount, one impression per block, an early click opens the right detail;
    - the detail's main image is …large.webp (…medium.webp on a phone) and its thumbnails …thumbnail.webp;
+   - the cart line's thumbnail is …thumbnail.webp or …medium.webp;
    - cart and Kustom checkout open. Do not press «Betal ordren».
 
-6. Speed is judged on paint only: Lighthouse FCP and filmstrip with devtools throttling, as agreed on 27/11.
+7. Speed is judged on paint only: Lighthouse FCP and filmstrip with devtools throttling, as agreed on 27/11.
+   Report those numbers for the build before and after.
 ```
-
