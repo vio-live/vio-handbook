@@ -168,6 +168,30 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - **17:42 UTC, la copia de Boots en QA se frena:** de 418010 (17:05) a 418392 (17:42), unos 10 productos/min frente a
   28 antes. Estimación corregida a Alan en la tarjeta: acaba hacia las 21:00 UTC, no a las 18:20. Alan sin actividad
   en Trello desde las 16:46 UTC.
+- **18:34 UTC, S8MLhT5c, punto A1:** Alan importa el feed pequeño (subido a
+  `containerqasc.blob.core.windows.net/public/vio-qa-feed-imagenes.xml`, cuenta **1349**, 18:00 UTC, productos
+  420291–420294) y las imágenes siguen en boots.no.
+  - **Esta vez sí era un fallo.** El `consolidate-images-user` de 1349 se encoló (`queueImageConsolidation`) y no
+    había empezado una hora después. El de 1348 (Boots) se reentregaba de dos en dos cada ~14 minutos desde las
+    16:05. Causas, leídas en `product.busConsumer.service.ts` de `develop`:
+    1. `receiver.subscribe` con las opciones por defecto, así que el bloqueo solo se renueva ~5 minutos, y la copia
+       de una cuenta entera iba en un solo mensaje durante horas. El bloqueo caducaba y el mensaje volvía con su
+       número de orden, por delante de los nuevos.
+    2. El manejador de la DLQ devuelve a la cola todo lo que le llega (17:34 y 17:48), así que el bucle no acaba.
+    3. Varias vueltas a la vez sobre 1348 explican que la copia bajara de ~28 a ~9 productos/min.
+  - **Arreglo:** [products#74](https://github.com/vio-live/vio-products-microservice/pull/74)
+    (`fix/consolidacion-por-tandas`, `743dd1d`, merge `9cbac12`). `imagesConsolidateByUserBatch` copia lotes de 25
+    en orden de id desde `afterId` y el consumidor encola el siguiente al final de la cola. Desaparece el reencolado
+    por `someError`, que nunca se disparaba. `imagesConsolidateByUser` (el endpoint HTTP) no cambia; el manejador de
+    la DLQ, tampoco. Tests: `images-consolidate-batch.spec.ts`, 4, que fallan sin el cambio. Se corrieron en local
+    con ts-jest sin diagnósticos y sin el setup de base de datos, porque el `node_modules` local no tiene `sharp`.
+    tsc: 0 errores en los archivos tocados.
+  - **Desplegado en QA** (merge a `develop`, run 46489082513, 18:52–18:59 UTC; pod nuevo a las 18:57). En el primer
+    minuto: 1349, 8 productos en 12 s y fin de la cadena; **1299 (Kondomeriet), 11 productos que también estaban
+    atascados**; 1348, lotes de 25 en ~9 s. En la base: los 4 productos de Alan con imagen
+    `container-staging…/product-images/<40>`, y las variantes S y M de 420294 con su copia cada una (A6). Boots,
+    2.768/4.002 a las 19:01.
+  - **19:01 UTC, respuesta a Alan:** el fallo, el arreglo, lo comprobado y que siga con A1 a A5.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
@@ -179,5 +203,4 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
-- 1/12: comprobar en QA que los 4.002 productos de la cuenta 1348 tienen todas sus imágenes en `container-staging` (la copia debía acabar hacia las 21:00 UTC del 30/11).
 - Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página y el número de resultados por búsqueda que propone Alan.
