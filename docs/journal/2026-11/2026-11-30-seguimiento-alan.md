@@ -24,6 +24,13 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
 
 ## Done
 - **12:39 UTC:** Alan pasa KSIF4mm8 de To do a Doing.
+- **12:44–12:45 UTC, la app en la demo (logs de `vio-sync-demo`, desde un Mac):**
+  - `GET /` a las 12:44:49 devolvió la página de autorización de Shopify. El log la marca como `error`
+    (`ErrorResponseImpl`, status 200, con el script de App Bridge), pero es la respuesta normal cuando la app pide
+    un permiso nuevo;
+  - `GET /app` a las 12:45:17 cargó a las 12:45:22 (unos 5 s), sin `vio listings failed`;
+  - la demo tiene ahora **16 permisos con `read_discounts`** (antes 15): el permiso quedó aceptado. Alan todavía no
+    ha comentado nada en la tarjeta.
 
 ## Decisions
 
