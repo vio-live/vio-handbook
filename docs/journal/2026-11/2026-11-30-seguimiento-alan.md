@@ -151,6 +151,20 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   vuelven a la tienda, WebP y tamaños; 32 puntos en QA y, en prod, solo mirar). La creó la sesión de imágenes de hoy
   ([journal](2026-11-30-imagenes-copias-que-no-vuelven-y-webp.md)). La guardia sigue sus reportes ahí también;
   antes de tocar nada de imágenes, mirar ese journal por si esa sesión ya está en ello.
+- **16:39 y 16:46 UTC, S8MLhT5c:** Alan pide un XML para probar. Después cuenta que con el feed de Boots las
+  imágenes se quedan en boots.no.
+  - **Verificado en QA (solo lectura):** importó 4.002 productos en la cuenta **1348** (ids 416275–420282, 15:59–16:13
+    UTC, origen `NATIVE`, fuera de `product_feed`, que solo tiene el feed 1 de Kondomeriet). A las 16:53, 1.568
+    productos con imagen nuestra (`container-staging.vio.live`) y 2.442 imágenes todavía en boots.no. El job de
+    copia (`imagesConsolidate` en products) va en orden de id, unos 28 productos por minuto con 1 réplica: de 416461
+    a las 16:03 a 417848 a las 16:53. **No es un fallo; miró a mitad.** Debería acabar hacia las 18:20 UTC.
+  - **Observación para la sesión de imágenes / Angelo:** con una importación grande, la tienda sigue sirviendo sus
+    URLs durante horas, porque la copia es secuencial. En prod, Boots (2.562 imágenes) tardaría ~1,5 h al mismo ritmo.
+    Desde aquí, boots.no devuelve 503; el job de QA sí las descarga.
+  - **16:55 UTC, respuesta a Alan:** la explicación con ids copiados y sin copiar (416300/416301 frente a
+    420200/420201), y un feed pequeño adjunto (`vio-qa-feed-imagenes.xml`, 5 entradas, una por punto de la lista A,
+    dos de ellas variantes) para subir como Gist secreto. Le aviso de que lo que importe antes de las 18:20 puede
+    esperar en la cola.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
