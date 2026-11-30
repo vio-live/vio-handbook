@@ -74,11 +74,24 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     regenera al compilar.
 - **13:34 UTC, respuesta a Alan en la tarjeta:** qué era cada cosa, cómo volver a probarla y que siga con las listas 3
   y 4.
+- **#141 desplegado en las cinco apps de clientes y mergeado** (Angelo, 13:35 UTC: «despliégalo en todas y mergea
+  tú», «y le avisas»; otra excepción puntual a ADR-0001):
+  - desplegado `2925c2c` = `custom/client-app` (`d671672`) más los dos commits, con vitest 265/265, entre las 13:37 y
+    las 13:38 UTC. Deploys: `vio-sync-gladkokken-i3ae8qp0g`, `vio-sync-makeupmekka-dkmyb59mh`,
+    `vio-sync-client-4jxsanuh3`, `vio-sync-careless-95vqachfj`, `vio-sync-floyd-h456cemi3`; la demo ya tenía
+    `vio-sync-demo-r0egenpd6`;
+  - en las seis, `healthz` da ok y el bundle desplegado lleva `window.top!==window.self` en la ruta `/`. En los logs
+    de los 10 minutos siguientes, ningún error;
+  - para volver atrás: los deploys de #140 (`…-4kslmvd6h`, `…-p5203oc83`, `…-ei8pysj8i`, `…-601rwnwuu`,
+    `…-dpbj7vsc0`; demo `…-b895jasot`);
+  - mergeado a las 13:39 UTC con los 14 checks de CI en verde (merge commit `a528ea4`). `custom/client-app` es
+    idéntica a lo desplegado. Esta vez no se borró el archivo versionado de `.vercel`: solo se quitan `project.json`
+    y `README.txt` entre enlaces;
+  - 13:40 UTC: aviso a Alan en la tarjeta.
 
 ## Decisions
 
 ## Blockers
-- **#141 en las apps de clientes:** necesita el OK de Angelo para desplegar en las cinco y mergear.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
