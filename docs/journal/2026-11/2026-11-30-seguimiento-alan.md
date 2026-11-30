@@ -2,7 +2,7 @@
 date: 2026-11-30
 session: "Guardia sobre Alan: prueba de Vio Sync en la tienda demo (KSIF4mm8)"
 participants: [angelo, claude, alan]
-status: live
+status: closed
 ---
 
 # Guardia sobre Alan, 30/11
@@ -225,10 +225,24 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   reporte Alan hoy se despliegan en las seis apps y se mergean sin volver a preguntar, y se le avisa en la tarjeta.
   Antes, para #141 y #142, lo pidió explícitamente («despliégalo en todas, mergea tú y le avisas»). Vale solo para
   hoy, 30/11.
+- Con esa autorización, también se llevó a prod el arreglo de la copia de imágenes (products#75), porque la
+  importación de Boots de las 04:13 del 1/12 lo habría disparado. Fue una release solo con ese commit, como las
+  anteriores de products.
 
 ## Blockers
-- El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
+- Ninguno técnico abierto. (El acceso de Alan al admin de `vio-demo` se resolvió: entró a las 12:44 UTC.)
 
 ## Next
+- **Cierre de la guardia, 22:52 UTC** (QA se apaga a las 23:00). Alan, sin actividad desde las 22:16.
+- **Hoy, en resumen.** KSIF4mm8 (Vio Sync en la demo) quedó completa salvo «Cancel», que no se puede repetir. Salieron
+  cuatro arreglos en las seis apps de clientes, todos mergeados: #141 (el «200», el menú y el contador) y #142 («All
+  statuses»). Se arregló la copia de imágenes por lotes (products#74 en QA, #75 en prod). De S8MLhT5c (imágenes):
+  A 6/6 verificado; B1–B3 verificados; B4 por repetir; C1, C2 y C4 por su palabra.
+- **Cola de Alan para mañana** (escrita en S8MLhT5c a las 22:16): B4 (publicar desde Vio hacia la tienda), C3, D y F;
+  E cuando Angelo publique la SDK 0.44.0.
+- **Para Angelo:** escribir a Villoid (la condición, que Alan lo probara, está cumplida; texto en el journal del
+  26/11); cerrar KSIF4mm8 sin «Cancel»; qué hacer con los 200 productos de prueba de la demo; Vipps para la demo
+  (número de organización y pasar la tienda a NOK) o la URL del artículo de QA de Replit para probar el código
+  automático.
 - 1/12, después de las 04:13 UTC: en prod, que el `consolidate-images-user` de Boots vaya por lotes (`processed:… lastId:… more:`) y termine, sin reentregas ni DLQ. La sesión de imágenes también tiene programada la comprobación de Boots.
 - Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página y el número de resultados por búsqueda que propone Alan.
