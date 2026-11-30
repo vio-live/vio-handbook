@@ -70,10 +70,9 @@ Todo es del 25/11 (día de Oslo), artículo de Boots en `moteoglivsstil.no`, Cli
   menos de 10 s sin tocar nada). La compra sale de un grupo pequeño que se queda más de un minuto.
 - Lo que Angelo quería era el texto en un documento para enviar:
   [Google Doc «Boots × Mote & Livsstil: analyse av 25. november 2026»](https://docs.google.com/document/d/1di2M8Pq0tga-6Pnn5LF8JrvG_E9_3GRMgr-g8BCt7nY/edit)
-  (3 páginas, en noruego, privado). Antes se le entendió «hoja de Google» y se hizo además esta, con las tablas:
-  [«Boots i Mote & Livsstil: analyse av 25.11.2026»](https://docs.google.com/spreadsheets/d/1GPYXSl5i9XTYYi0eh0eIUoWcZMjFkAlIr5wKmpWzIsw/edit).
-  Diez pestañas (resumen, embudo, tiempo, bloques, productos, hora y dispositivo, kasse, botones, carga y
-  permanencia, fuentes); las tasas son fórmulas y cada tabla lleva nota de fuente. Privada, sin compartir.
+  (3 páginas, en noruego, privado). Antes se le entendió «hoja de Google» y se hizo además una hoja de cálculo con
+  las tablas («Boots i Mote & Livsstil: analyse av 25.11.2026», diez pestañas). Angelo pidió borrarla el 30/11:
+  está en la papelera de su Drive. Las cifras quedan en esta entrada.
 
 ## Blockers / open questions
 - «Quien se queda 10 s ve productos» sale de comparar totales (Replit: 36 % se queda 10 s o más, unos 970; Vio: 907
