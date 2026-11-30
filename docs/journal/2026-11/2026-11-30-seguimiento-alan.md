@@ -133,6 +133,20 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   encuentra cada búsqueda o filtro, porque comprobar la lista 3 página a página fue tedioso.
 - **14:29 UTC, aviso a Alan:** #142 en todas las apps y mergeado; sus propuestas, apuntadas para Angelo; le queda la
   lista 4.
+- **14:33 UTC, Alan crea los códigos de la lista 4** en la demo (`VIO-DEMO10` y `VIO-DEMO-SHIP`, con capturas). A
+  las 14:54 pregunta si la lista está bien.
+- **15:12 UTC, lista 4 comprobada en prod.** Le respondí con unos 18 minutos de retraso, porque la vuelta de la
+  guardia llegó tarde.
+  - En Shopify, por `codeDiscountNodes` con el token de la app: `VIO-DEMO10`, Basic, 10 % en todo, activo y sin
+    límites; `VIO-DEMO-SHIP`, envío gratis, activo. Además, 3 códigos de ejemplo de la dev store.
+  - En Vio, con la misma llamada que el selector de la campaña (`POST /coupons/list` de extensions, puerto 8000 del
+    pod, `{ data: { userId: 1322 } }`): `connected: true`, `missingScope: null`, 5 códigos. `VIO-DEMO10`
+    `supported: true` («10 % on everything»). `VIO-DEMO-SHIP` `COUPON_NOT_SUPPORTED` (`free_shipping`).
+    `coupons/resolve` da lo mismo para los dos. **Primera vez que Vio lee en prod los códigos de una tienda con el
+    token de una app custom desplegada.**
+  - Tildada la lista 4, con la salida en la tarjeta.
+- **Estado de KSIF4mm8:** 1) 3/4 (falta «Cancel», que ya no se puede repetir en la demo), 2) 3/3, 3) 9/9, 4) 3/3.
+  Cómo se cierra lo decide Angelo.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
