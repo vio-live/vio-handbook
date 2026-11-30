@@ -210,6 +210,9 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
   su feed (`containerqasc…/vio-qa-feed-imagenes.xml`): 420291 a 1000.00 con la misma copia (`7053a012…e15f270d.jpg`);
   420292 con la imagen nueva copiada; 420293 con la primera copia intacta (`86708d40…`) y la segunda copiada aparte
   (`8b346695…`); 420294 con S y M copiadas. 20:20 UTC, confirmación a Alan; le quedan B–F.
+- **20:55 y 21:06 UTC, lista B de S8MLhT5c (Woo y Shopify):** Alan tilda B1–B3. Verificado en QA: Shopify 420296
+  (cuenta 1340, editado a las 21:05, 1 imagen nuestra y sin duplicar) y Woo 420295 (cuenta 1331, `WOOCOMMERCE`,
+  editado a las 20:53, 2 imágenes nuestras y distintas). 21:19 UTC, confirmación a Alan; le queda B4.
 
 ## Decisions
 - **Angelo, ~14:24 UTC: «tienes autorización para desplegar, no me pidas más por hoy».** Los arreglos de lo que
