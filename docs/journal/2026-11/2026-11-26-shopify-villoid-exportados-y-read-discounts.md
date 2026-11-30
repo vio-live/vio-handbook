@@ -112,6 +112,20 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
     - **Fallo reproducido**: `/api/listings` de 1322 con variantes, 15,0 y 15,4 s (211 productos, 1.211
       variantes, 1,66 MB); sin variantes, 1,6 y 2,3 s.
     - La demo sigue sin aceptar `read_discounts`.
+  - **Filtros del home de la app, revisados el 30/11** sin abrir la app (abrirla obliga a aceptar el permiso y le
+    quitaría la prueba a Alan): un script corre la misma lógica del loader de `app._index.tsx` (las consultas a
+    Shopify copiadas y los helpers de `exportFilter.server.ts` del commit desplegado, empaquetados con esbuild) contra
+    `vio-demo`, dentro de un pod de extensions para que el token no salga. 60 combinaciones de búsqueda × estado ×
+    exportación, recorriendo todas las páginas hacia delante y hacia atrás (309 llamadas): **estado, exportación y
+    paginación, bien en todas** (todos 217 en 11 páginas; «Exported to Vio» 211; «Not exported» 6; sin duplicados
+    ni huecos).
+  - **Lo único raro, la búsqueda de varias palabras:** la vista normal busca con Shopify (`title:*…*`, palabra a
+    palabra, en cualquier orden) y «Exported to Vio» busca el texto tal cual en `pageExported`, después de quitar
+    `\ : * " ( )` del texto buscado pero no del título. El mismo texto da resultados distintos según el filtro:
+    «Collection Snowboard: Liquid» (el título exacto de un producto exportado) o «collection liquid» encuentran 1 en
+    la vista normal y 0 en «Exported to Vio»; «vio test 1» da 200 en la normal y 0 en la de exportados. No tiene que
+    ver con #138 ni bloquea a Villoid. Arreglo propuesto, sin hacer: que `pageExported` normalice el título igual y
+    busque por palabras.
   - La tarjeta quedó en dos listas: «Al abrir la app» (pantalla, Cancel, Update, no lo vuelve a pedir) y «Dentro de
     la app» (211 en «Exported to Vio» y en «Connection & log», nunca 0 al recargar).
   - Los productos de prueba se quedan en la tienda y en Vio prod hasta que Angelo decida.
