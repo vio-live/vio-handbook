@@ -96,11 +96,33 @@ la app, desde un pod de extensions) y de `coupons/list` de 1322.
     al recargar antes, vuelven a salir un rato como no exportados.
   - **Para Angelo (producto):** exportar todo lo filtrado de una vez, o por colección. Villoid tiene más de 10.000
     productos en Shopify y para exportar 136 hizo unas 30 tandas. La acción del servidor ya acepta hasta 1.000 ids.
+- **13:48 UTC, Alan propone** un selector de 20 / 50 / 100 productos por página, como alternativa a «exportar todo»,
+  para que lo decida Angelo.
+- **14:11 UTC, reporte de la lista 3:** los 8 puntos dan lo esperado. Sus dos ⚠️ en las búsquedas no son fallos: el
+  «(antes, 0)» de la tarjeta era el comportamiento previo a #140. Pidió que le tildara lo que diera por bueno; tildé
+  los 8 con sus capturas como base. **Fallo grave:** con los tres filtros en blanco, «No products match your
+  filters».
+  - **Causa, demostrada con `polaris.js` del CDN en una página aparte:** `<s-option value="">` se pinta como un
+    `<option>` nativo sin atributo `value`, así que vale su texto. Elegir «All statuses» mandaba
+    `status=All statuses`, el loader buscaba `status:All statuses` y salían 0 productos; «All products» mandaba
+    `synced=All products`. Afecta a las seis apps desde que existe el filtro. El botón ⓧ del buscador sí manda `""`.
+  - **Arreglo:** [vio-shopify-sync#142](https://github.com/vio-live/vio-shopify-sync/pull/142)
+    (`fix/filtro-todos`, `3053bbd`). Las opciones «todos» valen `ALL` (`"all"`), `setFilter` lo traduce a quitar el
+    filtro, y `statusParam` / `syncedParam` (`app/lib/filterParams.ts`) ignoran cualquier valor desconocido en el
+    loader y en el cliente. Comprobado con `polaris.js`: la opción vale `"all"` y se sigue viendo «All statuses».
+    vitest 270/270; los dos tests de la ruta fallan sin el cambio.
+  - **Desplegado solo en `vio-sync-demo`** a las 14:18 UTC (`vio-sync-demo-9q9a5hivb`; para volver atrás,
+    `vio-sync-demo-r0egenpd6`). En el bundle desplegado, `b="all"` y `value:b` en las dos opciones «All».
+  - La prueba local necesitó un servidor: se usó un `.claude/launch.json` temporal en `vio-shopify`, en el puerto
+    8791, porque el 8765 lo ocupa un `http.server` de otra sesión del 25/11. Se borró al acabar.
+  - **14:18 UTC, respuesta a Alan:** el arreglo, cómo volver a probarlo (punto nuevo en la lista 3), la aclaración de
+    las búsquedas y que le queda la lista 4.
 
 ## Decisions
 
 ## Blockers
+- **#142 en las apps de clientes:** necesita el OK de Angelo para desplegar en las cinco y mergear.
 - El acceso de Alan al admin de `vio-demo` lo da Angelo; no consta si ya lo tiene.
 
 ## Next
-- Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync.
+- Angelo decide si se hace «exportar todo lo filtrado» o «por colección» en Vio Sync, o el selector de 20 / 50 / 100 por página que propone Alan.
