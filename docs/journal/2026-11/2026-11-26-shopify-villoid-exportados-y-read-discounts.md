@@ -90,13 +90,22 @@ Angelo: buscar el estado de los códigos de Shopify y de las pruebas de Alan, y 
 - Ninguno técnico. Falta que Villoid abra la app y acepte `read_discounts`.
   - 29/11: terminó la vigilancia de 72 h y ninguna tienda aceptó. Comprobado a mano: demo, Gladkokken, Makeup Mekka,
     Villoid y Careless dan token 200 con los 15 permisos de antes, sin `read_discounts`; Floyd sigue en 409 `no_session`.
-    La tarjeta de Alan no está creada: falta el OK de Angelo y saber si Alan tiene acceso al admin de `vio-demo`.
-- **Mensaje a Villoid:** listo abajo; lo mandan Angelo o Michael. **En espera** (Angelo, 26/11): antes, Alan
-  comprueba en prod el 27/11 lo mismo que hará Daniel, en la tienda demo (`vio-demo`, cuenta 1322, misma build y
-  misma versión de la app): la pantalla del permiso, Update, la lista de exportados y que Vio lea los códigos.
-  La demo no ha aceptado el permiso a propósito, para que Alan vea la pantalla igual que Daniel. La compra con
-  código en prod no entra en esa prueba: en la demo no hay campaña y sus productos son de prueba en USD; se hace
-  con Villoid cuando acepten (lo de comprar con código ya está probado en QA, #490 33/33).
+- **Mensaje a Villoid:** listo abajo; lo mandan Angelo o Michael. **En espera** (Angelo, 26/11) de que Alan pruebe en
+  la demo lo que verá un cliente al abrir la app actualizada. Tarjeta [KSIF4mm8](https://trello.com/c/KSIF4mm8)
+  (Dev / To do, Alan, creada el 30/11 con el OK de Angelo, «hazlo»). Angelo pidió que la tarjeta no mezcle a Villoid.
+  - Tienda `vio-demo` (cuenta 1322), misma build y misma versión de la app que los clientes. La demo no ha aceptado
+    el permiso a propósito, para que Alan vea la pantalla igual que un cliente.
+  - **Simular el fallo de Villoid:** con los 11 productos de la demo no sale nunca. Medido el 30/11 en prod con la
+    llamada de antes (`/api/listings?page=0&size=1000`, con variantes): demo 0,4 s; Villoid **12,05 s** (166
+    productos), por encima del corte de 10 s; con `variants=false`, 1,7 s.
+  - Por eso la tarjeta lleva un CSV adjunto con 200 productos × 6 variantes (1.200 variantes, vendor «Vio Test»,
+    etiqueta `vio-test-katalog`, plantilla oficial de Shopify). Alan lo importa en el admin, acepta el permiso, los
+    exporta desde la app y Claude mide en prod la llamada de antes (debe pasar de 10 s) y la de ahora. Después,
+    «Exported to Vio» y «Connection & log» tienen que enseñar 211. El tamaño es una estimación (~13 ms por variante
+    en Villoid; los de la demo están en USD); si no pasa de 10 s, se añaden más.
+  - Los productos de prueba se quedan en la tienda y en Vio prod hasta que Angelo decida.
+  - Fuera de la tarjeta: los códigos (el cliente no los ve en la app) y la compra con código en prod, que se hace con
+    Villoid cuando acepten (comprar con código ya está probado en QA, #490 33/33).
 
 ## Mensajes listos para mandar
 **A Daniel (Villoid).** Comprobado en la demo (26/11): al abrir la app, Shopify muestra primero «Authorize Vio Sync»
