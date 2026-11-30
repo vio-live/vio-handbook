@@ -89,6 +89,24 @@ Kondomeriet × VG y por qué son bajos.
   `image_sizes`. Texto para Replit entregado a Angelo y guardado en el
   [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
 
+- **Replit publicó la 0.44.0 (~14:05 UTC, `index-CmgHJJXV.js`) y la medida destapó un fallo de la SDK.**
+  - HTML de la web real: 26 tarjetas, `src` `…medium.webp`, `srcset` con la de 500 y la de 1024, `sizes`
+    `auto, (max-width: 640px) 50vw, 320px`; 2 inmediatas y 24 diferidas; sin precargas. `window.__SEO_HTML__` sigue.
+  - Lighthouse 12, las mismas siete pasadas que el 27/11 (`scratchpad/ssr/lh/webp-*.json`): FCP en móvil lento
+    2,12–2,49 s (27/11: 1,99–2,34); móvil sin límite 0,91 s (0,56–0,96); escritorio 0,96–1,18 s (0,61–0,69, con la
+    hoja de Google Fonts tardando 730 ms en estas pasadas frente a 170 ms: ruido de un tercero). Sin mejora.
+  - **Cada imagen de tarjeta se bajaba dos veces.** En móvil (412 px a 1,75x) las 9 imágenes de arriba llegan
+    primero en 500 px y otra vez en 1024 px, 7 de ellas justo al montar la app: 18 peticiones y 585 KB de imágenes
+    de producto, frente a 8 y 388 KB el 27/11 (JPEG de 500). En escritorio, 4 de 9.
+  - Replit, por su lado: comprobaciones de su lista todas bien, y en un móvil 3x la tarjeta de dos columnas pide
+    585 px y carga la de 1024 (118 KB donde el JPEG de 500 eran 34): la segunda tarjeta pinta unos 2 s más tarde
+    en el perfil lento.
+  - Causa: el `srcset` que definí en `imageSources` (dos ficheros a elegir y `sizes` con `auto`).
+  - **SDK 0.44.1** ([#183](https://github.com/vio-live/vio-web-sdk/pull/183), en `main` `55bf5a4`, **sin publicar**;
+    copia en `~/vio-commerce/worktrees/sdk-publish-0441`): `imageSources()` da un solo fichero (`src`): tarjeta
+    500 px, ficha 1024 px, miniatura 150 px, en WebP. `srcset` y `sizes` no se ponen nunca. Un host que usa
+    `imageSources` sólo tiene que subir de versión.
+
 ## Decisions
 - No se añadieron tamaños nuevos (300 y 600 px): los tres de siempre (150, 500, 1024), cada uno también en WebP.
 - La foto lleva sólo las WebP; las del formato original se deducen de `url`.

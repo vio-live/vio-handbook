@@ -866,3 +866,35 @@ host. The SDK has a function that says which file to load for each place. This g
 7. Speed is judged on paint only: Lighthouse FCP and filmstrip with devtools throttling, as agreed on 27/11.
    Report those numbers for the build before and after.
 ```
+
+### Respuesta a Replit tras su medida (30/11) — SDK 0.44.1
+
+> [claude, 2026-11-30] Para pasar cuando Angelo publique la 0.44.1.
+
+```text
+Image sizes, follow-up: bump to SDK 0.44.1
+
+Your checks stand and there is no rollback. The second-card delay is ours, and it is bigger than the 3x case: in
+our own Lighthouse traces of the live article (412 px at 1.75x) every card image near the top was fetched twice —
+the 500 px file from the server HTML and the 1024 px one when the app mounted. 18 product-image requests and
+585 KB, against 8 and 388 KB on the build of 27/11. The cause is the srcset the SDK gave you.
+
+1. Bump @vio-live/web-sdk to 0.44.1. imageSources() now returns one file, src alone: 'card' the 500 px WebP,
+   'detail' the 1024 px one, 'thumb' the 150 px one. srcset and sizes come undefined.
+
+2. No code change if your <img> leaves sizes and srcset out when they are undefined, as point 2 of the previous
+   note said. Check that it does: no empty sizes="" or srcset="" in the server HTML.
+
+3. Rollback target: the build that is live now.
+
+4. Checks on the live Boots article, with ?vio_internal=1:
+   - the 26 card images are …medium.webp, with no srcset and no sizes, in the server HTML and after mount;
+   - each product image is requested once: no …large.webp for a card, at 1.75x and on a 3x phone;
+   - the detail's main image is …large.webp and the cart line's thumbnail …thumbnail.webp;
+   - 26 cards once, CLS under 0.05, one impression per block, early click, cart and Kustom checkout open.
+     Do not press «Betal ordren».
+
+5. Report, for the slow profile, before and after: Lighthouse FCP, the filmstrip time of the first and of the
+   second card image, and the number and total KB of product-image requests.
+```
+
