@@ -72,6 +72,18 @@ Kondomeriet × VG y por qué son bajos.
 - **Tarjeta para Alan:** [S8MLhT5c](https://trello.com/c/S8MLhT5c), en To do, 32 puntos en seis bloques (feed,
   Shopify y Woo, WebP, API, SDK, prod sólo mirar).
 
+- **Pendientes de la tarde («vamos con los pendientes»):**
+  - SDK, [#182](https://github.com/vio-live/vio-web-sdk/pull/182), dentro de la 0.44.0 (sin publicar): las miniaturas
+    del carrito y del checkout cargan la WebP de 150 px (`CartLineItem.imageSizes`, que la línea conserva del producto
+    con que se añadió; `imageUrl` no cambia, es lo que reciben los proveedores de pago); y `Image.sizes` pasa a ser
+    la característica `image_sizes` de `gateway-features`: un gateway sin el campo recibe la consulta de productos
+    otra vez sin él en vez de rechazarla entera. `main` en `176c2fd`, build comprobada; la copia para publicar
+    (`~/vio-commerce/worktrees/sdk-publish-0440`) está en ese commit.
+  - Tarea programada única `boots-imagenes-tras-feed-0112` (1/12, 06:30 de Oslo): mira el artículo y la foto del CDN
+    tras la corrida del feed y anota aquí el resultado.
+  - Informe diario de Boots: el CronJob `campaigns-report-daily` de prod salió bien el 28, 29 y 30/11
+    (`checked 1, sent 1, failed 0`); borrado el respaldo local del Secret que quedaba del 26/11.
+
 ## Decisions
 - No se añadieron tamaños nuevos (300 y 600 px): los tres de siempre (150, 500, 1024), cada uno también en WebP.
 - La foto lleva sólo las WebP; las del formato original se deducen de `url`.
@@ -93,6 +105,12 @@ Kondomeriet × VG y por qué son bajos.
   el job encolado las copia con el nombre nuevo.
 - Publicar la SDK 0.44.0 (Angelo) y pasar el texto a Replit; medir el artículo de Boots con Lighthouse.
 - Decidir si se copian las imágenes de las demás marcas.
-- Miniaturas del carrito y del checkout: siguen cargando la imagen grande.
+- El job de copia no reintenta: `centralizedImages` se traga el fallo de una descarga y el filtro de reintento del
+  consumidor (`someError`) nunca devuelve nada. Arreglarlo pide contar intentos, o una imagen rota para siempre
+  encolaría el job sin fin. Sin hacer.
+- Decisiones de Angelo pendientes: copiar las imágenes de las demás marcas de Aller (frase de prod), renombrar la
+  surface 1 («Mote Livsstil Hub» → «Mote & Livsstil», sale en el título del informe), remitente con dominio propio
+  para que el informe no caiga en spam, y si se invierte en el paquete de Vev de Kondomeriet (pintar nombre y foto
+  en el HTML publicado) ahora que acaba Black Week.
 - Kondomeriet: subir el carrusel, cambiar el primer producto, botón de Vipps fijo en la ficha, pintar nombre y foto
   en el HTML publicado.
