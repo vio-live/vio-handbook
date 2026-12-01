@@ -46,6 +46,10 @@ Angelo decida si se cierra sin «Cancel»).
   400679 con foto propia cada una. 14:51 UTC, respuesta a Alan.
 - **15:28 UTC, E5 tildado por Alan** con el 420294: en sus capturas, la variante S enseña su foto y la M la suya.
   15:31 UTC, confirmado. Le quedan E6–E9, C3 y F.
+- **15:33 UTC, Alan pregunta qué es «el reel» de E6.** Es `<vio-reel>`, con su propia página de ejemplo
+  (`examples/reel.html?env=testing&apiKey=<key pública de la surface>&experience=<id>`). En QA hay una experiencia
+  publicada: la 1, «Smoke vio-reel QA», de la surface 13 (Mote Livestill Hub, publisher 1312), campaña 12, productos
+  416052 y 416053 (este con 7 imágenes nuestras). 15:42 UTC, se lo expliqué; la key la copia él del dashboard.
 
 ## Decisions
 
