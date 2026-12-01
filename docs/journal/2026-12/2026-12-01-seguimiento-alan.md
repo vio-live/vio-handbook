@@ -69,6 +69,10 @@ Angelo decida si se cierra sin «Cancel»).
   pregunta abierta a Angelo.
 - **20:13 UTC, F1 tildado** (Boots en prod sin `boots.no`). Comprobado en el HTML del artículo a las 20:18: 0 imágenes
   de `boots.no`, 87 direcciones distintas de `container.vio.live` (103 apariciones `.webp`, 17 `.jpg`). Confirmado.
+- **20:21–20:34 UTC, F2, F3 y F4 tildados** con capturas (Boots: ficha, carrito y Kasse de Kustom; Careless y Faves
+  sin fotos rotas, QKC pendiente; Kondomeriet en vg.no, carrusel y fichas). Alan dejó F5 como pendiente; le expliqué
+  a las 20:37 que ya vale (la importación de las 04:13 de hoy es anterior a su F1 y a mi comprobación del HTML). Le
+  quedan C3 y E6.
 
 ## Decisions
 
