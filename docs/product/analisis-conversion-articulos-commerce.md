@@ -114,7 +114,10 @@ conocida no es lo que decide.
   - la foto de la primera tarjeta llega a 7,2 s en Careless (las fotos de Shopify van a tamaño original por una URL
     rota, `?v=…?size=large`), 3,9 s en Faves y 2,4 s en Boots;
   - la descarga doble del `srcset` sigue en la web real (SDK 0.44.0; el arreglo está en 0.44.1, sin publicar);
-  - el aviso de cookies de Didomi aparece a los 12–16 s y tapa toda la página (en Boots es el LCP);
+  - el aviso de cookies de Didomi tapa toda la página. Cuándo aparece depende de la red (medido el 1/12, móvil,
+    mediana de 3 pasadas, `didomi-tiempo.mjs`): ~0,9 s con red rápida, ~1,5 s en 4G normal (20 Mbps, 40 ms) y
+    9–10 s en 4G lento (1,6 Mbps, 150 ms, CPU 4×; Lighthouse da 12–16 s con ese perfil). Para la mayoría de
+    lectores no llega tarde: es lo primero que ven, antes de leer nada;
   - las fotos principales de los artículos salen del almacenamiento de Replit sin caché de Cloudflare
     (`cf-cache-status: DYNAMIC`, hasta 419 kB). El 1/12 por la mañana vimos 522 y 524 en las de Careless y Faves; luego
     180 sondeos (11:59–12:22) dieron 200. [S] Encaja con caídas en los picos de un empujón de Dagbladet.
