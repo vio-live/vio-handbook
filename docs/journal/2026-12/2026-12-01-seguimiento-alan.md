@@ -44,6 +44,8 @@ Angelo decida si se cierra sin «Cancel»).
   Variants nunca ha tenido ese campo. No es regresión. El backend sí guarda fotos por variante (`image.variant_id`;
   Shopify y el feed las traen). Pasado a Angelo como mejora. Para E5, el 420294 (feed de 1349): variantes 400678 y
   400679 con foto propia cada una. 14:51 UTC, respuesta a Alan.
+- **15:28 UTC, E5 tildado por Alan** con el 420294: en sus capturas, la variante S enseña su foto y la M la suya.
+  15:31 UTC, confirmado. Le quedan E6–E9, C3 y F.
 
 ## Decisions
 
