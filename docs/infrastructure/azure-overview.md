@@ -24,7 +24,7 @@ Mapa completo de todos los recursos activos en la suscripción Azure de Vio Comm
 | `vio-commerce-prod-sc` | `rg-vio-commerce-prod-sc` | Sweden Central | Standard_D4as_v5 | 3 | **Stopped** (ver scheduler) |
 | `kubernetesqa-sc` | `rg-vio-qa-sc` | Sweden Central | Standard_B2ms | 2 | **Stopped** (ver scheduler) |
 
-> Power state verificado 2026-10-05 04:04 CEST — ambos clusters apagados por el scheduler de horario laboral (fuera de la ventana 07:00–01:00 Oslo). No es una caída: ver [`qa-aks-scheduler.md`](./qa-aks-scheduler.md) para la lógica de encendido/apagado (ese doc describe el cluster QA viejo en Norway East — **pendiente de actualizar** con el cluster `-sc`).
+> Power state verificado 2026-10-05 04:04 CEST — ambos clusters apagados por el scheduler de horario laboral (fuera de la ventana laboral). No es una caída: ver [`qa-aks-scheduler.md`](./qa-aks-scheduler.md) para la lógica de encendido/apagado, ya actualizado al cluster `-sc` en Sweden Central. La ventana vigente desde el 2026-12-01 es **08:30–23:00 Oslo, lunes a viernes** (todo el fin de semana apagado).
 
 ### `vio-commerce-prod-sc` (prod)
 - Kubernetes: 1.35 (current 1.35.7)
