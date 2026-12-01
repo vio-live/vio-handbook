@@ -24,6 +24,9 @@ Angelo decida si se cierra sin «Cancel»).
     `npm run dev`, `?env=testing`). Lista E y descripción de la tarjeta corregidas para decirlo.
   - Otra sesión (la de `vio-backend`, la de la SDK) ya había adaptado los puntos de E a la 0.44.1 a las 12:46 UTC; al
     editar pisé el texto de E1 y lo restauré tal cual.
+- **13:33 UTC, E1 tildado por Alan** en la página de ejemplo de `vio-web-sdk`: la captura (Elementos) muestra la
+  tarjeta de 420296 con `…medium.webp`. Falta la prueba de que se baja una sola vez (pestaña Red), que es justo lo que
+  arregló la 0.44.1; 13:37 UTC, pedida.
 
 ## Decisions
 
