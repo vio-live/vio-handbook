@@ -57,6 +57,11 @@ Angelo decida si se cierra sin «Cancel»).
   `vio-checkout.ts` usa `it.imageUrl` en `.confirm-thumb`, aunque las líneas de `confirmedOrder` son copia de las del
   carrito y llevan `imageSizes`; la Kasse usa `lineThumbnail()`. Arreglo de una línea para una 0.44.2; no bloquea E8
   (pide que la foto salga). Pasado a Angelo. 15:55 UTC, respuesta a Alan.
+- **15:59 UTC, E8 tildado** (compra de prueba en QA, pedido #4773 con Stripe; foto en Kasse y confirmación).
+- **16:09–16:12 UTC, E9:** Safari en un iPhone real (por túnel), 6 capturas, todo bien; Android con la emulación
+  Pixel 9 de Chrome de escritorio, no con un teléfono. Para las fotos vale. Aprobado a las 16:16 con esa salvedad
+  escrita. Aparte, un pago con Stripe en la emulación de Android no salió (campo de tarjeta en rojo, consola solo con
+  avisos); pedidos el mensaje y si pasa sin emulación.
 
 ## Decisions
 
