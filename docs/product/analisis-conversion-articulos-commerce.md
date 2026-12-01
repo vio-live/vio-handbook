@@ -179,6 +179,21 @@ Aller dice que esa página convierte mejor que cualquier artículo. Lo que es [C
   Antes de aceptar «convierte mejor», pedir a Aller su definición (¿clic → venta según la red?, ¿ventana?, ¿qué cuenta
   como venta?).
 
+**La segunda oportunidad que no tenemos.** Cuando el lector llega a la tienda por afiliación, el píxel de la marca le
+mete en sus audiencias: anuncios en Meta y Google, correos de carrito abandonado, el club. Si compra días después y la
+cookie de afiliación sigue viva (y nadie la pisa con otro último clic), la venta cuenta para la página. Con Vio el
+lector nunca pisa la tienda: la marca no le puede volver a impactar, nosotros no tenemos su contacto hasta que paga y
+solo contamos la compra en la misma sesión. El carrito sí se guarda (`localStorage` del sitio, `cart-manager.ts`), pero
+nada le trae de vuelta. Tampoco contamos lo que el artículo hace vender en la tienda de la marca. Formas de igualarlo:
+
+- **Medir igual:** compras del mismo navegador (`anon_id`) en 7 y 30 días tras ver o abrir un producto, en cualquier
+  superficie de Vio, y reportarlo junto al número de la sesión.
+- **Medir el efecto en la tienda:** un código único del artículo que funcione también en la tienda de la marca (como
+  hace Villoid con Dagbladet) o pedir a la marca sus ventas de los productos del artículo en los días de empujón.
+- **Volver a traer al lector, desde el lado del publisher:** audiencias de Aller con quien abrió un producto o dejó el
+  carrito, y anuncios que lleven de vuelta al artículo con el carrito guardado. La compra sigue siendo nuestra. Pasar
+  datos del lector al píxel de la marca exige consentimiento y el acuerdo de Aller: no por defecto.
+
 Lectura: confirma la hipótesis 2 y la 8. Convierte por la intención (quien entra busca ofertas, en Black Week) y por la
 ventaja explícita en cada tarjeta, no por el layout en sí ni por no salir. La oportunidad para Vio es juntar las dos
 cosas: el formato de feed de ofertas con compra directa con Vipps y una ventaja exclusiva.
