@@ -62,6 +62,11 @@ Angelo decida si se cierra sin «Cancel»).
   Pixel 9 de Chrome de escritorio, no con un teléfono. Para las fotos vale. Aprobado a las 16:16 con esa salvedad
   escrita. Aparte, un pago con Stripe en la emulación de Android no salió (campo de tarjeta en rojo, consola solo con
   avisos); pedidos el mensaje y si pasa sin emulación.
+- **16:24–19:03 UTC, Alan sin actividad en Trello.** A las 19:04 pide las direcciones de prod del bloque F (encontró
+  la de Careless; sus fotos, bien). 19:17 UTC, pasadas: Boots (`/skjonnhet/guider/arets-skjonnhetsgaver-…`), Faves
+  (`/skjonnhet/trender/16-skjonnhetsfavoritter-…`) y Kondomeriet (`vg.no/annonsorinnhold/kondomeriet/black-week-2026-b`),
+  las cuatro con 200. De QKC no hay artículo conocido (el `10-nyheter-vi-onsker-oss-na` es de la campaña 2, Careless);
+  pregunta abierta a Angelo.
 
 ## Decisions
 
