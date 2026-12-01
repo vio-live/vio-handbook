@@ -18,7 +18,7 @@ Ficheros de esta auditoría (carpeta `…/scratchpad/`):
 - `snap/snap-productos.json`: stock por variante de la foto del CDN que usa la página
   (`container.vio.live/…/snapshots/04481de5….web.js`, generada a las 11:04 UTC).
 - `tiendas/faves-comparacion.json`, `tiendas/boots-comparacion.json`: precios frente a la tienda propia.
-- `hero.log`: 107 sondeos de las tres fotos principales (cada 20 s, de 11:59 a 12:13).
+- `hero.log`: 180 sondeos de las tres fotos principales (cada 20 s, de 11:59 a 12:22).
 
 ## Los tres artículos
 
@@ -204,7 +204,7 @@ los componentes de la SDK, en `/assets/heavy-elements-*.js`]. `main` de la SDK v
     cada lector pide la imagen al origen de Replit (`via: 1.1 google`).
   - Pesos: 419 kB (Careless), 286 kB (Faves), 201 kB (Boots); 307/157/131 kB servidas a Lighthouse.
   - La foto de la autora (`author-silje.png`) pesa 199 kB y se pinta a 24 px.
-  - **El 522 que reportó el coordinador no se reprodujo:** 107 sondeos (11:59–12:13), todos 200, tiempos de 0,1 a
+  - **El 522 que reportó el coordinador no se reprodujo:** 180 sondeos (11:59–12:22), todos 200, tiempos de 0,1 a
     2,2 s.
   - **[S]** Encaja con un origen que se satura con un pico de tráfico (empujón de Dagbladet), porque nada lo
     absorbe Cloudflare. Es intermitente o dependía de la carga de ese momento.

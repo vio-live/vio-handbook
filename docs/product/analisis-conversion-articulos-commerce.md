@@ -117,7 +117,7 @@ conocida no es lo que decide.
   - el aviso de cookies de Didomi aparece a los 12–16 s y tapa toda la página (en Boots es el LCP);
   - las fotos principales de los artículos salen del almacenamiento de Replit sin caché de Cloudflare
     (`cf-cache-status: DYNAMIC`, hasta 419 kB). El 1/12 por la mañana vimos 522 y 524 en las de Careless y Faves; luego
-    107 sondeos dieron 200. [S] Encaja con caídas en los picos de un empujón de Dagbladet.
+    180 sondeos (11:59–12:22) dieron 200. [S] Encaja con caídas en los picos de un empujón de Dagbladet.
 - [M][E] Antes del cambio, el 67 % de quien abría el artículo de Boots se iba sin ver un producto (mediana de
   permanencia 4,5 s). Google/Deloitte: 0,1 s menos en móvil da +8,4 % de conversión. Efectos de un dígito: no explican
   diferencias de 10 a 40 veces entre campañas.
