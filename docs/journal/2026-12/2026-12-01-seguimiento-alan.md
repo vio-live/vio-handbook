@@ -73,6 +73,14 @@ Angelo decida si se cierra sin «Cancel»).
   sin fotos rotas, QKC pendiente; Kondomeriet en vg.no, carrusel y fichas). Alan dejó F5 como pendiente; le expliqué
   a las 20:37 que ya vale (la importación de las 04:13 de hoy es anterior a su F1 y a mi comprobación del HTML). Le
   quedan C3 y E6.
+- **20:45 UTC, C3 tildado** con `8a4afbe2…`, pero esa imagen se copió hoy (todos sus archivos, `.jpg` incluido, con
+  `last-modified` 01/12 13:22). Comprobado con una antigua: 416053, `dc995d14…`, `.jpg` del 04/11 y sus tres `.webp`
+  del 30/11 11:50 (el relleno). El punto queda bien con esa prueba.
+- **20:37 UTC, el reel sigue fallando con `&campaign=12`.** Causa: el bootstrap de la surface 13 (`/v2/mobile/config`)
+  solo trae las campañas 30 («Boots Alan Test», sponsor principal 1342) y 32 («Faves test»); la 12 de la experiencia 1
+  (marca 1338) ya no está activa ahí. No es de las imágenes (`vio-reel.ts` usa `imageSources(…, 'card')`). Para probar
+  E6 hace falta un reel publicado en una campaña activa (pestaña de reel de la campaña en el dashboard). 20:58 UTC,
+  explicado a Alan.
 
 ## Decisions
 
