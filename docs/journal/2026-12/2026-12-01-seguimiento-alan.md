@@ -27,6 +27,12 @@ Angelo decida si se cierra sin «Cancel»).
 - **13:33 UTC, E1 tildado por Alan** en la página de ejemplo de `vio-web-sdk`: la captura (Elementos) muestra la
   tarjeta de 420296 con `…medium.webp`. Falta la prueba de que se baja una sola vez (pestaña Red), que es justo lo que
   arregló la 0.44.1; 13:37 UTC, pedida.
+- **13:44 UTC, E2 tildado por Alan** (imagen de la tienda, carga la de siempre). Bien; confirmado a las 13:51.
+  - Su captura saca otra cosa: en QA, 6 productos `NATIVE` de la cuenta 1342 (prueba de Boots; 416027, 416028, 416031,
+    416032, 416034 y 416096, creados el 2/11 y el 11/11) tienen como única imagen la bandera de la moneda del
+    dashboard (`dashboard-staging.ecom.vio.live/assets/flags/currency/nok.svg`). No viene de este cambio. Solo esos
+    6 en todo QA (tabla `image`, ids 407274–410049); el origen probable es una edición a mano en el dashboard. Sin
+    mirar en prod.
 
 ## Decisions
 
