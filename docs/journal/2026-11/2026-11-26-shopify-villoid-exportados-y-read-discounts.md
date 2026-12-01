@@ -219,5 +219,10 @@ Careless `vio-sync-5`, Villoid `vio-sync-6`.
    >
    > Los filtros de #140 y #142 no le afectan, porque su pantalla de productos es otra. Hay que portarlos antes de la
    > próxima versión de la app pública.
+   >
+   > [claude, 2026-12-01] **Descartado.** Angelo: los arreglos solo tienen que estar en las apps de cliente; no se
+   > portan a `master`. Corrección a la línea anterior: `app.products.tsx` de `master` también tiene los patrones de
+   > #140 (`title:*${safeQ}*`) y de #142 (`<s-option value="">`). Queda anotado por si algún día se retoma la app
+   > pública, no como pendiente.
 5. > [claude, 2026-11-30] La demo (`vio-demo`, cuenta 1322) se queda con 211 productos (200 de prueba «Vio Test», sin
    > stock) y con `read_discounts` aceptado. Si se borran o se quedan, lo decide Angelo.
