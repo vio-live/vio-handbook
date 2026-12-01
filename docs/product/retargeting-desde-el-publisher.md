@@ -54,6 +54,25 @@ producto abierto, y que la compra siga pasando en Vio.
 shopcart, con el mismo `event_id` que el píxel para no duplicarla), porque los bloqueadores y Safari pierden parte de
 los eventos del navegador.
 
+## Por qué canales puede volver el lector
+
+De más barato a más caro:
+
+| Canal | Cómo | Qué hace falta | Límite |
+|---|---|---|---|
+| El propio sitio | En la siguiente visita a cualquier página de moteoglivsstil.no, un aviso «Du har 1 vare i handlekurven – fullfør med Vipps» | Un componente pequeño en la SDK (hoy no hay aviso de carrito fuera del artículo) y que Replit lo ponga en todas las páginas | Mismo navegador y mismo dominio (el carrito vive en el `localStorage` del sitio) |
+| Segundo empujón editorial | Volver a poner el artículo en la portada de Dagbladet otra noche | Nada técnico; decisión de Aller | No apunta a nadie en concreto. Boots tuvo uno el 28–29/11: 1 470 visitas, 1 pedido |
+| Inventario propio de Aller | Banners o nativos en Dagbladet, Seher, KK, Side2… solo para quien abrió o dejó el carrito | Que su ad server segmente por audiencias propias y un id que cruce sus dominios (login o su cookie propia); nosotros solo damos los eventos | Depende de su tecnología (preguntar). Coste: inventario que no venden |
+| Boletines o push de Aller | Recordatorio a lectores con sesión iniciada y consentimiento de marketing | Que el lector esté identificado en Aller | Poca gente; menos preciso |
+| Meta / Google de pago | Anuncios de catálogo con el producto exacto | Lo de arriba: `dataLayer`, catálogo, cuentas y presupuesto | Cuesta dinero; solo con consentimiento de marketing |
+
+Recomendación: empezar por el propio sitio y el segundo empujón (sin cuentas nuevas ni datos que salgan de Aller),
+preguntar a Aller por su inventario y probar Meta con presupuesto de una marca.
+
+**Preguntas para Aller:** ¿su ad server segmenta por audiencias propias? ¿qué id cruza sus sitios? ¿qué parte de los
+lectores de Mote & Livsstil acepta marketing en Didomi? ¿tienen píxel de Meta y cuenta de anuncios para el sitio? ¿qué
+tráfico de vuelta tiene Mote & Livsstil (lectores que repiten en 7 días)?
+
 ## Por qué desde Aller y no desde la marca
 
 - Los datos del lector se quedan con quien tiene la relación y el consentimiento (Aller). Pasar los eventos al píxel de
