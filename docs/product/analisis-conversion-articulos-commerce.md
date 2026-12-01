@@ -192,7 +192,7 @@ nada le trae de vuelta. Tampoco contamos lo que el artículo hace vender en la t
   hace Villoid con Dagbladet) o pedir a la marca sus ventas de los productos del artículo en los días de empujón.
 - **Volver a traer al lector, desde el lado del publisher:** audiencias de Aller con quien abrió un producto o dejó el
   carrito, y anuncios que lleven de vuelta al artículo con el carrito guardado. La compra sigue siendo nuestra. Pasar
-  datos del lector al píxel de la marca exige consentimiento y el acuerdo de Aller: no por defecto.
+  datos del lector al píxel de la marca exige consentimiento y el acuerdo de Aller: no por defecto. Propuesta técnica: [retargeting desde el publisher](retargeting-desde-el-publisher.md).
 
 Lectura: confirma la hipótesis 2 y la 8. Convierte por la intención (quien entra busca ofertas, en Black Week) y por la
 ventaja explícita en cada tarjeta, no por el layout en sí ni por no salir. La oportunidad para Vio es juntar las dos
