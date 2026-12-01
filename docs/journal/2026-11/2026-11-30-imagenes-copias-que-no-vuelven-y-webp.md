@@ -146,3 +146,17 @@ Kondomeriet × VG y por qué son bajos.
   en el HTML publicado) ahora que acaba Black Week.
 - Kondomeriet: subir el carrusel, cambiar el primer producto, botón de Vipps fijo en la ficha, pintar nombre y foto
   en el HTML publicado.
+
+> [claude, 2026-12-01] **SDK 0.44.1 publicada y en Replit; medida repetida.** Angelo publicó la 0.44.1 a las 07:56 UTC (el primer intento dio 404 porque la sesión de `npm login` de ayer había caducado: sin sesión npm responde 404, no 401, al PUT). Replit subió la build `index-BFhdx0ge.js` hacia las 12:35 UTC. En el artículo de Boots las 26 tarjetas salen con `…medium.webp` y sin `srcset` ni `sizes`, en el HTML del servidor y tras montar. Siete pasadas de Lighthouse 12 (mismas condiciones que el 27/11 y el 30/11):
+>
+> | | 27/11 (JPEG 500) | 30/11 (0.44.0) | 1/12 (0.44.1) |
+> |---|---|---|---|
+> | FCP móvil lento | 1,99–2,34 s | 2,12–2,49 s | 2,24–2,35 s |
+> | FCP móvil sin límite | 0,56–0,96 s | 0,91 s | 0,64–0,87 s |
+> | FCP escritorio | 0,61–0,69 s | 0,96–1,18 s | 0,62–0,65 s |
+> | Imágenes de producto, móvil lento | 8 / 388 KB | 18 / 585 KB | 9 / 136 KB |
+> | Imágenes repetidas en dos tamaños | 0 | 9 | 0 |
+> | Última foto de producto, móvil lento | 10,1–13,8 s | 11,6–14,1 s | 4,7–4,8 s |
+> | Peso total de la página, móvil lento | 1,93 MB | 2,0–2,2 MB | 1,70 MB |
+>
+> El primer pintado no cambia (no depende de las fotos); lo que cambia es que las fotos de arriba terminan de llegar en 4,7 s en vez de 10–14 s y con un tercio de los datos. El LCP de Lighthouse en móvil lento (~11 s) es el aviso de cookies de Didomi, no una tarjeta. En Chrome real: ficha `…large.webp`, miniatura del carrito `…thumbnail.webp`, 9 peticiones de imagen y ninguna repetida al recorrer el artículo. No abrí la caja de Kustom. Lo que queda grande y es de Replit: `author-silje.png` (199 KB para un avatar de 30 px), la imagen de cabecera (131 KB) y `window.__SEO_HTML__` aún en el HTML. Bloque E de la tarjeta de Alan (S8MLhT5c) reescrito para la 0.44.1.
