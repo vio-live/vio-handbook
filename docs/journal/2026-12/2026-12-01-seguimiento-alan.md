@@ -67,6 +67,8 @@ Angelo decida si se cierra sin «Cancel»).
   (`/skjonnhet/trender/16-skjonnhetsfavoritter-…`) y Kondomeriet (`vg.no/annonsorinnhold/kondomeriet/black-week-2026-b`),
   las cuatro con 200. De QKC no hay artículo conocido (el `10-nyheter-vi-onsker-oss-na` es de la campaña 2, Careless);
   pregunta abierta a Angelo.
+- **20:13 UTC, F1 tildado** (Boots en prod sin `boots.no`). Comprobado en el HTML del artículo a las 20:18: 0 imágenes
+  de `boots.no`, 87 direcciones distintas de `container.vio.live` (103 apariciones `.webp`, 17 `.jpg`). Confirmado.
 
 ## Decisions
 
