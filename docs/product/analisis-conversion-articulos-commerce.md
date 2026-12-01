@@ -162,6 +162,27 @@ conocida no es lo que decide.
 - [M] No sabemos cuántos abren el artículo: no llega `session_start`, Replit descarta los eventos sin bloque y ningún
   enlace lleva UTM.
 
+## Comparación: dagbladet.no/black-friday (1/12)
+
+Aller dice que esa página convierte mejor que cualquier artículo. Lo que es [C]:
+
+- **No vende en la página:** es un feed de ofertas de afiliación. Los 35 enlaces de compra van a redes de afiliados
+  (Tradedoubler, Awin, Adtraction, TradeTracker…) y abren la tienda en otra pestaña («Klikk her ↗»). La compra pasa en
+  Boozt, Komplett, Sephora, Kitch'n…, donde el comprador ya tiene cuenta y confianza.
+- **Es una página de intención, no un artículo:** buscador «Hva ønsker du å kjøpe?», filtros por categoría, y cada
+  tarjeta es una oferta con su gancho visible (−50 %, «opptil 70 %», código, «testvinner», «−2 800 kr») y el logo de una
+  tienda conocida. No hay que leer nada para entender qué se gana. Está marcada «Annonsørinnhold».
+- **Villoid sale ahí** con códigos «PINK25» y «OSMINE30»: las marcas dan a la página de afiliación las ventajas que no
+  dan a nuestros artículos.
+- **Las cifras no se comparan tal cual [S]:** la afiliación atribuye cualquier compra en la tienda dentro de la ventana de
+  la cookie (a menudo 30 días, cualquier producto); nosotros contamos solo la compra del producto en la misma sesión.
+  Antes de aceptar «convierte mejor», pedir a Aller su definición (¿clic → venta según la red?, ¿ventana?, ¿qué cuenta
+  como venta?).
+
+Lectura: confirma la hipótesis 2 y la 8. Convierte por la intención (quien entra busca ofertas, en Black Week) y por la
+ventaja explícita en cada tarjeta, no por el layout en sí ni por no salir. La oportunidad para Vio es juntar las dos
+cosas: el formato de feed de ofertas con compra directa con Vipps y una ventaja exclusiva.
+
 ## Qué hacer, por orden
 
 Formato: **qué** · quién · por qué.
