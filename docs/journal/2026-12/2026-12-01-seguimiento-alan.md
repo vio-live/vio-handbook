@@ -1,0 +1,32 @@
+---
+date: 2026-12-01
+session: guardia sobre Alan (QA)
+participants: [angelo, claude]
+status: live
+---
+
+# Guardia sobre Alan, 1/12
+
+## Goal
+Seguir lo que Alan reporta en Trello hoy, verificarlo y contestarle. Cola: [S8MLhT5c](https://trello.com/c/S8MLhT5c)
+(imágenes: C3, E, F) y [KSIF4mm8](https://trello.com/c/KSIF4mm8) (Vio Sync en la demo, 18/19, pendiente de que
+Angelo decida si se cierra sin «Cancel»).
+
+## Done
+- **La guardia arrancó tarde, a las 13:10 UTC.** Alan había escrito desde las 12:34 sin respuesta; Angelo lo avisó.
+- **12:37–12:47 UTC, S8MLhT5c bloque D (API en QA), 4/4.** Revisado en sus capturas: una imagen nuestra (420295)
+  trae las seis direcciones de `sizes`; una que no es nuestra trae `sizes: null` con su `url`; la consulta sin
+  `sizes` responde como antes.
+- **13:01 UTC, Alan prueba el bloque E en una página de Vev y ve `…large.jpg`.** Es lo esperado: el repo `vev`
+  lleva su propia copia de la SDK (`vio-sdk/`, 0.40.1, última del 17/11) y `card-view.tsx` pinta
+  `primaryImageUrl()`, o sea la `url`. Vev todavía no usa `imageSources`; es trabajo aparte.
+  - 13:09 UTC, respuesta a Alan: el bloque E se hace con la página de ejemplo de `vio-web-sdk` (`main` = 0.44.1,
+    `npm run dev`, `?env=testing`). Lista E y descripción de la tarjeta corregidas para decirlo.
+  - Otra sesión (la de `vio-backend`, la de la SDK) ya había adaptado los puntos de E a la 0.44.1 a las 12:46 UTC; al
+    editar pisé el texto de E1 y lo restauré tal cual.
+
+## Decisions
+
+## Blockers
+
+## Next session
