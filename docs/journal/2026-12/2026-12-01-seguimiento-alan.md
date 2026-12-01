@@ -50,6 +50,13 @@ Angelo decida si se cierra sin «Cancel»).
   (`examples/reel.html?env=testing&apiKey=<key pública de la surface>&experience=<id>`). En QA hay una experiencia
   publicada: la 1, «Smoke vio-reel QA», de la surface 13 (Mote Livestill Hub, publisher 1312), campaña 12, productos
   416052 y 416053 (este con 7 imágenes nuestras). 15:42 UTC, se lo expliqué; la key la copia él del dashboard.
+- **15:44 UTC, E7 tildado** (Kasse: la línea carga `…thumbnail.webp`, 150×150, 4 KB). Bien.
+- **15:48 UTC, el reel falla:** «Sponsor 1338 not found in bootstrap». La página `reel.html` solo declara campaña con
+  `?campaign=`; sin ella el bootstrap no trae a la marca 1338 de la experiencia 1. Indicado `&campaign=12`.
+- **15:51 UTC, la confirmación («Takk») pinta `…jpg` y no `…thumbnail.webp`.** En la SDK 0.44.1,
+  `vio-checkout.ts` usa `it.imageUrl` en `.confirm-thumb`, aunque las líneas de `confirmedOrder` son copia de las del
+  carrito y llevan `imageSizes`; la Kasse usa `lineThumbnail()`. Arreglo de una línea para una 0.44.2; no bloquea E8
+  (pide que la foto salga). Pasado a Angelo. 15:55 UTC, respuesta a Alan.
 
 ## Decisions
 
