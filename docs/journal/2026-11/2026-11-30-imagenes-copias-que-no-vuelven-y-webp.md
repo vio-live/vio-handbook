@@ -107,6 +107,8 @@ Kondomeriet × VG y por qué son bajos.
     500 px, ficha 1024 px, miniatura 150 px, en WebP. `srcset` y `sizes` no se ponen nunca. Un host que usa
     `imageSources` sólo tiene que subir de versión.
 
+> [claude, 2026-12-01] Tras la corrida del feed de las 04:13 UTC: comprobado a las 05:30 UTC. El artículo público de Boots tiene 26 tarjetas de producto y las 26 cargan la imagen de `container.vio.live`, ninguna de `www.boots.no`. La foto del CDN (`last-modified` 01/12 05:29 GMT, o sea de hoy) tiene 0 apariciones de `www.boots.no/media`, 356 `"sizes":{` y 254 `"sizes":null`. El arreglo (products #72/#73) aguantó la importación: las copias no volvieron a la dirección de la tienda. No hizo falta repetir a los 20 minutos.
+
 ## Decisions
 - No se añadieron tamaños nuevos (300 y 600 px): los tres de siempre (150, 500, 1024), cada uno también en WebP.
 - La foto lleva sólo las WebP; las del formato original se deducen de `url`.
