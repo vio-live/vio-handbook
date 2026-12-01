@@ -203,6 +203,11 @@ Careless `vio-sync-5`, Villoid `vio-sync-6`.
 > bare kodene, vi endrer ingenting i butikken. Si fra hvis dere har spørsmål!
 
 ## Next session
+> [claude, 2026-12-01] **Villoid aceptó `read_discounts` el 1/12 a las 13:22 UTC** tras el correo (en inglés) de
+> Angelo, y ya ve sus 166 productos en la app. Sus códigos están recorridos: ninguno sirve para una campaña pública;
+> se les pide uno propio para Vio. Detalle en
+> [2026-12-01-shopify-villoid-permiso-y-colas](../2026-12/2026-12-01-shopify-villoid-permiso-y-colas.md).
+
 1. Cuando Daniel abra la app, confirmar en `vercel logs` de `vio-sync-client` que no hay `failed: timeout` y que
    ve los 166.
 2. Cuando Villoid acepte `read_discounts`:

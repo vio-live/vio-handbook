@@ -81,9 +81,23 @@ Angelo decida si se cierra sin «Cancel»).
   (marca 1338) ya no está activa ahí. No es de las imágenes (`vio-reel.ts` usa `imageSources(…, 'card')`). Para probar
   E6 hace falta un reel publicado en una campaña activa (pestaña de reel de la campaña en el dashboard). 20:58 UTC,
   explicado a Alan.
+- **21:15 UTC, C3 con otra imagen:** `1782811486489.jpg` del 01/10, sus tres `.webp` del 30/11 11:47. Bien; confirmado
+  a las 21:23 con el resumen del día. **21:23 UTC, guardia cerrada** (QA se apaga a las 22:00 UTC).
 
 ## Decisions
+- El bloque E de S8MLhT5c se prueba en la página de ejemplo de `vio-web-sdk` (0.44.1), no en Vev: Vev lleva su propia
+  copia de la SDK (0.40.1) y todavía pinta la `url`.
+- E9 se aprobó con Safari en un iPhone real y Android solo en emulación; la salvedad queda escrita en la tarjeta.
 
 ## Blockers
+- **E6 (reel):** en QA no hay un reel publicado en una campaña activa de la surface 13 (la experiencia 1 es de la
+  campaña 12, que ya no está). Hace falta publicar uno desde la pestaña de reel de una campaña activa (30 o 32).
+- **QKC dentro de F3:** no se conoce un artículo suyo publicado; pregunta abierta a Angelo.
+- **Decisiones de Angelo pendientes:** fotos por variante en el dashboard (no existen; el backend las soporta); la
+  miniatura de la confirmación de la SDK (`it.imageUrl` en `.confirm-thumb`, arreglo para una 0.44.2); el pago con
+  Stripe en la emulación de Android (falta que Alan dé el mensaje); si se cierra KSIF4mm8 sin «Cancel».
 
 ## Next session
+- S8MLhT5c: Alan tilda F5 (se le dijo que vale) y hace E6 cuando haya reel publicado; QKC según lo que diga Angelo.
+- La guardia de mañana arranca al empezar el día de Alan, sin esperar a que Angelo lo pida; solo se pregunta si vale
+  la autorización de despliegue.

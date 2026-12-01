@@ -51,8 +51,12 @@ y los demás esperan.
 
 ## Pendiente
 
-- **El manejador de la DLQ que reencola todo sigue así en `products` y en `orders`**
-  (`order.busConsumer.service.ts`). Un mensaje que falle siempre da vueltas sin fin. Con mensajes cortos ya no
-  debería llegarle lo de la copia de imágenes, pero conviene contar intentos y parar.
+- ~~El manejador de la DLQ que reencola todo sigue así en `products` y en `orders`.~~
+  > [claude, 2026-12-01] Hecho y en QA, no en prod: la cuenta viaja en el mensaje (`metadata.dlqRequeues`) y a la
+  > tercera vuelta se descarta con un error en el log
+  > ([products#76](https://github.com/vio-live/vio-products-microservice/pull/76),
+  > [orders#55](https://github.com/vio-live/vio-orders-microservice/pull/55)). En `products` el mismo PR quita un
+  > segundo consumidor por pod (el servicio estaba en los `providers` de dos módulos), que pedía cada copia de
+  > imágenes dos veces por pod. Journal: `2026-12-01-shopify-villoid-permiso-y-colas`.
 - Revisar los demás `consolidate-*` y trabajos por usuario o por catálogo de los microservicios con el mismo
   criterio.
