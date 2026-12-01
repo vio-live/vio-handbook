@@ -33,6 +33,9 @@ Angelo decida si se cierra sin «Cancel»).
     dashboard (`dashboard-staging.ecom.vio.live/assets/flags/currency/nok.svg`). No viene de este cambio. Solo esos
     6 en todo QA (tabla `image`, ids 407274–410049); el origen probable es una edición a mano en el dashboard. Sin
     mirar en prod.
+- **13:54 y 14:02 UTC, E3 y E4 tildados por Alan** (ficha `…large.webp`, miniaturas `…thumbnail.webp`). Bien en sus
+  capturas; una de las miniaturas es una foto subida hoy desde el dashboard (`products/Boots-1-…thumbnail.webp`), así
+  que las subidas nuevas también sacan WebP. 14:10 UTC, confirmado; sigue pendiente la captura de Red de E1.
 
 ## Decisions
 
