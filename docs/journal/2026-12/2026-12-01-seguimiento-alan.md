@@ -36,6 +36,14 @@ Angelo decida si se cierra sin «Cancel»).
 - **13:54 y 14:02 UTC, E3 y E4 tildados por Alan** (ficha `…large.webp`, miniaturas `…thumbnail.webp`). Bien en sus
   capturas; una de las miniaturas es una foto subida hoy desde el dashboard (`products/Boots-1-…thumbnail.webp`), así
   que las subidas nuevas también sacan WebP. 14:10 UTC, confirmado; sigue pendiente la captura de Red de E1.
+- **14:35 UTC, captura de Red de E1** (filtro Img): cada tarjeta con imagen nuestra pide su `…medium.webp` una vez;
+  el `…large.webp` es el de la ficha abierta. El `1789055319219.jpg?size=large` es el 416095, que en QA apunta a una
+  imagen de prod (`container.vio.live/reachu-uploads-production/…`): no es nuestra en QA y carga como antes.
+- **14:41 UTC, aviso de Alan: el dashboard no deja poner imágenes a las variantes** de un producto creado en Vio.
+  Comprobado en `webapp-vio-commerce` (`src/views/product-detail/variants-tab.jsx`, `develop` y `master`): la pestaña
+  Variants nunca ha tenido ese campo. No es regresión. El backend sí guarda fotos por variante (`image.variant_id`;
+  Shopify y el feed las traen). Pasado a Angelo como mejora. Para E5, el 420294 (feed de 1349): variantes 400678 y
+  400679 con foto propia cada una. 14:51 UTC, respuesta a Alan.
 
 ## Decisions
 
