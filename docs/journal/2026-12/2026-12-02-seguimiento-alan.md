@@ -101,6 +101,13 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   lista 5 cerrada (8/8). 100 caracteres sin romper el campo. Lista 6, punto 2 (recargar, atrás/adelante, cerrar y
   abrir) tildado por su palabra, sin descuento doble. 19:34 UTC, confirmado.
 
+- **19:37 UTC, #494 lista 6 punto 3 (dos pestañas) tildado, con un hallazgo posible.** Antes de pagar, la pestaña 1
+  enseñaba 379 + 10 = 389, sin descuento, campo vacío y Stripe activo (el código se quitó con «Fjern» en la otra
+  pestaña). La orden 4782 (19:35:55 UTC, Vipps) se cobró 332,15 con el 15 % de la campaña (−56,85), y el «Takk» lo
+  enseña así. El carrito y el cobro no coinciden (a favor del comprador). Hipótesis sin verificar: tras «Fjern», la SDK
+  vuelve a aplicar el código de la campaña al construir el pago (`ensureDiscountCodes` antes de checkout/pago). Pedido
+  a Alan: el importe de la pantalla de Vipps y repetirlo en una sola pestaña. 19:43 UTC.
+
 ## Decisions
 
 ## Blockers
