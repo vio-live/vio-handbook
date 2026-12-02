@@ -46,6 +46,19 @@ Leído con el permiso `read_discounts` de la conexión 542 (solo lectura, Admin 
 descuentos con código (`codeDiscountNodes`); los pedidos que Vio crea en Shopify no pasan por su checkout, así que un
 descuento automático nunca se aplica allí.
 
+- **Diseño:** tres agentes de lectura (lado Shopify; carrito y pagos; bootstrap, gateway y SDK) y, con eso,
+  [ADR-0044](../../decisions/0044-promociones-automaticas-de-la-marca.md) con el contrato v1. Hallazgos que lo
+  condicionan:
+  - las etiquetas de Shopify se piden por GraphQL pero `transfromShopifyProduct` no las guarda (`product.tags`
+    `varchar(255)`);
+  - `createOrder` es REST con un solo código;
+  - el calculador `cartDiscounts` de shopcart ya sabe de mínimos por líneas propias;
+  - Kustom, Klarna y Stripe construyen sus propias líneas de descuento (fase 2);
+  - Vev pinta insignia si ve `discount`/`discount_percentage`;
+  - la app de Villoid no tiene `write_draft_orders` (descarta que Shopify calcule).
+- **Implementación lanzada** (cinco agentes, uno por repo, rama local `feature/promociones-marca` en
+  `~/vio-commerce/worktrees/<svc>-promociones-marca`, sin push): extensions, shopcart, graphql, campaigns y web-sdk.
+
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
