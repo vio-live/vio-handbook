@@ -15,8 +15,8 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
 ## Done
 - **09:10 UTC, arranque.** QA arriba (200). Alan sin actividad en Trello desde las 21:15 UTC de ayer; mandó a Angelo
   un resumen («el 99 % de la tarjeta re-testeado», faltan E6 y F5).
-- **F5 comprobado en prod.** El feed de la cuenta 1308 corrió a las 03:13 UTC en trozos de 5 minutos; a las 04:13 UTC
-  la consolidación de imágenes (`consolidate-images-user`) terminó en una pasada (`processed:4 lastId:422676
+- **F5 comprobado en prod.** A las 04:13 UTC, tras la importación, la consolidación de imágenes de la cuenta 1308
+  (Boots, de imágenes (`consolidate-images-user`) terminó en una pasada (`processed:4 lastId:422676
   more:false`), un solo consumo, sin reentregas. A las 09:10 UTC el HTML del artículo de Boots tiene 0 fotos de
   `www.boots.no`, 70 direcciones distintas de `container.vio.live` (103 `.webp`, 17 `.jpg`) y las 17 fichas con
   `"sizes":{`.
