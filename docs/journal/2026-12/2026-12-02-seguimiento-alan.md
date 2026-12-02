@@ -57,6 +57,11 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   `discount.ref` de `QA-RCOL15` y `discountCode: null`; el texto del código no aparece. Avisado a Alan: lista 3
   desbloqueada.
 
+- **16:21 UTC, lista 3 de la #494 tildada:** artículo `replit-codigos-alan` en la copia de Replit (surface de QA
+  `f17c3ac0…`, sponsor 1340, campaña 36, Vio activado; carrusel con los 9 productos y dos bloques sueltos). Comprobado en
+  el HTML del artículo y con `coupons/resolve`: `QA-RCOL15` cubre 8 de los 9 del artículo; fuera queda 412004
+  («Ølglass 35 cl»). `QA-RPROD20` cubre 411996 y 411997. Confirmado a Alan con esa tabla para las listas 4 y 5.
+
 ## Decisions
 
 ## Blockers
