@@ -81,3 +81,7 @@ publisher. Por defecto está apagada: así no cambia nada para las marcas que no
   se activa por marca.
 - Villoid tiene dos fuentes del precio más bajo (Swym en el tema y `custom.lowestprice`). Para Villoid se configura
   `custom.lowestprice` hasta que la marca confirme cuál es la buena.
+
+> [claude, 2026-12-03] Aclaración tras la revisión: un precio de comparación quitado en Shopify se guarda como `0`, no
+> como `null`. Es la convención de todo Vio: GraphQL solo manda `compare_at` cuando es mayor que 0, y la SDK solo tacha
+> cuando `compare_at` es mayor que el precio.
