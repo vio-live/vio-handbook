@@ -97,6 +97,10 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   gana al de la campaña (−10 %, «Rabatt (QA-R10)»); vacío lo olvida y vuelve el 15 % de la campaña. 19:24 UTC,
   confirmado.
 
+- **19:26–19:27 UTC, #494:** captura de `QA-RMIN500` por debajo del mínimo («Handlekurven er under minstebeløpet…»):
+  lista 5 cerrada (8/8). 100 caracteres sin romper el campo. Lista 6, punto 2 (recargar, atrás/adelante, cerrar y
+  abrir) tildado por su palabra, sin descuento doble. 19:34 UTC, confirmado.
+
 ## Decisions
 
 ## Blockers
