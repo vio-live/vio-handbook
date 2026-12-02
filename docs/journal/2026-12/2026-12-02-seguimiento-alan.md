@@ -86,6 +86,11 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   - Orden 4780 (18:35 UTC): 411998 a 40,41 (44,90 −10 %), total 50,41; pendiente de que Alan la cuente.
   18:38 UTC, respuesta a Alan.
 
+- **18:42 UTC, `QA-RLIMIT1` (1 uso) entra dos veces:** órdenes 4780 (18:35:56) y 4781 (18:38:33), 2 min 37 s, las dos a
+  50,41 (411998 −10 %). A las 18:46 `coupons/resolve` ya da `COUPON_USAGE_LIMIT`. Es la limitación aceptada por Angelo
+  el 17/11 (`QA-LIMIT1D`, órdenes 4759/4760): Vio usa la cuenta de usos de Shopify, que llega con minutos de retraso.
+  18:47 UTC, explicado a Alan; que lo tilde con esa nota.
+
 ## Decisions
 
 ## Blockers
