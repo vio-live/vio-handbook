@@ -50,7 +50,7 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   responde 200 (la app gemela vuelve a refrescar el token) con sus 10 códigos `QA-R*` y el estado correcto de cada uno
   (5 válidos; `QA-REXP` caducado, `QA-RFUT` programado; `QA-RSHIP`, `QA-RBXGY`, `QA-RONCE` no soportados con motivo).
   Campaña 36 «Shopify Alan»: surface 13, marca 1340, canal 529, `QA-RCOL15` activo (`source: store`, sin `problem`).
-  15:46 UTC, confirmado en la tarjeta; la lista 3 sigue pendiente de la surface de QA de Replit.
+  15:43 UTC, confirmado en la tarjeta; la lista 3 sigue pendiente de la surface de QA de Replit.
 
 ## Decisions
 
