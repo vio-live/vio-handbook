@@ -71,7 +71,7 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
 
 - **18:20–18:26 UTC, lista 5 de la #494, puntos 1–3 tildados.** 1 y 2 bien (`  qa-r10  ` entra; la fila muestra el
   código tal cual se tecleó). En el 3 faltaban los tres no soportados (`QA-RSHIP`, `QA-RBXGY`, `QA-RONCE`); pedidas
-  sus capturas a las 18:31 UTC. Hallazgo menor: con `COUPON_NOT_STARTED` la SDK 0.44.1 enseña el texto genérico
+  sus capturas a las 18:29 UTC. Hallazgo menor: con `COUPON_NOT_STARTED` la SDK 0.44.1 enseña el texto genérico
   «Rabattkoden kunne ikke brukes.» (`couponReasonText` no tiene caso para ese motivo). Mejora para Angelo, junto a la
   miniatura de la confirmación de una 0.44.2.
 
