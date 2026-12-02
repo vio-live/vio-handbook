@@ -52,6 +52,11 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   Campaña 36 «Shopify Alan»: surface 13, marca 1340, canal 529, `QA-RCOL15` activo (`source: store`, sin `problem`).
   15:43 UTC, confirmado en la tarjeta; la lista 3 sigue pendiente de la surface de QA de Replit.
 
+- **16:12 UTC, la surface de QA de Replit ya contesta** (`environment: testing`, `api-staging.vio.live`). Con su key, el
+  bootstrap (`/v2/mobile/config`) trae las campañas 36, 30 y 32; la 36 con sponsor 1340, `discountMethods: [vipps]`,
+  `discount.ref` de `QA-RCOL15` y `discountCode: null`; el texto del código no aparece. Avisado a Alan: lista 3
+  desbloqueada.
+
 ## Decisions
 
 ## Blockers
