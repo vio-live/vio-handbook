@@ -75,13 +75,50 @@ descuento automático nunca se aplica allí.
     solo métodos con descuento, `PROMOTION_CHANGED`. 1739 bien, 2 fallos previos (klarna-confirm). Sin publicar.
 - **Revisión cruzada lanzada:** dos revisores independientes (dinero y backend; front).
 
+- **Revisión cruzada** (dos revisores independientes) y correcciones:
+  - Bloqueante front: la ficha enseñaba precio de campaña junto a «Kjøp nå med Vipps» de una sola unidad (no cumple el
+    mínimo). Ahora lleva una línea con la condición y la compra rápida pasa por el carrito; si se cumple, solo métodos
+    con descuento.
+  - Bloqueante dinero: Apple Pay y Google Pay cobraban `totals.total` de otra lectura distinta de la de la guarda. Ahora
+    la guarda va sobre lo cobrado (`assertChargedDiscount`).
+  - Además:
+    - código de 0 ahorro fuera del pedido a Shopify;
+    - caché de shopcart compartida en Redis (o 20 s por pod);
+    - timeouts de pago a 8 s;
+    - comprobaciones baratas antes del SQL;
+    - sin promoción si la marca no puede cobrar con Vipps en esa moneda;
+    - mercado comprobado al completar Vipps estándar;
+    - `endsAt` nulo como abierta;
+    - recarga del carrito al acabar la promoción;
+    - `PROMOTION_MARKET_MISMATCH` en la SDK;
+    - bootstrap en paralelo con presupuesto de 1,5 s;
+    - `maxQuantity` en el bloque;
+    - los rechazos con código llegan como 400 con `extensions.code` en los 11 métodos (antes 500; también los códigos
+      que ya existían).
+  - Commits finales:
+    - extensions `0a75d70` `9f9934d`;
+    - shopcart `dde2743`;
+    - graphql `fa9c91f`;
+    - campaigns `5a4b3a1`;
+    - web-sdk `bb3f4d7` `53e25b6` `24de092`.
+- **Prueba con datos reales** (solo lectura, conexión 542):
+  - la consulta de la rama contra villoid.myshopify.com cuesta 99 puntos y devuelve 5 automáticos activos;
+  - el normalizador saca PARTY25 `supported` (25 %, mín. 2, máx. 80, 699 NOK, `["NO"]`, cualifica la colección «ALL»);
+  - los otros 4 salen `supported:false` con su motivo (`app:checkout-blocks`, `endless_type:conditional`,
+    `app:elisa-io`, `app:lookfy-lookbook-gallery`);
+  - el Hedvig (Shopify 8498005147845) está en «ALL» (`inCollection` true).
+- shopcart en prod tiene `CACHE_ENABLED=true`; QA sin comprobar (el clúster estaba apagado).
+
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
 - Pagos: Angelo, «empezamos con Vipps». Misma guarda que los códigos (métodos con `discounts`; hoy solo Vipps).
 
 ## Blockers
-- (diseño en curso)
+- Push, merge y despliegue en QA de las cinco ramas: pendiente del OK de Angelo. La SDK necesita una versión (0.45.0)
+  publicada por Angelo para Replit y Vev; en QA se prueba con la página de ejemplo construida desde la rama.
+- Para probar en QA hace falta un descuento automático en una tienda de QA (por ejemplo, uno básico del 25 % con mínimo de
+  2 en `alan-test-supplier`).
 
 ## Next session
 - Contrato común y agentes de implementación por repo (ramas locales; sin push ni despliegue sin OK).
