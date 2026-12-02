@@ -109,9 +109,47 @@ descuento automático nunca se aplica allí.
   - el Hedvig (Shopify 8498005147845) está en «ALL» (`inCollection` true).
 - shopcart en prod tiene `CACHE_ENABLED=true`; QA sin comprobar (el clúster estaba apagado).
 
+- **Uso real de Villoid desde el 1/7** (Admin API, solo lectura; 223.000 usos):
+  | Tipo | Usos |
+  |---|---|
+  | Automáticas semanales Endless | 73 % |
+  | Códigos de campaña públicos | 13 % |
+  | Klaviyo | 5 % |
+  | Automáticas de una marca | 3 % |
+  | Apps de 2025 | 3 % |
+  | Envío gratis | 2 % |
+  | Clientes concretos | 1 % |
+  De 89 automáticas, la v1 leía 70 (94 % de sus usos). Angelo: «ve con los de 2026 y que no sean específicos o de
+  cumple» → [ADR-0045](../../decisions/0045-envio-gratis-y-fase-2-de-promociones.md).
+- **Capturas de villoid.no** (carrito anónimo, vaciado): ficha con «Opprinnelig» y bloque de campaña, cabecera de
+  colección, carrito con 1 artículo (píldora «Tilgjengelig», frase y 3 sugerencias) y con 2 (chip «PARTY25 −350 kr», «Rabatt
+  −349», total 1.049).
+- **Precio de antes y después de Villoid** (`theme.js` `updateCompareHistoricalPrices`):
+  - «Opprinnelig» es su `compare_at` (= precio en todos los productos);
+  - «Siste laveste pris» sale del `lowestPrice` de Swym (el producto tiene además `custom.lowestprice`);
+  - el precio efectivo es `round(precio × (1 − pct))` con una promoción viva.
+  Angelo: «agrégalo al SDK automático, que se active desde Vio» →
+  [ADR-0046](../../decisions/0046-precio-antes-y-despues-activable-desde-vio.md).
+- **Fase 2 y ADR-0046 implementados en ramas locales:**
+  - extensions hasta `ea260ed`: Endless condicional, mercados (necesita `read_markets`), HØST20, envío gratis
+    (códigos y automático), envío en el pedido a Shopify, webhooks `discounts/*` y metafield del precio más bajo;
+  - shopcart `162db21`: envío gratis;
+  - graphql `32e3333` `95e315e` `47a029e`;
+  - campaigns `f635c4c` `b200def`: `kind`, colores desde `origin_tags`, API y bootstrap de `priceDisplay`;
+  - web-sdk hasta `82759d5`: envío gratis, sugerencias, `<vio-promotion-banner>`, colores, retoques como Villoid,
+    antes/después, Vipps `PROMOTION_MARKET_MISMATCH`;
+  - kernel `6972876` (`1793500000000-product-origin-tags`) y `bd35d9f` (`1793600000000-brand-price-display`);
+  - products `3b58a55`: etiquetas, precio más bajo y `compare_at` del producto desde la primera variante;
+  - api `aeabef5`: `lowest_price`;
+  - webapp `2882475` `d87f2fd`: tarjeta «Price display» en /discounts;
+  - vio-shopify-sync `d9b58f7` (`feature/discount-webhooks`): topics `discounts/*` en las apps de cliente.
+- **Segunda revisión cruzada lanzada.**
+
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
+- Alcance (Angelo): todo lo de 2026 para cualquier comprador; fuera Klaviyo, cumpleaños, clientes concretos, 2025 y Suecia.
+- Precio de antes y después activable por marca desde Vio, apagado por defecto (ADR-0046).
 - Pagos: Angelo, «empezamos con Vipps». Misma guarda que los códigos (métodos con `discounts`; hoy solo Vipps).
 
 ## Blockers
