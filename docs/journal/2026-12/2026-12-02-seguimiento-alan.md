@@ -45,6 +45,13 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
     (`unavailable: status_401`, token caducado). Alan tiene que arrancar la app gemela (`custom/client-app`) antes;
   - en la surface 13 no hay campaña de la marca 1340 (solo la 12, la 30 y la 32): la crea Alan.
 
+- **11:03–15:12 UTC, vueltas sin actividad de Alan.** La surface de QA de Replit sigue «ikke tilgjengelig» en cada vuelta.
+- **15:27–15:38 UTC, Alan empieza la #494:** listas 1 y 2 tildadas. Comprobado desde QA: `coupons/list` de la 1340
+  responde 200 (la app gemela vuelve a refrescar el token) con sus 10 códigos `QA-R*` y el estado correcto de cada uno
+  (5 válidos; `QA-REXP` caducado, `QA-RFUT` programado; `QA-RSHIP`, `QA-RBXGY`, `QA-RONCE` no soportados con motivo).
+  Campaña 36 «Shopify Alan»: surface 13, marca 1340, canal 529, `QA-RCOL15` activo (`source: store`, sin `problem`).
+  15:46 UTC, confirmado en la tarjeta; la lista 3 sigue pendiente de la surface de QA de Replit.
+
 ## Decisions
 
 ## Blockers
