@@ -184,3 +184,7 @@ En `buildSponsorBlock`, `commerce.promotions: [{ id, title, percentage, startsAt
    la tienda de QA (`alan-test-supplier`) y fixtures con los metafields reales de Villoid.
 2. Sugerencias de productos para desbloquear; etiquetas de Shopify en Vio (columna TEXT) y colores de insignia;
    webhooks `discounts/*` para invalidar la caché; Kustom, Klarna y Stripe.
+
+> [claude, 2026-12-02] Aclaración tras la revisión cruzada: el mínimo de importe y el de unidades se miden sobre las
+> **líneas que cualifican**, a precio de lista (como dice el contrato de shopcart), no sobre todas las líneas de la marca
+> como decía «Consecuencias». Es más estricto que Endless cuando la colección que cualifica es menor que el carrito.
