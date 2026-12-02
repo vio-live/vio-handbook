@@ -108,6 +108,12 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   vuelve a aplicar el código de la campaña al construir el pago (`ensureDiscountCodes` antes de checkout/pago). Pedido
   a Alan: el importe de la pantalla de Vipps y repetirlo en una sola pestaña. 19:43 UTC.
 
+- **19:47–19:49 UTC, #494:** Alan dice que la pestaña 1 sin código «es porque se quitó» y no contesta las dos
+  preguntas. Lista 6 punto 4 tildado: `QA-RCOL15` desactivado en Shopify con el carrito abierto → al pulsar «Betal med
+  Vipps», «Rabattkoden er ikke lenger gyldig. Handlekurven er oppdatert – prøv igjen.» y total 389. Bien. El código
+  quedó desactivado: pedido que lo reactive (es el de la campaña 36). Repetida la petición de la prueba en una sola
+  pestaña. 19:53 UTC.
+
 ## Decisions
 
 ## Blockers
