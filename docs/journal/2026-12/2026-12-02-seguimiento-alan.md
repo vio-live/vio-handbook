@@ -91,6 +91,12 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   el 17/11 (`QA-LIMIT1D`, órdenes 4759/4760): Vio usa la cuenta de usos de Shopify, que llega con minutos de retraso.
   18:47 UTC, explicado a Alan; que lo tilde con esa nota.
 
+- **19:11–19:21 UTC, #494:** `QA-RLIMIT1` tildado con la nota de la limitación; lista 5 completa salvo la captura de
+  `QA-RMIN500` por debajo del mínimo (pedida tres veces). «Bruk» se bloquea al primer clic (una llamada); texto con
+  `<b>` y comillas sale como texto («Rabattkoden finnes ikke.»), sin inyección. Lista 6, punto 1: `?vio_discount=QA-R10`
+  gana al de la campaña (−10 %, «Rabatt (QA-R10)»); vacío lo olvida y vuelve el 15 % de la campaña. 19:24 UTC,
+  confirmado.
+
 ## Decisions
 
 ## Blockers
