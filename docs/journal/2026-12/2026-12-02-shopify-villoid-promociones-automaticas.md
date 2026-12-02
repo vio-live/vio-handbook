@@ -59,6 +59,22 @@ descuento automático nunca se aplica allí.
 - **Implementación lanzada** (cinco agentes, uno por repo, rama local `feature/promociones-marca` en
   `~/vio-commerce/worktrees/<svc>-promociones-marca`, sin push): extensions, shopcart, graphql, campaigns y web-sdk.
 
+- **Implementación v1 terminada en ramas locales** (`feature/promociones-marca`, sin push; `node_modules` enlazados de
+  otros worktrees porque el registro privado da 404 con el kernel 1.0.294):
+  - extensions `095b1c9` `a8c14f6` `5844389`: `POST /promotions/live` y `/promotions/eligibility` (Basic y Endless;
+    otros tipos `shopify_other`, `supported:false`; 502 con cuerpo si Shopify no responde; Redis 5 min); pedido a Shopify
+    con el título como código o en `note_attributes`, y nunca un código nulo. jest 684/686 (2 fallos previos).
+  - shopcart `e9e086e` `ea7e577` `eac4ee1`: cálculo por unidad con conjuntos de cualificación y destino, pistas, guarda
+    de pago (`PROMOTION_PAYMENT_METHOD_UNSUPPORTED`, `PROMOTION_CHANGED`, `PROMOTION_MARKET_MISMATCH`), foto de Vipps y
+    `applied_promotions`. 1476 bien, 6 fallos previos en `store-coupon-cart`.
+  - graphql `b7c6d3c` `45c71dc`: `promotions`, `promotion_hints`, `price.promotion_id`, `totals.promotion_discounts`.
+    739/739.
+  - campaigns `4ba1499` `bf2d451`: `commerce.promotions[]` en el bloque del sponsor (bootstrap, marcas y foto del CDN),
+    tope de 500 productos del canal, 502 = desconocido 10 s. 661 bien.
+  - web-sdk `6e1f136` `9c7559c` `2aafcc4`: insignia y precio de campaña en tarjetas y ficha, «Kampanje (TÍTULO)», pistas,
+    solo métodos con descuento, `PROMOTION_CHANGED`. 1739 bien, 2 fallos previos (klarna-confirm). Sin publicar.
+- **Revisión cruzada lanzada:** dos revisores independientes (dinero y backend; front).
+
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
