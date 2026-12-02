@@ -145,6 +145,32 @@ descuento automático nunca se aplica allí.
   - vio-shopify-sync `d9b58f7` (`feature/discount-webhooks`): topics `discounts/*` en las apps de cliente.
 - **Segunda revisión cruzada lanzada.**
 
+- **3/12 madrugada: segunda revisión cruzada y correcciones; ADR-0047.**
+  - Revisión del front, dos bloqueantes: el envío gratis quedaba viejo en el carrito tras cambiar la entrega; el «−X %»
+    se calculaba contra un precio distinto del tachado. Corregidos en la SDK `1db1c2e`.
+  - Revisión del backend, sin bloqueantes:
+    - el envío gratis de 0 se colaba por la guarda con Klarna, Kustom y Qliro;
+    - el mínimo del envío gratis combinado iba a precio de lista;
+    - el pedido a Shopify iba sin línea de envío;
+    - las migraciones no eran INSTANT;
+    - un fallo puntual borraba el precio más bajo;
+    - la caché no se invalidaba tras el UPDATE.
+    Corregidos en shopcart `8b62e8e`, extensions `261f33d` `e6ceb6c`, kernel `9d031b7` y products `158010c`.
+  - [ADR-0047](../../decisions/0047-promociones-gestionadas-por-campana-y-sdk-automatica.md) (Angelo: «lo gestionamos
+    desde el dashboard en la campaña», «el SDK debería arreglarlo automáticamente»):
+    - kernel `cd6348a` (tabla `surface_campaign_promotion_settings`);
+    - campaigns `d91512c` (API y bootstrap por campaña);
+    - shopcart `8b62e8e` (campaña de cada línea desde `cart_item.origins`);
+    - SDK `94d98b2` (tarjetas del host con `data-vio-*` y cabecera automática en `[data-vio-campaign]`);
+    - webapp `b210866` (sección «Promotions» en cada sponsor de la campaña).
+  - Texto para Replit (SDK 0.45.0 y dos atributos en sus tarjetas) en el
+    [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
+- **Autorización de Angelo:** desplegar a QA, replicar allí la configuración de Villoid, verificar y subir a prod.
+- **Pendiente de Angelo:**
+  - sí explícito para instalar Endless Discount Options en una tienda de QA;
+  - publicar en npm el kernel (migraciones 1793500000000, 1793600000000 y 1793700000000) y la SDK 0.45.0, porque el
+    clasificador bloquea `npm publish`.
+
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
