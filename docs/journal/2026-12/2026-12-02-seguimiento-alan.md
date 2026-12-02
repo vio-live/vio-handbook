@@ -62,6 +62,13 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   el HTML del artículo y con `coupons/resolve`: `QA-RCOL15` cubre 8 de los 9 del artículo; fuera queda 412004
   («Ølglass 35 cl»). `QA-RPROD20` cubre 411996 y 411997. Confirmado a Alan con esa tabla para las listas 4 y 5.
 
+- **16:32–17:47 UTC, Alan sin acciones** (ni en Trello ni pedidos en QA).
+- **18:01–18:15 UTC, lista 4 de la #494 tildada (6/6).** Compra 1 = orden 4778 (QA, 18:12 UTC, Vipps, 239,50 NOK,
+  `price_compare_at` 280, envío 10) = pedido Shopify #1116 (`supplier_shopify_order_id` 19053320863902). Carrito:
+  Harvey ølkrus variante 6 a 270, «Rabatt lagt til», −40,50 (15 %), solo Vipps. Shopify: `QA-RCOL15` en el pedido,
+  pagado 239,50. Dashboard de Vio: 239,50. Network: el bootstrap trae `discount.ref` y `discountCode: null`. 18:19 UTC,
+  confirmado a Alan (y que no pegue la respuesta entera del bootstrap, que trae la key pública del canal).
+
 ## Decisions
 
 ## Blockers
