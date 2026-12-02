@@ -84,7 +84,7 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
     mostrando el código con «Fjern», como aplicado, sin el motivo («Handlekurven er under minstebeløpet…»). Para
     Angelo. Falta la captura de teclear el código por debajo de 500 (pedida).
   - Orden 4780 (18:35 UTC): 411998 a 40,41 (44,90 −10 %), total 50,41; pendiente de que Alan la cuente.
-  18:4x UTC, respuesta a Alan.
+  18:38 UTC, respuesta a Alan.
 
 ## Decisions
 
