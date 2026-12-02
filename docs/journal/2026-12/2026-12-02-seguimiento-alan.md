@@ -30,6 +30,21 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   `http://extensions/shopify/handleProductUpdated/422097` cortada por la malla (`upstream connect error … connection
   termination`) quedó sin capturar y tumbó el proceso. Pasado a Angelo.
 
+- **09:29–10:32 UTC, vueltas sin actividad de Alan.** El reel «Tst» sigue vacío.
+- **10:45 UTC, tarjeta nueva para Alan, [#494 i6y0IdLw](https://trello.com/c/i6y0IdLw)** (pedido de Angelo: los códigos
+  pasan a Replit; Alan prueba el flujo completo con foco en Replit, crea el código en Shopify y fuerza el front). 7 listas,
+  35 puntos: códigos en su Shopify, campaña nueva en la surface 13 con la marca 1340, artículo en el CMS de la copia de
+  Replit, camino feliz con el código de campaña, campo «Rabattkode», front forzado y después de pagar. Lo comprobado para
+  prepararla:
+  - la copia de pruebas ya inicializa la SDK con `discountField: true` (el campo sale aunque el artículo no tenga
+    código propio);
+  - sus artículos llevan `vioSurfaceId` de Replit: la surface de prod (`9447de1e…`) contesta en
+    `/api/vio/public-config`, la de QA (`f17c3ac0…`, la del artículo de prueba de la campaña 30) responde
+    «Vio-surface er ikke tilgjengelig». **Bloquea la lista 3**; pasado a Angelo, que está hablando con Replit;
+  - la tienda `alan-test-supplier` (1340) en QA: `connected=true`, sin falta de permiso, pero Shopify da 401
+    (`unavailable: status_401`, token caducado). Alan tiene que arrancar la app gemela (`custom/client-app`) antes;
+  - en la surface 13 no hay campaña de la marca 1340 (solo la 12, la 30 y la 32): la crea Alan.
+
 ## Decisions
 
 ## Blockers
