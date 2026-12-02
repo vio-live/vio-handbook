@@ -49,7 +49,7 @@ descuento automático nunca se aplica allí.
 ## Decisions
 - Angelo: el «bien hecho», genérico (promociones automáticas de la marca leídas de Shopify y aplicadas por Vio), no un
   apaño para Villoid.
-- Pagos: misma guarda que los códigos (métodos con `discounts`; hoy Vipps) hasta que Angelo diga otra cosa.
+- Pagos: Angelo, «empezamos con Vipps». Misma guarda que los códigos (métodos con `discounts`; hoy solo Vipps).
 
 ## Blockers
 - (diseño en curso)
