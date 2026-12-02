@@ -898,3 +898,42 @@ the 500 px file from the server HTML and the 1024 px one when the app mounted. 1
    second card image, and the number and total KB of product-image requests.
 ```
 
+
+## SDK 0.45.0: promociones automáticas de la marca, envío gratis y precio de antes y después (3/12) — texto para el agente de Replit
+
+> [claude, 2026-12-03] Se pasa cuando Angelo publique `@vio-live/web-sdk@0.45.0`. Contexto:
+> [ADR-0044](../decisions/0044-promociones-automaticas-de-la-marca.md), [0045](../decisions/0045-envio-gratis-y-fase-2-de-promociones.md),
+> [0046](../decisions/0046-precio-antes-y-despues-activable-desde-vio.md) y [0047](../decisions/0047-promociones-gestionadas-por-campana-y-sdk-automatica.md).
+> Todo se gestiona desde el dashboard de Vio, en la campaña. Replit solo sube la versión y marca sus tarjetas una vez.
+
+```
+Vio now applies each brand's own store promotions automatically (for example "25 % when you buy 2 items for at
+least 699 kr", or free shipping), the same way the brand's own website does. Vio decides per campaign in its
+dashboard. You do not configure promotions or prices anywhere.
+
+1. Bump @vio-live/web-sdk to 0.45.0 (exact), first on the test copy, then on the live site.
+   Cart, checkout, product detail, free shipping and all texts update by themselves.
+
+2. Mark your server-rendered product cards once, so the SDK can find them:
+   - on every .seo-product-card (and any other product card you render): data-vio-product-id="<Vio product id>"
+     and data-vio-sponsor-id="<brand id>" (the same ids you already use to build the card);
+   - on the card's price element (.price): data-vio-price.
+   Keep rendering your price as today: it is the fallback. When a promotion is live, the SDK replaces the content of
+   [data-vio-price] with the campaign price and the struck before-price, and adds the promotion badge to the card.
+   When the promotion ends, your original content comes back. Cards added later (carousels, infinite lists) are
+   picked up by themselves.
+
+3. Nothing else. The campaign banner ("25 % ekstra ... t.o.m. 06.12") is inserted by the SDK at the top of the
+   article container you already mark with data-vio-campaign, only when the campaign has it switched on.
+
+4. Checks on the test copy, on an article of a campaign whose brand has a live promotion (we will tell you which):
+   - cards show the badge and the campaign price after load; no layout jump of the card height (CLS under 0.05);
+   - a card with no promotion looks exactly as before;
+   - cart with 1 eligible item: the "Legg til én vare til for å låse opp 25 % rabatt." line; with 2: the
+     discounted lines and "Kampanje (TITLE)";
+   - with a promotion applied, only Vipps is offered;
+   - no console errors.
+   Do not complete real purchases on the live site.
+
+5. Report: the version deployed, screenshots of a card before and after load, and the cart in both states.
+```
