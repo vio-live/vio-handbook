@@ -114,8 +114,35 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   quedó desactivado: pedido que lo reactive (es el de la campaña 36). Repetida la petición de la prueba en una sola
   pestaña. 19:53 UTC.
 
+- **19:49–20:57 UTC, Alan sin acciones.** `QA-RCOL15` reactivado en Shopify (Vio lo resuelve como válido a las 20:00).
+  La prueba en una sola pestaña no llegó (ninguna orden nueva tras la 4782). **20:57 UTC, guardia cerrada.**
+
 ## Decisions
+- La #494 se prueba en QA con la copia de Replit apuntando a la surface de QA (`f17c3ac0…`, campaña 36, marca 1340,
+  tienda `alan-test-supplier`): Alan crea los códigos, la campaña y el artículo él mismo, como pidió Angelo («flujo
+  completo», «crear el código en Shopify y forzar el front»).
+- `QA-RLIMIT1` dentro de los primeros minutos: se trata como la limitación aceptada el 17/11, no como fallo nuevo.
 
 ## Blockers
+- **Hallazgos de front para Angelo (SDK 0.44.1), candidatos a una 0.44.2** junto con la miniatura de la confirmación
+  (`it.imageUrl` en `.confirm-thumb`, del 1/12):
+  1. Al bajar del mínimo con `QA-RMIN500` puesto, la rebaja desaparece y el cobro es correcto, pero el campo sigue
+     mostrando el código con «Fjern» y sin el motivo («Handlekurven er under minstebeløpet…»).
+  2. `COUPON_NOT_STARTED` enseña el texto genérico «Rabattkoden kunne ikke brukes.» (`couponReasonText` sin ese caso).
+  3. Dos pestañas: tras «Fjern» en una, la otra enseña el carrito sin descuento (389) pero el pago lleva el 15 % de la
+     campaña (orden 4782, 332,15). Hipótesis por el código: `askedDiscountCode` (el «Fjern») vive solo en la página que
+     lo pulsó; la otra sigue queriendo el código de la campaña y lo aplica al construir el pago. Falta la prueba en una
+     sola pestaña.
+- **Prod:** el pod `products-55fccf9985-pszh7` se reinició el 1/12 a las 19:03 UTC por un error de axios sin capturar
+  (llamada a `extensions /shopify/handleProductUpdated/422097` cortada por la malla). Pasado a Angelo.
+- **S8MLhT5c:** F5 comprobado (Alan no lo ha tildado); E6 sin hacer (el reel «Tst» de la campaña 30 sigue vacío).
+- **Decisiones de Angelo que siguen abiertas:** release a prod de products#76 y orders#55; QKC (F3); fotos por variante
+  en el dashboard; KSIF4mm8 sin «Cancel»; 1vZPbtOG (Kondomeriet, parada desde el 20/11).
 
 ## Next session
+- #494 (27/35): lista 6, puntos 5–9 («Active» apagado, «Kjøp nå med Vipps», red lenta, teléfonos reales, cambiar de
+  artículo) y lista 7 (fulfill, reembolso de una línea con descuento, comentario final). Pedirle la prueba en una sola
+  pestaña del hallazgo 3.
+- S8MLhT5c: que Alan tilde F5 y haga E6 con los pasos del comentario de las 09:13 UTC.
+- Arrancar la guardia al empezar el día de Alan y preguntar una vez por la autorización de despliegue (hoy no hubo
+  respuesta: no se desplegó nada).
