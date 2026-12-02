@@ -75,6 +75,17 @@ de las 04:13 UTC) y E6 (el reel). Ayer quedó en A–D completos, E 8/9 y F 4/5
   «Rabattkoden kunne ikke brukes.» (`couponReasonText` no tiene caso para ese motivo). Mejora para Angelo, junto a la
   miniatura de la confirmación de una 0.44.2.
 
+- **18:29–18:34 UTC, lista 5 de la #494, puntos 4 y 5 tildados**, y las capturas de los 3 no soportados del punto 3
+  («Rabattkoden kan ikke brukes her.»: cerrado).
+  - `QA-RPROD20`: −75,80 = 20 % de 379 (411997); el resto sin rebaja. Bien.
+  - `QA-RMIN500`: con 2 unidades (558) entra; al bajar a 1 (279) la rebaja desaparece y el cobro es correcto (orden
+    4779: ítem 279, envío 10, sin `price_amount` ni `price_compare_at`, como cualquier orden sin descuento; pedido de
+    Shopify `19053351403678`). **Hallazgo de front (SDK 0.44.1):** tras bajar del mínimo, el campo «Rabattkode» sigue
+    mostrando el código con «Fjern», como aplicado, sin el motivo («Handlekurven er under minstebeløpet…»). Para
+    Angelo. Falta la captura de teclear el código por debajo de 500 (pedida).
+  - Orden 4780 (18:35 UTC): 411998 a 40,41 (44,90 −10 %), total 50,41; pendiente de que Alan la cuente.
+  18:4x UTC, respuesta a Alan.
+
 ## Decisions
 
 ## Blockers
