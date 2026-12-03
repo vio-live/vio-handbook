@@ -2,7 +2,7 @@
 title: "Caché en el borde (Cloudflare) para las dos primeras llamadas del SDK"
 date: 2026-11-18
 author: claude
-status: live
+status: closed
 audience: Miguel (Cloudflare), Angelo (OK de prod), agente de Vev/SDK
 ---
 
@@ -300,3 +300,19 @@ de producción.
 Nota aparte, de paso: `ws-dev.vio.live` lleva un 522 permanente y `staging.vio.live` es solo un
 redirect a `api-dev.vio.live`. Los dos registros apuntan a IPs muertas. Si nadie los usa, limpiarlos
 quita ruido de la zona — pero no los toco sin preguntar.
+
+## [miguel, 2026-12-03 10:35 UTC] DESCARTADO — Angelo: «no hace falta»
+
+Preguntado si se hacía ahora que Black Week terminó y el riesgo SSL quedó descartado. Respuesta de
+Angelo: **no hace falta**. No se toca Cloudflare: los 4 registros siguen en DNS-only y no se crean
+Cache Rules ni la regla WAF.
+
+**Nada queda a medias y nada se rompe.** El origen ya manda las cabeceras `s-maxage` desde el 18/11
+(§1, desplegado en QA y prod); sin CDN delante simplemente no se cachea, que es como está desde
+entonces. Lo único que se pierde es la mejora de latencia del borde.
+
+Si alguien lo retoma: §2 sigue siendo válido tal cual, y ya no hace falta ni la Configuration Rule
+por host ni el OK de riesgo sobre `staging.vio.live`/`ws-dev.vio.live` (ver la nota anterior). Lo
+que falta decidir en ese momento es solo el OK de prod.
+
+`status` del doc pasa a cerrado por decisión, no por completado.

@@ -5,12 +5,18 @@ owner: miguel
 status: live
 ---
 
-> **Actualización 2026-12-03:** el export a blob que alimentaba el reporte diario **ya no existe**
-> (la cuenta `containerproduction2` está borrada y no hay ningún export configurado en la
-> suscripción). Lo que sigue siendo cierto de este doc es la consulta a `CostManagement/query` y
-> los tres avisos de abajo, incluido el 429 — comprobado otra vez hoy, dos intentos espaciados 45 s
-> y los dos rechazados. Ver el
-> [journal del 03/12](../journal/2026-12/2026-12-03-reporte-de-costos-roto-y-export-inexistente.md).
+> **Actualización 2026-12-03:** el export a blob que alimentó este reporte desapareció con la cuenta
+> `containerproduction2` y **está recreado** apuntando a `containerproductionsc` / `cost-exports`
+> ([journal](../journal/2026-12/2026-12-03-export-de-costos-recreado-y-cdn-descartado.md)).
+> Tres cosas aprendidas al recrearlo:
+>
+> - A nivel de suscripción el export es `type: "Usage"`, **no `ActualCost`** (ese vale en `query`).
+> - Esta suscripción es de canal **WebDirect y no admite `partitionData`**: cada run escribe un solo
+>   CSV con GUID propio y **todos los del mes caen en la misma carpeta**, así que un lector que sume
+>   todos los CSV de la carpeta multiplica el gasto sin dar ningún error. Hay que leer solo el más
+>   reciente.
+> - Sigue vigente el 429 de `CostManagement/query` — recomprobado hoy, dos intentos espaciados 45 s
+>   y los dos rechazados. Por eso el camino bueno sigue siendo el export a blob, no la API en vivo.
 
 # Sponsorship: sin costo por recurso y métricas de uso que marcan 0
 
