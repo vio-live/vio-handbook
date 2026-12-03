@@ -58,6 +58,13 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
     porque su mercado se llama `no`. Ahora extensions lee los mercados de la tienda con `read_markets` y traduce cada
     handle a sus países; sin el permiso, el comportamiento es el de antes.
     [extensions#81](https://github.com/vio-live/vio-extensions-microservice/pull/81), en QA. ADR-0044 con la aclaración.
+- **Villoid real contra Vio (15:40 UTC, solo lectura):** las 7 automáticas vivas de su tienda, pasadas por el código de
+  extensions de QA: PARTY25, EKSTRA25 (nueva, del 2 al 10/12) y CHARMS20 salen soportadas con sus condiciones; «Gratis
+  frakt på Villoid Vintage» (Checkout Blocks), «Live Special» (Elisa), Lookfy y «autobuygettest» (BXGY, creada hoy) no se
+  aplican y salen con su motivo. De las 193 prendas de Villoid en Vio, 41 son de PARTY25, 17 de EKSTRA25 y 135 solo
+  cuentan para la condición. Carritos anónimos en villoid.no (vaciados) frente al cálculo de shopcart con los mismos
+  datos: iguales al øre (1 prenda nada; PARTY25 + una que solo cuenta → −262,25 solo en la de PARTY25; PARTY25 +
+  EKSTRA25 → cada una en su línea, −637).
 - **`read_markets`:** concedido a la app gemela `vio-client-dev` en QA. En las 6 apps de cliente está en la rama
   `feature/discount-webhooks` de vio-shopify-sync (`854c2a1`), **sin desplegar**.
 - **Tarjeta de Alan** [BImWEHHa](https://trello.com/c/BImWEHHa) (#495): genérica, con el entorno preparado; 7 listas
