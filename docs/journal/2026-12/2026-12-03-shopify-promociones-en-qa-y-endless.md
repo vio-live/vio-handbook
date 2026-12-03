@@ -161,6 +161,27 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
     Con el transportista elegido sí aplica: PARTY25 + EKSTRA25 + envío gratis = 1 693,50, comprobado por el gateway.
     Propuesta: que shopcart calcule contra la tarifa más barata cuando no hay ninguna elegida (respeta el tope del
     código). Pendiente del OK para desplegar en QA.
+- **Carrito con los códigos juntos (00:30–01:30 de Oslo).** Angelo, con captura del carrito en el móvil: «queda raro que
+  los códigos se vean arriba y abajo parezca que tiene que agregarlos… que se muestre uno y otro… más visible cuánto
+  la gente se ahorra»; pidió un verde más sutil.
+  - **SDK, PR [#187](https://github.com/vio-live/vio-web-sdk/pull/187), sin mergear:**
+    - «Dine rabatter» sobre los totales: las promociones aplicadas, el código con «Fjern», el envío gratis y las
+      promociones bloqueadas con lo que les falta;
+    - «Du sparer»;
+    - verde suave;
+    - sin la pastilla de promoción encima de las líneas.
+
+    Probado en la página de ejemplo de la campaña 37 a tamaño móvil.
+  - **shopcart, PR [#128](https://github.com/vio-live/vio-shopcart-microservice/pull/128), sin mergear ni
+    desplegar:**
+    - el envío gratis se calcula contra la tarifa más barata cuando no hay transportista elegido; los totales no
+      cambian;
+    - sin él la SDK sigue descartando la entrada de importe 0, y el carrito enseña «Frakt 39 Kr».
+  - **Pendiente de Angelo:**
+    - desplegar #128 en QA;
+    - cómo se llama el código de envío gratis («ALLERFRAKT» como código real que se ve, o un nombre de Vio con el
+      código secreto, que necesita un campo nuevo);
+    - publicar la SDK (0.46.0 con #186 y #187).
 - **SDK 0.45.0** (Angelo: «vamos con una versión total»):
   - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
     (`7dd9448`);
