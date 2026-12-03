@@ -138,6 +138,29 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
     - Villoid enseña en Astrid un precio más bajo (1 349) que no está en `custom.lowestprice`;
     - en el artículo faltan las orejeras (420325) y el bolso (420326), que no estaban en la lista que se le pasó a
       Replit.
+- **Ajustes pedidos por Angelo (23:10–23:30 UTC):**
+  - **Métodos de pago:** Stripe y Apple Pay ocultos en el canal 529; solo Vipps, como el canal de Villoid en prod.
+  - **Marca de prueba 1340 en QA, con los datos de Villoid en prod:**
+    - promesas: «Levering samme dag», «Årets butikk», «Angrerett»;
+    - nombre «Villoid» y su logo, que antes eran «alan-test-supplier» y el logo de QA.
+
+    El artículo, la ficha y el carrito ya enseñan «Villoid», su logo y las promesas.
+  - **PARTY25 y EKSTRA25 en QA, combinables con descuentos de envío:** es lo que habría que pedirle a Villoid para
+    dar envío gratis junto a sus promociones.
+  - **SDK 0.45.1** (PR [#186](https://github.com/vio-live/vio-web-sdk/pull/186), mergeada, `00da796`):
+    - importes redondeados a la corona en una tienda sin øre;
+    - sin «Siste laveste pris» en lo que no está rebajado;
+    - el aviso de la ficha con «ekstra» y «over … totalt».
+
+    Lista para publicar en `~/vio-commerce/worktrees/sdk-publish-0451`.
+  - **El envío gratis no sale en el carrito de la página:**
+    - shopcart calcula el envío gratis contra el transportista elegido;
+    - antes de Vipps no hay ninguno, así que devuelve `shipping_discounts` con importe 0;
+    - la SDK enseña su estimación (39 kr) y solo pinta «Gratis» con importe > 0.
+
+    Con el transportista elegido sí aplica: PARTY25 + EKSTRA25 + envío gratis = 1 693,50, comprobado por el gateway.
+    Propuesta: que shopcart calcule contra la tarifa más barata cuando no hay ninguna elegida (respeta el tope del
+    código). Pendiente del OK para desplegar en QA.
 - **SDK 0.45.0** (Angelo: «vamos con una versión total»):
   - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
     (`7dd9448`);
