@@ -937,3 +937,47 @@ dashboard. You do not configure promotions or prices anywhere.
 
 5. Report: the version deployed, screenshots of a card before and after load, and the cart in both states.
 ```
+
+### Prueba en la copia de Replit con QA: campaña 37 (3/12)
+
+> [claude, 2026-12-03] Campaña de QA para probar lo de arriba en la copia de pruebas (`mote-livsstil-hub-vio.replit.app`,
+> surface 13 «Mote Livestill Hub»):
+> - campaña 37 «Promo-test desember (QA)», marca `alan-test-supplier` (1340), canal test30nov (529);
+> - promociones de la marca encendidas: PARTY25 (6 vestidos) y EKSTRA25 (8 prendas), copiadas de las de Villoid;
+> - código de campaña SNAGES (envío gratis a Noruega);
+> - cabecera encendida.
+>
+> Los 25 productos de diciembre son 420306–420330. Hasta que entren en el canal 529, la campaña solo tiene los 14 que
+> ya estaban (los cuatro «(QA)» incluidos). Requiere la SDK 0.45.0 (o una beta) publicada. QA funciona de 06:30 a
+> 22:00 UTC los días laborables.
+
+```
+Test on the test copy only (Vio staging). Vio campaign 37, surface "Mote Livestill Hub" (the staging key the test copy
+already uses), brand id 1340.
+
+1. Install the new SDK on the test copy only: @vio-live/web-sdk@<VERSION WE GIVE YOU> (exact). Do not touch the live
+   site.
+
+2. Create one test article (or reuse a test one) with data-vio-campaign="37" on the article container, and product
+   cards for these Vio products. Every card: data-vio-product-id="<id>" data-vio-sponsor-id="1340", and data-vio-price
+   on its .price element:
+   - promotion PARTY25: 420320, 420317, 420321, 420319, 420316, 420309
+   - promotion EKSTRA25: 420323, 420314, 420306, 420310, 420322, 420315, 420313, 420328
+   - no promotion (they only count towards it): 420308, 420312, 420318, 420311, 420307, 420324, 420329, 420327, 420330
+
+3. Check, each test in a new private window:
+   - the campaign banner appears at the top of the article; cards of the first two groups get the badge and the
+     campaign price with the struck before-price; cards of the third group look exactly as you render them;
+   - cart with one PARTY25 dress: a line telling to add one more item; add any second item so the cart reaches
+     699 kr: 25 % off the dress only, never on the second item if it is from the third group;
+   - one PARTY25 dress + one EKSTRA25 item: 25 % on each, each under its own promotion;
+   - two items of 319 kr (420313 x2 = 638 kr): no discount, and a line saying how much is missing to 699 kr;
+   - shipping: with no discounted item in the cart, shipping is free ("Frakt: Gratis"); with a discounted item, shipping
+     is charged (the brand's promotions do not combine with free shipping);
+   - with a promotion or the free shipping applied, only Vipps is offered;
+   - no console errors.
+   Pay only with Vipps test. No purchases on the live site.
+
+4. Report: the SDK version installed, the article URL, screenshots of a card before and after load, and the cart in
+   each case above.
+```

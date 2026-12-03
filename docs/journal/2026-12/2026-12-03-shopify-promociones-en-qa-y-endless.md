@@ -92,6 +92,25 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
     - dos prendas que solo cuentan: nada.
 
     Con envío a Suecia, Vio no aplica nada.
+- **Envíos y envío gratis con esos productos (21:45–22:00 UTC).**
+  - **Envíos:** se copiaron a la marca 1340 los dos que Villoid tiene en Vio prod, solo a Noruega: Helthjem 39 y Posten 29.
+    Se asignaron como allí: los 25 llevan Helthjem y Francis Lace también Posten. Se les quitó el «Default Shipping» de
+    10 kr que la importación pone sola.
+  - **SNAGES como código de la campaña 33:** el código de campaña lo pone la SDK al crear el carrito (`ApplyDiscount` con
+    `campaign_id`).
+    - Abrigo solo: Helthjem 39 → 0. Francis con Posten: 29 → 0.
+    - PARTY25 + EKSTRA25: se cobra el envío, porque gana lo que más ahorra (564,50 frente a 39).
+    - Marcar SNAGES para combinarse con descuentos de producto no basta: Vio, como Shopify, solo suma el envío gratis a
+      una línea rebajada si la promoción de esa línea permite combinarse con descuentos de envío. Con EKSTRA25 así un
+      momento, la chaqueta EKSTRA25 + el abrigo dieron −279,75 y −39 a la vez. EKSTRA25 volvió a la configuración de
+      Villoid.
+  - **Para Villoid:** un código de envío gratis solo para Vio, combinable con descuentos de producto. Si quieren que vaya
+    también con sus promociones, tienen que marcar PARTY25/EKSTRA25 como combinables con descuentos de envío. Eso
+    vale también en su web.
+- **Campaña 37 «Promo-test desember (QA)»** en la surface 13 (Mote Livestill Hub, la de la copia de Replit): marca 1340,
+  canal test30nov (529), SNAGES como código de campaña, promociones y cabecera encendidas. Texto para Replit en el
+  [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
+- **QA se apagó a las 22:00 UTC** (las 23:00 de Oslo), con tres cosas a medias.
 - **`read_markets`:** concedido a la app gemela `vio-client-dev` en QA. En las 6 apps de cliente está en la rama
   `feature/discount-webhooks` de vio-shopify-sync (`854c2a1`), **sin desplegar**.
 - **Tarjeta de Alan** [BImWEHHa](https://trello.com/c/BImWEHHa) (#495): genérica, con el entorno preparado; 7 listas
@@ -110,6 +129,11 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   publishing».
 
 ## Next session
+- **A las 06:30 UTC, en cuanto QA arranque:**
+  - meter los 420306–420330 en la colección de la marca que alimenta el canal 529. Hoy el canal tiene 14 productos y
+    ninguno de los nuevos; el dashboard del publisher no puede añadirlos, solo ofrece los que la marca comparte;
+  - quitar SNAGES de la campaña 33, que no tenía código;
+  - SDK 0.45.0, o una beta, publicada por Angelo para que Replit pruebe la campaña 37.
 - Valorar «trusted publishing» de npm para el kernel, que no caduca.
 - Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
   y bucle de tokens).
