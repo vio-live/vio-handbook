@@ -204,12 +204,27 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   se adivina.
 
 ## Blockers
-- Ninguno en QA. El token de escritura de npm vuelve a caducar a los 90 días (principios de marzo): valorar «trusted
+- El envío gratis no sale en el carrito antes de Vipps hasta desplegar shopcart #128.
+- Ninguno más en QA. El token de escritura de npm vuelve a caducar a los 90 días (principios de marzo): valorar «trusted
   publishing».
 
 ## Next session
-- **A las 06:30 UTC, en cuanto QA arranque:**
-  - con la 0.45.0 publicada, pasar a Replit la petición del artículo (handoff).
+- **Decisiones de Angelo pendientes (4/12):**
+  - desplegar shopcart [#128](https://github.com/vio-live/vio-shopcart-microservice/pull/128) en QA (el envío gratis
+    antes de elegir transportista);
+  - nombre del código de envío gratis: «ALLERFRAKT» como código real visible, o un nombre de Vio con el código secreto
+    (campo nuevo en dashboard y base);
+  - mergear la SDK [#187](https://github.com/vio-live/vio-web-sdk/pull/187) y publicar una 0.46.0 con #186 y #187,
+    sin publicar la 0.45.1 aparte. Después, Replit sube a la 0.46.0 y añade al artículo 420325 y 420326.
+- **La #495 de Alan ya no cuadra con QA:**
+  - la marca 1340 se ve como «Villoid»;
+  - PARTY25 dice «t.o.m. 06.12»;
+  - el canal 529 solo tiene Vipps;
+  - PARTY25 y EKSTRA25 se combinan con descuentos de envío. Esto es distinto de Villoid, a propósito, para enseñar el
+    envío gratis.
+
+  Hay que actualizarla antes de que él pruebe.
+- La copia de Replit ya tiene el artículo de la campaña 37 (`/mote/shoppingtips/promo-test-desember-qa`) con la 0.45.0.
 - Valorar «trusted publishing» de npm para el kernel, que no caduca.
 - Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
   y bucle de tokens).
