@@ -65,6 +65,33 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   cuentan para la condición. Carritos anónimos en villoid.no (vaciados) frente al cálculo de shopcart con los mismos
   datos: iguales al øre (1 prenda nada; PARTY25 + una que solo cuenta → −262,25 solo en la de PARTY25; PARTY25 +
   EKSTRA25 → cada una en su línea, −637).
+- **Los 25 productos de diciembre de Villoid, copiados en QA (21:15–21:45 UTC).** Angelo: «agrega estos productos que
+  pone de diciembre en la tienda de prueba, que sean exactamente igual, los sincronizamos y probamos los códigos como si
+  fuera Villoid» (hoja «Villoid – top products», pestaña «Products for Desember»).
+  - **Lectura:** leídos de la tienda de Villoid (solo lectura).
+  - **Importación:** CSV en `alan-test-supplier`. Comprobados campo a campo: títulos, descripciones, etiquetas (con las
+    `BS_DT_…`), las 133 variantes (SKU, código de barras, precio, precio anterior), las 193 imágenes y
+    `custom.lowestprice`.
+  - **Stock:** la importación lo dejó a 0, así que se puso el mismo que en Villoid con `inventorySetQuantities` (la gemela
+    tiene `write_inventory`).
+  - **Colecciones, como las de Villoid:**
+    - «ALL (QA kampanje)» pasa a ser solo `compare_at > 1`, igual que la «ALL» de Villoid;
+    - «PARTY25» por etiqueta. Lleva la de Villoid y la de los productos «(QA)» de Alan, para no romper la #495;
+    - «EKSTRA25» por su etiqueta.
+  - **Promociones en Endless:**
+    - PARTY25 ahora rebaja solo la colección PARTY25 y se combina con descuentos de producto;
+    - EKSTRA25 es nueva (id 1629398532254) y termina el 10/12 a las 00:30 UTC, como la de Villoid.
+  - **Lo que lee extensions:** las normaliza igual que las de Villoid.
+  - **Exportación:** los 25 exportados a Vio QA con la gemela (productos 420306–420330), con el precio más bajo.
+  - **Carritos:** los mismos 6 en el gateway de QA y en villoid.no (anónimos, vaciados), iguales al øre:
+    - un vestido de PARTY25 solo: nada, pista «falta 1»;
+    - ese vestido + un abrigo que solo cuenta: −284,75, solo en el vestido;
+    - PARTY25 + EKSTRA25: −284,75 y −279,75, cada uno en su prenda;
+    - una chaqueta de punto de EKSTRA25 (319) + un top que solo cuenta (399): −79,75;
+    - dos chaquetas de punto (638): nada, pista «faltan 61 kr»;
+    - dos prendas que solo cuentan: nada.
+
+    Con envío a Suecia, Vio no aplica nada.
 - **`read_markets`:** concedido a la app gemela `vio-client-dev` en QA. En las 6 apps de cliente está en la rama
   `feature/discount-webhooks` de vio-shopify-sync (`854c2a1`), **sin desplegar**.
 - **Tarjeta de Alan** [BImWEHHa](https://trello.com/c/BImWEHHa) (#495): genérica, con el entorno preparado; 7 listas
