@@ -8,6 +8,10 @@ audience: Replit's agent and the Mote & Livsstil team
 
 # Vio Reel — integration guide for Replit
 
+> [claude, 2026-12-03] La dirección cambió: un solo editor y una sola etiqueta, los dos de la SDK
+> ([ADR-0048](../decisions/0048-reel-una-etiqueta-un-editor-video-primero.md)). Esta guía describe el administrador y el
+> marco propios de Replit, que siguen funcionando; se reescribe cuando la versión nueva de la SDK esté en npm.
+
 This is the complete brief for connecting the shoppable reel to Vio for real. It covers the decision,
 the infrastructure you are talking to, the two keys, the API, the SDK component, the flows, the error
 codes, the environments and what to deliver. Read it whole before writing code.

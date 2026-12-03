@@ -8,6 +8,10 @@ audience: agente de Replit (CMS de Mote & Livsstil), Angelo
 
 # Vio reel: el bloque de Replit en modo remoto
 
+> [claude, 2026-12-03] La dirección cambió: un solo editor y una sola etiqueta, los dos de la SDK
+> ([ADR-0048](../decisions/0048-reel-una-etiqueta-un-editor-video-primero.md)). Esta guía describe el administrador y el
+> marco propios de Replit, que siguen funcionando; se reescribe cuando la versión nueva de la SDK esté en npm.
+
 Contexto: [ADR-0042](../decisions/0042-vio-reel-experiencias-gestionadas-desde-commerce.md). Hoy el
 reel de Replit guarda vídeos y productos en el código del artículo. En modo remoto el artículo guarda
 solo `experienceId`; la experiencia vive en Vio, se edita desde Replit **y** desde Vio, y el reproductor
