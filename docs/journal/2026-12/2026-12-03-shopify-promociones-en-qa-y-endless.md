@@ -1,0 +1,85 @@
+---
+date: 2026-12-03
+session: "Promociones de marca en QA: copia de Villoid de punta a punta, Endless instalado y mercados por handle"
+participants: [angelo, claude]
+status: live
+---
+
+# Promociones de marca en QA: la copia de Villoid funciona de punta a punta
+
+## Goal
+Angelo (2–3/12): «despliega hasta QA y créale a Alan la tarjeta», «pruebas todo tú simulando Villoid y me dejas
+screenshots», «replica la configuración de Villoid en QA» y, al ver el fallo de los mercados, «hazlo, agrega
+read_markets a la gemela, haz todo lo que sea necesario». Producción, solo con su autorización y después de QA.
+Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.md), ADR
+[0044](../../decisions/0044-promociones-automaticas-de-la-marca.md)–[0047](../../decisions/0047-promociones-gestionadas-por-campana-y-sdk-automatica.md).
+
+## Done
+- **Migraciones** 1793500000000, 1793600000000 y 1793700000000 aplicadas en la base de QA. Merges a develop (QA) de
+  extensions, shopcart, graphql, products, api, webapp y campaigns (#59).
+- **Campaigns no compilaba:** su secreto `NPM_CONTENT_FILE` dejó de valer el 2/12; el 30/11 aún compilaba. Angelo puso un
+  token nuevo de solo lectura de la cuenta `vio-` (10:27 UTC) y #59 salió a QA.
+- **Kernel sin publicar:** el release `pkg=all` (run 47083079522) falló en `npm publish` con un 404, sin publicar nada; la
+  última versión sigue siendo 1.0.294. El secreto de la organización `NPM_AUTOMATION_TOKEN` es un token de escritura y
+  npm los limita a 90 días: se creó el 3/9 y caducó el 2/12. Pendiente de Angelo; su `gh` necesita
+  `gh auth refresh -s admin:org` para tocar secretos de la organización.
+- **Copia de Villoid en `alan-test-supplier` (marca 1340):**
+  - 4 productos «(QA)»; colección «ALL (QA kampanje)» (`compare_at > 1`);
+  - **Endless Discount Options instalada.** Antes Angelo tuvo que verificar su identidad con Stripe: Shopify lo exige para
+    instalar apps de terceros en tiendas de desarrollo. No hubo cobro;
+  - PARTY25 en Endless (`advance_buy_x_get_y`, id 1629088514206): 25 %, de 2 a 80 unidades de la colección, carrito
+    ≥ 699, solo Noruega, hasta el 07.12. Es la misma configuración que el de Villoid; el PARTY25 básico quedó desactivado;
+  - `SNAGES` (envío gratis, solo Noruega);
+  - `brand_price_display` de 1340 activado (Opprinnelig, Siste laveste pris con `custom.lowestprice`, nota ⓘ);
+  - `surface_campaign_promotion_settings` de las campañas 33 y 36 con la cabecera encendida.
+- **Comprobado de punta a punta en QA** (carritos por el gateway y la SDK en una página tipo publisher):
+  - 1 prenda → pista «falta 1»; 2 bufandas (698) → «Handle for 1 Kr til»; 948 → −237; con envío a Suecia, ni promoción ni
+    pista;
+  - cabecera «t.o.m. 07.12 · ved kjøp av 2 varer for minst 699 Kr», insignias y precio rebajado con «Opprinnelig» en las
+    tarjetas que pinta la página;
+  - checkout solo con Vipps («Med kampanjerabatt…»), y Stripe rechazado con `PROMOTION_PAYMENT_METHOD_UNSUPPORTED`;
+  - los tres interruptores de la sección «Promotions» del dashboard cambian la página y el carrito en segundos.
+- **Fallos encontrados y arreglados:**
+  - SDK: las tarjetas del host se pintaban antes de que el snapshot del CDN se pudiera leer y no se repintaban (insignia
+    sin precio). Ahora se repintan cuando el snapshot termina de cargar (`Vio.whenSnapshotSettles`), con un test que falla
+    sin el arreglo. `5ef378f` en la rama de la SDK#184, más la página de prueba `examples/publisher.html` (`2b13cd3`).
+  - Dashboard: «until 08.12» contra el «t.o.m. 07.12» de la SDK; ahora usa la misma regla (el día de seis horas antes del
+    fin). [webapp-vio-commerce#122](https://github.com/vio-live/webapp-vio-commerce/pull/122), en QA.
+  - **Endless guarda handles de mercado, no países:** QA guardó `["norway"]` y Vio lo rechazaba; a Villoid le funciona
+    porque su mercado se llama `no`. Ahora extensions lee los mercados de la tienda con `read_markets` y traduce cada
+    handle a sus países; sin el permiso, el comportamiento es el de antes.
+    [extensions#81](https://github.com/vio-live/vio-extensions-microservice/pull/81), en QA. ADR-0044 con la aclaración.
+- **`read_markets`:** concedido a la app gemela `vio-client-dev` en QA. En las 6 apps de cliente está en la rama
+  `feature/discount-webhooks` de vio-shopify-sync (`854c2a1`), **sin desplegar**.
+- **Tarjeta de Alan** [BImWEHHa](https://trello.com/c/BImWEHHa) (#495): genérica, con el entorno preparado; 7 listas
+  (dashboard, página del publisher, carrito, pago, código de campaña, envío gratis y cambios en vivo).
+- **#494 de Alan** comprobada contra los pedidos 4783–4789 y contestada.
+
+## Decisions
+- Precio más bajo de Villoid: `custom.lowestprice` (Angelo, 3/12), hasta que la marca confirme. Vio no puede leer lo de
+  Swym.
+- Endless sí se instala en QA, para probar las dos condiciones de verdad (Angelo, 3/12).
+- Los mercados de Endless se resuelven por handle con `read_markets`; sin el permiso, solo los handles de dos letras. Nada
+  se adivina.
+
+## Blockers
+- `NPM_AUTOMATION_TOKEN` caducado: sin publicar el kernel no sale «Siste laveste pris» en QA, y no se pueden subir los
+  pines del kernel en los micros.
+
+## Next session
+- Publicar el kernel cuando Angelo ponga el secreto. Valorar «trusted publishing» de npm, que no caduca.
+- Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
+  y bucle de tokens).
+- Producción, con autorización de Angelo:
+  - migraciones;
+  - kernel y SDK 0.45.0;
+  - pines y merges a main;
+  - despliegue de la config de las apps de cliente: webhooks de descuentos y `read_markets`. Villoid tiene que aceptar el
+    permiso nuevo;
+  - ajustes de la campaña de Villoid;
+  - Replit, con los atributos del ADR-0047.
+- Pendientes menores:
+  - recibo «Takk» tras Vipps en Safari privado del iPhone;
+  - `kind: null` en las promociones aplicadas;
+  - la decoración del host no se repinta si el bootstrap de fondo trae cambios: la página va hasta unos 90 s por detrás
+    del snapshot.

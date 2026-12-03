@@ -188,3 +188,10 @@ En `buildSponsorBlock`, `commerce.promotions: [{ id, title, percentage, startsAt
 > [claude, 2026-12-02] Aclaración tras la revisión cruzada: el mínimo de importe y el de unidades se miden sobre las
 > **líneas que cualifican**, a precio de lista (como dice el contrato de shopcart), no sobre todas las líneas de la marca
 > como decía «Consecuencias». Es más estricto que Endless cuando la colección que cualifica es menor que el carrito.
+
+> [claude, 2026-12-03] Aclaración tras instalar Endless en QA: el `markets` de los metafields de Endless no son códigos
+> de país, son los **handles de los mercados** de la tienda (QA guardó `["norway"]`; el mercado de Noruega de la marca
+> piloto se llama `no`, y por eso coincidía). Vio lee los mercados de la tienda con `read_markets` y traduce cada handle a
+> sus países; sin ese permiso, un handle de dos letras se sigue tomando como país y cualquier otro deja la promoción en
+> `markets_unresolved`. Las apps de cliente piden `read_markets`
+> ([extensions#81](https://github.com/vio-live/vio-extensions-microservice/pull/81)).
