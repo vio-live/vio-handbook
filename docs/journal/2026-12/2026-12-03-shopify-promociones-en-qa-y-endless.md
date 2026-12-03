@@ -19,10 +19,19 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   extensions, shopcart, graphql, products, api, webapp y campaigns (#59).
 - **Campaigns no compilaba:** su secreto `NPM_CONTENT_FILE` dejó de valer el 2/12; el 30/11 aún compilaba. Angelo puso un
   token nuevo de solo lectura de la cuenta `vio-` (10:27 UTC) y #59 salió a QA.
-- **Kernel sin publicar:** el release `pkg=all` (run 47083079522) falló en `npm publish` con un 404, sin publicar nada; la
-  última versión sigue siendo 1.0.294. El secreto de la organización `NPM_AUTOMATION_TOKEN` es un token de escritura y
-  npm los limita a 90 días: se creó el 3/9 y caducó el 2/12. Pendiente de Angelo; su `gh` necesita
-  `gh auth refresh -s admin:org` para tocar secretos de la organización.
+- **Kernel 1.0.296 publicado (13:50–14:20 UTC).** El primer release `pkg=all` (run 47083079522) falló en `npm publish`
+  con un 404: el secreto de la organización `NPM_AUTOMATION_TOKEN` es un token de escritura, npm los limita a 90 días, y
+  el del 3/9 caducó el 2/12. Angelo creó uno nuevo (granular, lectura y escritura sobre `@vio-`) y lo puso él
+  (`gh auth refresh -s admin:org` y `gh secret set --org`, visibilidad `private`, solo el token: el workflow arma el
+  `.npmrc`). El release run 47119920806 publicó los 7 paquetes en 1.0.296. Como trae las 3 migraciones (ya aplicadas en
+  QA), el freno no despachó los bumps: los mandé a mano a los 12 micros, de uno en uno; todos compilaron y desplegaron
+  en QA.
+- **«Siste laveste pris» en QA:** las filas de producto importadas antes del kernel no tenían `lowest_price`. Se
+  reimportaron Hedvig y Ullgenser por el mismo camino que un webhook `products/update`
+  (`POST products/receive/update/shopify/listing` con el id de Shopify; products vuelve a leer el producto por
+  extensions, con el metafield). La conexión de Vio no puede escribir productos en la tienda, así que no se tocó Shopify.
+  Ullgenser enseña «Siste laveste pris: 499 Kr −10 %»; Hedvig no, porque su 899,25 es igual al precio rebajado (regla
+  del ADR-0046). La #495 de Alan, actualizada.
 - **Copia de Villoid en `alan-test-supplier` (marca 1340):**
   - 4 productos «(QA)»; colección «ALL (QA kampanje)» (`compare_at > 1`);
   - **Endless Discount Options instalada.** Antes Angelo tuvo que verificar su identidad con Stripe: Shopify lo exige para
@@ -63,16 +72,16 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   se adivina.
 
 ## Blockers
-- `NPM_AUTOMATION_TOKEN` caducado: sin publicar el kernel no sale «Siste laveste pris» en QA, y no se pueden subir los
-  pines del kernel en los micros.
+- Ninguno en QA. El token de escritura de npm vuelve a caducar a los 90 días (principios de marzo): valorar «trusted
+  publishing».
 
 ## Next session
-- Publicar el kernel cuando Angelo ponga el secreto. Valorar «trusted publishing» de npm, que no caduca.
+- Valorar «trusted publishing» de npm para el kernel, que no caduca.
 - Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
   y bucle de tokens).
 - Producción, con autorización de Angelo:
   - migraciones;
-  - kernel y SDK 0.45.0;
+  - kernel 1.0.296 en los micros de producción y SDK 0.45.0;
   - pines y merges a main;
   - despliegue de la config de las apps de cliente: webhooks de descuentos y `read_markets`. Villoid tiene que aceptar el
     permiso nuevo;
