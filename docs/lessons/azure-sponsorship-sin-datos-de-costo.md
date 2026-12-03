@@ -1,9 +1,16 @@
 ---
 title: "Lesson: Cost Management tardó en dar datos tras el fin de los créditos; las métricas de uso siguen engañando"
-last-updated: 2026-09-23
+last-updated: 2026-12-03
 owner: miguel
 status: live
 ---
+
+> **Actualización 2026-12-03:** el export a blob que alimentaba el reporte diario **ya no existe**
+> (la cuenta `containerproduction2` está borrada y no hay ningún export configurado en la
+> suscripción). Lo que sigue siendo cierto de este doc es la consulta a `CostManagement/query` y
+> los tres avisos de abajo, incluido el 429 — comprobado otra vez hoy, dos intentos espaciados 45 s
+> y los dos rechazados. Ver el
+> [journal del 03/12](../journal/2026-12/2026-12-03-reporte-de-costos-roto-y-export-inexistente.md).
 
 # Sponsorship: sin costo por recurso y métricas de uso que marcan 0
 
