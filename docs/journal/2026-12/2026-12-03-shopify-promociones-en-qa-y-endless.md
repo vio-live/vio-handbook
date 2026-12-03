@@ -114,7 +114,8 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
 - **SDK 0.45.0** (Angelo: «vamos con una versión total»):
   - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
     (`7dd9448`);
-  - build y `npm pack --dry-run` correctos en `~/vio-commerce/worktrees/sdk-publish-0450`. La publica Angelo;
+  - build y `npm pack --dry-run` correctos en `~/vio-commerce/worktrees/sdk-publish-0450`. **Angelo la publicó a las
+    22:16 UTC** (`latest` = 0.45.0; el paquete de npm lleva `SDK_VERSION` 0.45.0 y el código de las tarjetas del host);
   - es segura contra producción: si el gateway no tiene los campos nuevos, la SDK repite la consulta sin ellos;
   - los tests de vitest ya fallaban en main (0.44.1), así que no son de esta versión: con Node 26 caen 16 porque
     `localStorage` es el de Node y no el de jsdom; con Node 22, 2 de `klarna-confirm.test.ts`.
