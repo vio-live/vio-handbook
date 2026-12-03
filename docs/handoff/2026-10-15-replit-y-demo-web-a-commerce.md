@@ -947,33 +947,38 @@ dashboard. You do not configure promotions or prices anywhere.
 > - código de campaña SNAGES (envío gratis a Noruega);
 > - cabecera encendida.
 >
-> Los 25 productos de diciembre son 420306–420330. Hasta que entren en el canal 529, la campaña solo tiene los 14 que
-> ya estaban (los cuatro «(QA)» incluidos). Requiere la SDK 0.45.0 (o una beta) publicada. QA funciona de 06:30 a
-> 22:00 UTC los días laborables.
+> Angelo: SDK 0.45.0 completa, no beta, y a Replit se le pide crear un artículo. Los 25 productos de diciembre son
+> 420306–420330; entran en el canal 529 el 4/12 a las 06:30 UTC. QA funciona de 06:30 a 22:00 UTC los días laborables.
 
 ```
-Test on the test copy only (Vio staging). Vio campaign 37, surface "Mote Livestill Hub" (the staging key the test copy
-already uses), brand id 1340.
+Please create a new test article on the test copy (mote-livsstil-hub-vio.replit.app, Vio staging) to try Vio's
+new brand promotions. Only the test copy: do not touch the live site.
 
-1. Install the new SDK on the test copy only: @vio-live/web-sdk@<VERSION WE GIVE YOU> (exact). Do not touch the live
-   site.
+1. Bump @vio-live/web-sdk to 0.45.0 (exact) on the test copy.
 
-2. Create one test article (or reuse a test one) with data-vio-campaign="37" on the article container, and product
-   cards for these Vio products. Every card: data-vio-product-id="<id>" data-vio-sponsor-id="1340", and data-vio-price
-   on its .price element:
-   - promotion PARTY25: 420320, 420317, 420321, 420319, 420316, 420309
-   - promotion EKSTRA25: 420323, 420314, 420306, 420310, 420322, 420315, 420313, 420328
-   - no promotion (they only count towards it): 420308, 420312, 420318, 420311, 420307, 420324, 420329, 420327, 420330
+2. Create the article for Vio campaign 37 ("Promo-test desember (QA)", brand id 1340), on the staging surface the
+   test copy already uses ("Mote Livestill Hub"), with your usual shoppable article layout:
+   - data-vio-campaign="37" on the article container;
+   - one product card for each of these Vio products, with data-vio-product-id="<id>" and data-vio-sponsor-id="1340"
+     on the card and data-vio-price on its .price element:
+     - promotion PARTY25 (25 % when the cart has 2 items for at least 699 kr): 420320, 420317, 420321, 420319,
+       420316, 420309
+     - promotion EKSTRA25 (same rule): 420323, 420314, 420306, 420310, 420322, 420315, 420313, 420328
+     - no promotion (they only count towards the 2 items and 699 kr): 420308, 420312, 420318, 420311, 420307,
+       420324, 420329, 420327, 420330
+   Keep rendering titles, images and prices as you do today. Vio adds the badges, the promotion prices and the
+   campaign banner by itself.
+   Staging is up 06:30–22:00 UTC on weekdays; outside those hours the products do not load.
 
-3. Check, each test in a new private window:
+3. Send us the article URL. Then check, each test in a new private window:
    - the campaign banner appears at the top of the article; cards of the first two groups get the badge and the
      campaign price with the struck before-price; cards of the third group look exactly as you render them;
    - cart with one PARTY25 dress: a line telling to add one more item; add any second item so the cart reaches
      699 kr: 25 % off the dress only, never on the second item if it is from the third group;
    - one PARTY25 dress + one EKSTRA25 item: 25 % on each, each under its own promotion;
    - two items of 319 kr (420313 x2 = 638 kr): no discount, and a line saying how much is missing to 699 kr;
-   - shipping: with no discounted item in the cart, shipping is free ("Frakt: Gratis"); with a discounted item, shipping
-     is charged (the brand's promotions do not combine with free shipping);
+   - shipping: with no discounted item in the cart, shipping is free ("Frakt: Gratis"); with a discounted item,
+     shipping is charged (the brand's promotions do not combine with free shipping);
    - with a promotion or the free shipping applied, only Vipps is offered;
    - no console errors.
    Pay only with Vipps test. No purchases on the live site.

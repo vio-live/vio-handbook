@@ -111,6 +111,13 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   canal test30nov (529), SNAGES como código de campaña, promociones y cabecera encendidas. Texto para Replit en el
   [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
 - **QA se apagó a las 22:00 UTC** (las 23:00 de Oslo), con tres cosas a medias.
+- **SDK 0.45.0** (Angelo: «vamos con una versión total»):
+  - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
+    (`7dd9448`);
+  - build y `npm pack --dry-run` correctos en `~/vio-commerce/worktrees/sdk-publish-0450`. La publica Angelo;
+  - es segura contra producción: si el gateway no tiene los campos nuevos, la SDK repite la consulta sin ellos;
+  - los tests de vitest ya fallaban en main (0.44.1), así que no son de esta versión: con Node 26 caen 16 porque
+    `localStorage` es el de Node y no el de jsdom; con Node 22, 2 de `klarna-confirm.test.ts`.
 - **`read_markets`:** concedido a la app gemela `vio-client-dev` en QA. En las 6 apps de cliente está en la rama
   `feature/discount-webhooks` de vio-shopify-sync (`854c2a1`), **sin desplegar**.
 - **Tarjeta de Alan** [BImWEHHa](https://trello.com/c/BImWEHHa) (#495): genérica, con el entorno preparado; 7 listas
@@ -133,7 +140,7 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   - meter los 420306–420330 en la colección de la marca que alimenta el canal 529. Hoy el canal tiene 14 productos y
     ninguno de los nuevos; el dashboard del publisher no puede añadirlos, solo ofrece los que la marca comparte;
   - quitar SNAGES de la campaña 33, que no tenía código;
-  - SDK 0.45.0, o una beta, publicada por Angelo para que Replit pruebe la campaña 37.
+  - con la 0.45.0 publicada, pasar a Replit la petición del artículo (handoff).
 - Valorar «trusted publishing» de npm para el kernel, que no caduca.
 - Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
   y bucle de tokens).
