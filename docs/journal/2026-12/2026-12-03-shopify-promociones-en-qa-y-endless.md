@@ -111,6 +111,13 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   canal test30nov (529), SNAGES como código de campaña, promociones y cabecera encendidas. Texto para Replit en el
   [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md).
 - **QA se apagó a las 22:00 UTC** (las 23:00 de Oslo), con tres cosas a medias.
+- **QA volvió a arrancar hacia las 22:26 UTC.** Replit avisó de que el canal 529 no devolvía los productos nuevos.
+  - Los 420306–420330 entraron en la colección compartida de la marca («Shopify Alan Brand», `k7Y98DFIE`) con
+    `POST collections/collectionItem/add/multiple`, el mismo camino que los cuatro «(QA)» por la mañana. Eso los copia
+    a los canales que la tienen: el 529 pasó de 14 a 39 productos.
+  - `GetProductsByIds` con la key del 529 los devuelve los 25, con caché y sin ella. El catálogo del sponsor
+    (`GET /v2/commerce/sponsors/1340/catalog`) devuelve 39 una vez caducada su caché en memoria de 45 s.
+  - SNAGES, quitado de la campaña 33. Sigue en la 37.
 - **SDK 0.45.0** (Angelo: «vamos con una versión total»):
   - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
     (`7dd9448`);
@@ -138,9 +145,6 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
 
 ## Next session
 - **A las 06:30 UTC, en cuanto QA arranque:**
-  - meter los 420306–420330 en la colección de la marca que alimenta el canal 529. Hoy el canal tiene 14 productos y
-    ninguno de los nuevos; el dashboard del publisher no puede añadirlos, solo ofrece los que la marca comparte;
-  - quitar SNAGES de la campaña 33, que no tenía código;
   - con la 0.45.0 publicada, pasar a Replit la petición del artículo (handoff).
 - Valorar «trusted publishing» de npm para el kernel, que no caduca.
 - Seguir la #495 de Alan. Cuando él arranque su gemela desde `feature/discount-webhooks`, parar la mía (túnel, `app dev`
