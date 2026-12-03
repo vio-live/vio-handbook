@@ -262,3 +262,41 @@ La campaña de Kondomeriet termina hoy (30/11); si Angelo no contesta a tiempo, 
   regla de caché de Cloudflare tal cual (mezclaría surfaces). La regla 1 lo deja en bypass.
 - El `s-maxage` es 60 s: un cambio de campaña o de precio tarda como mucho 60 s (+ hasta 300 s de stale
   mientras revalida) en verse. Si hace falta que algo salga ya, purgar por URL.
+
+## [miguel, 2026-12-03 10:40 UTC] El riesgo del 30/11 NO existe: Full (strict) de zona es seguro
+
+El 30/11 frené esto porque `staging.vio.live` y `ws-dev.vio.live` son los dos únicos registros
+**proxied** de la zona que apuntan a IPs crudas de Azure, y no pude confirmar si su certificado de
+origen era de una CA pública. Ya está confirmado, y la respuesta es que **pasar la zona a Full
+(strict) no puede romperlos**:
+
+- **`ws-dev.vio.live` ya está roto hoy:** `https://ws-dev.vio.live/` devuelve **522** (Cloudflare no
+  conecta con el origen). No hay TLS que romper porque no hay origen contestando.
+- **`staging.vio.live` nunca llega a su origen:** devuelve **302 a `https://api-dev.vio.live/`** con
+  `server: cloudflare` y sin cabeceras de origen — el redirect lo hace el borde, no la máquina. El
+  modo SSL de origen le da igual.
+- **Las dos IPs de origen están cerradas**, comprobado puerto a puerto: `20.251.107.235` y
+  `20.251.70.230`, en 80 y en 443, cerrado/filtrado. Por eso mis `openssl s_client` del 30/11 no
+  respondían: no era SNI mal puesto, es que ahí no escucha nadie.
+- El resto de hosts proxied de la zona son túneles de Cloudflare, blob de Azure, privateemail o
+  Vercel: el modo SSL de origen no les aplica o tienen cert de CA pública.
+
+**Error mío del 30/11, para no repetirlo:** probé el TLS contra las IPs y, al no obtener respuesta,
+lo traté como «no puedo confirmar, puede ser autofirmado». Un origen que no contesta no es un
+riesgo desconocido: es un host que ya no funciona, y eso se ve en un segundo pidiendo el **host por
+Cloudflare** (`curl -sI https://<host>/`) en vez de pelearse con la IP. La incertidumbre era mía,
+no del sistema.
+
+**Consecuencia:** ya no hace falta la Configuration Rule por host que propuse como alternativa
+(sigue siendo válida y más conservadora, pero no es necesaria). Tampoco hace falta que Angelo
+acepte ningún riesgo sobre esos dos hosts.
+
+**Lo que sigue pendiente y por qué:** la campaña de Kondomeriet terminó el 30/11, así que **ya no
+hay prisa** y esto pasó de «alta mientras dure Black Week» a mejora de latencia sin fecha. Falta
+decidir con Angelo si se hace ahora igualmente. Reparto: §2 en **QA** entra en mi permiso
+permanente; el de **prod** (`api.vio.live` / `graph-ql.vio.live`) necesita su OK porque es tráfico
+de producción.
+
+Nota aparte, de paso: `ws-dev.vio.live` lleva un 522 permanente y `staging.vio.live` es solo un
+redirect a `api-dev.vio.live`. Los dos registros apuntan a IPs muertas. Si nadie los usa, limpiarlos
+quita ruido de la zona — pero no los toco sin preguntar.
