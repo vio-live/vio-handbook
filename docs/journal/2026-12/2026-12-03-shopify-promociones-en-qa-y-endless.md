@@ -118,6 +118,26 @@ Contexto: [journal del 2/12](2026-12-02-shopify-villoid-promociones-automaticas.
   - `GetProductsByIds` con la key del 529 los devuelve los 25, con caché y sin ella. El catálogo del sponsor
     (`GET /v2/commerce/sponsors/1340/catalog`) devuelve 39 una vez caducada su caché en memoria de 45 s.
   - SNAGES, quitado de la campaña 33. Sigue en la 37.
+- **Artículo de Replit** (`/mote/shoppingtips/promo-test-desember-qa`, campaña 37) frente a villoid.no (23:00 UTC):
+  - **Igual que en Villoid:**
+    - las tarjetas marcadas salen con el 25 % ya incluido, como Villoid («Prisene som vises er inkludert
+      rabattkoden»);
+    - las insignias PARTY25 y EKSTRA25 llevan los colores de Villoid;
+    - Opprinnelig y Siste laveste pris salen con los mismos valores y porcentajes;
+    - la ficha de producto enseña el aviso «Rabatten din … er aktivert».
+  - **Arreglado en QA:**
+    - PARTY25 de la tienda de prueba ahora termina el 07/12 a la 01:00 UTC, como el de Villoid. La cabecera pasa a
+      «t.o.m. 06.12», como su web; EKSTRA25 ya decía 09.12;
+    - Stripe, oculto en el canal 529 a petición de Angelo: el checkout ofrece Vipps y Apple Pay. Afecta también a las
+      campañas 33 y 36.
+  - **Pendiente de decidir:**
+    - Villoid redondea a coronas el precio con código (854, no 854,25), aunque cobra 854,25;
+    - Villoid no enseña «Siste laveste pris» en lo que no está rebajado. Vio sí lo enseña: W Disquette sale
+      «1 199 Kr +33 %» y W Classic Mini «+18 %»;
+    - textos del aviso: Villoid dice «25% ekstra» (en lo ya rebajado) y «over 699 kr totalt»;
+    - Villoid enseña en Astrid un precio más bajo (1 349) que no está en `custom.lowestprice`;
+    - en el artículo faltan las orejeras (420325) y el bolso (420326), que no estaban en la lista que se le pasó a
+      Replit.
 - **SDK 0.45.0** (Angelo: «vamos con una versión total»):
   - commit de release `dc43151` y PR [#184](https://github.com/vio-live/vio-web-sdk/pull/184) mergeada en main
     (`7dd9448`);
