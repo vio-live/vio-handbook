@@ -66,6 +66,21 @@ Lo importante, por orden:
       −284,75, EKSTRA25 −784,75, ALLERFRAKT y total 3 208,50.
   - Contestado en la tarjeta (15:27): que pare su `app dev` y no lo vuelva a arrancar hoy, que repita el pedido A
     y que guarde el 4791 para la prueba de cancelar. Cursor en 15:27:06.
+- **15:31–15:40 UTC, pedido A repetido, OK.** Vio 4792 = Shopify #1130:
+  - las 2 líneas con su SKU, a 3 139 y 1 139;
+  - descuento «PARTY25 + EKSTRA25» −1 069,50, como un solo código de pedido;
+  - Helthjem a 0 y total 3 208,50;
+  - `vio_shipping_discount: ALLERFRAKT -39.00 NOK` en los detalles del pedido;
+  - en el dashboard de Vio, el mismo total, con las líneas ya rebajadas (2 354,25 y 854,25);
+  - tras el fulfill, Vipps capturó 320850 (3 208,50).
+  - Alan ejecutaba `shopify app dev` cada hora para arreglar el token. Contestado (15:41): no tiene que hacerlo,
+    la gemela renueva el token sola; si algo huele a token, que avise en la tarjeta.
+  - **Pendiente de comprobar:** Shopify reparte el descuento del pedido entre las líneas según su precio. En el A
+    cuadra porque las dos llevan 25 %. En un pedido con una prenda con promoción y otra sin ella, el reparto por
+    línea no será el del carrito. Pedido a Alan que lo mire en el primero mixto.
+  - Para la SDK, sin bloquear: la confirmación «Takk!» enseña las líneas ya rebajadas y luego resta otra vez
+    «Kampanje (PARTY25/EKSTRA25)». El total está bien, pero parece que se resta dos veces. Además tacha 1 899 en
+    Livunn, mientras el carrito tacha 1 139.
 
 ## Decisions
 
