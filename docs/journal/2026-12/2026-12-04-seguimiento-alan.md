@@ -2,7 +2,7 @@
 date: 2026-12-04
 session: "Guardia sobre Alan: estrés de las promociones de Villoid en QA antes de prod (#495)"
 participants: [angelo, claude, alan]
-status: live
+status: closed
 ---
 
 # Guardia sobre Alan, 4/12
@@ -370,6 +370,15 @@ Lo importante, por orden:
     `America/New_York`), y mande una captura de la cabecera. Después, la lista 8.
   - Para prod: si Villoid desactiva y reactiva una promoción, pierde la fecha de fin y el artículo la enseña sin
     final. Es así en Shopify, no es nuestro.
+- **22:02 UTC, Alan: fin de EKSTRA25 puesto, pero en la hora equivocada.** En su captura de Endless puso
+  2026-12-10 00:30 en la hora de la tienda (EST): son las 05:30 UTC del 10/12, cinco horas más tarde que en Villoid, y la
+  cabecera diría «t.o.m. 10.12». Contestado (22:04): que lo ponga el 2026-12-09 a las 19:30 EST, y que la captura de la
+  cabecera y los pendientes quedan para cuando QA vuelva. Sin comprobar en Shopify: la consulta va por el pod de QA.
+- **22:00 UTC, QA apagado.** `kubectl` contestaba a las 21:57:13 y a las 22:02:56 ya no resolvía el API del clúster;
+  `/health` en 000 a las 22:03. Es la tercera vez esta semana (1/12, 3/12, 4/12) que se apaga a las 22:00 UTC, no a las
+  23:00 que decía el playbook: corregido allí.
+- **22:05 UTC, guardia cerrada.** Bucle parado, y también los dos monitores, el túnel, el `shopify app dev` de la app
+  gemela y el bucle de tokens. Cursor en 22:04:11.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
@@ -394,6 +403,17 @@ Lo importante, por orden:
 - Ninguno en QA. El arreglo de la venta con envío falta en prod: va con el próximo lote de prod.
 
 ## Next session
+- Alan, en la #495, cuando QA esté encendido:
+  - fin de EKSTRA25 en el 9/12 a las 19:30 EST y captura de la cabecera con «t.o.m. 09.12»;
+  - la ventana privada de Safari (cancelar en Vipps y volver; luego pagar y volver);
+  - las dos capturas del código oculto;
+  - «Price before/after» en «Off»;
+  - la captura del pedido 4800 en Shopify;
+  - después, la lista 8 (Go/No-Go).
+- PARTY25 de su tienda acaba, como la de Villoid, el 7/12 a las 01:00 UTC: el lunes ya no estará viva. Decidir con
+  Angelo si se alarga en la tienda de prueba o se aprovecha para probar que desaparece sola al acabar.
+- Replit: formato del precio sin rebaja en sus tarjetas («1499 kr» frente a «1 139 Kr»). Mirar villoid.no antes de
+  pedir nada.
 - SDK: decir «Prisene som vises er inkludert rabattkoden» junto a la cabecera de promociones, como las páginas de
   promoción de villoid.no.
 - Publicar la 0.46.4 desde `90c25c8` (cuenta `vio-` de npm) y subir Replit a ella. Las fechas del párrafo ya están

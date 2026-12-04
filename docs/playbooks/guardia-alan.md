@@ -11,7 +11,7 @@ tags: [playbook, qa, alan, trello, staging, vipps, kustom, replit]
 
 Alan prueba en QA y reporta en el tablero **Dev** de Trello. Esta guardia hace que el ciclo
 **reporte → verificación → arreglo → despliegue a QA → respuesta** no dependa de Angelo. Se arranca cada día que
-Alan trabaja (en esta máquina, `/guardia-alan`), mientras QA está encendido (06:30–23:00 UTC, entre semana).
+Alan trabaja (en esta máquina, `/guardia-alan`), mientras QA está encendido (entre semana desde las 06:30 UTC; en diciembre se apaga a las 22:00 UTC, las 23:00 de Oslo, no a las 23:00 UTC como en octubre).
 
 Nació el 16/10 («quédate controlando… le escribes como que soy yo cuando esté listo») y se fijó como rutina el
 4/11. Lecciones previas: [verify-alan-claims-against-code](../lessons/verify-alan-claims-against-code.md).
