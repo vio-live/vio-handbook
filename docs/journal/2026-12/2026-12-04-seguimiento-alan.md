@@ -317,6 +317,15 @@ Lo importante, por orden:
     haga con captura, y siguiente punto, consola limpia.
   - Nota del dashboard, no de Alan: el 4804 (una línea, 2 Idun) sale «0/1 shipped», cuenta líneas; Shopify dice
     «2 items».
+- **21:32 UTC, lista 6: consola limpia, OK con base escrita.** Su captura (Safari de escritorio, ventana privada)
+  empieza a las 21:31 UTC, al borrar la consola: ningún error rojo; lo anterior, por su palabra. Carrito de la
+  captura: PARTY25 −1 319,25, total 3 957,75.
+  - En la captura, «Prevented https://mote-livsstil-hub-vio.replit.app/… from accessing QueryParameters» ×47: la
+    protección de la navegación privada de Safari. La SDK lee `vio_payment`, `vio_method` y `checkout_id` de
+    `window.location.search` al volver de Vipps (`vio-checkout.ts`, `checkReturnPaymentStatus`): si Safari se los
+    oculta, la vuelta en ventana privada podría no enseñar el «Takk!». No probado aún. Contestado (21:33): en la
+    misma ventana privada, cancelar en Vipps y volver (de paso, la vuelta pendiente de «ALLERFRAKT») y luego pagar y
+    volver, con captura y consola.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
