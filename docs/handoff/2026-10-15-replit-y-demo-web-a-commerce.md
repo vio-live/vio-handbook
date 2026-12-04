@@ -986,3 +986,36 @@ new brand promotions. Only the test copy: do not touch the live site.
 4. Report: the SDK version installed, the article URL, screenshots of a card before and after load, and the cart in
    each case above.
 ```
+
+### SDK 0.46.0 en la copia de Replit: «Dine rabatter», «Du sparer» y ALLERFRAKT (4/12)
+
+> [claude, 2026-12-04] `@vio-live/web-sdk@0.46.0` publicada por Angelo el 4/12 (`latest`). Junta la 0.45.1, que no se
+> publicó: precios redondeados como en la web de la marca, Apple Pay fuera, textos «… ekstra …» y «over X totalt». Lo
+> nuevo de la 0.46.0: en el carrito, todos los descuentos juntos en «Dine rabatter» (promociones, el código con su
+> «Fjern» y el envío gratis) y «Du sparer» con el total ahorrado, en un verde suave.
+> La campaña 37 tiene ahora el código ALLERFRAKT (envío gratis a Noruega) en lugar de SNAGES, y lo enseña al comprador
+> (interruptor «Show the code to shoppers» de la campaña, apagado por defecto en las demás).
+> A la copia del artículo le faltaban 420325 (orejeras) y 420326 (bolso); son del grupo sin promoción.
+
+```
+Please update the test copy (mote-livsstil-hub-vio.replit.app, Vio staging). Only the test copy: do not touch the
+live site.
+
+1. Bump @vio-live/web-sdk to 0.46.0 (exact). Nothing else to change in your code: the cart, its texts and its
+   styles come with the SDK.
+
+2. In the test article for Vio campaign 37, add two product cards to the group without promotion, marked like the
+   others (data-vio-product-id="<id>" and data-vio-sponsor-id="1340" on the card, data-vio-price on its .price):
+   420325 and 420326.
+
+3. Check, each test in a new private window (staging is up 06:30-22:00 UTC on weekdays):
+   - one PARTY25 dress + one EKSTRA25 item: the cart shows a "Dine rabatter" box listing PARTY25 and EKSTRA25 with
+     what each takes off, the code ALLERFRAKT with "Fjern" and "Gratis frakt", and a "Du sparer" row with the total
+     saved (the two discounts plus the shipping). Shipping reads "Frakt" with 39 Kr struck through and "Gratis";
+   - one item without promotion (for example 420325): only ALLERFRAKT in "Dine rabatter" and shipping free;
+   - "Fjern" next to ALLERFRAKT takes the code off: shipping is charged again and the code leaves the list;
+   - only Vipps is offered; no console errors.
+   Pay only with Vipps test. No purchases on the live site.
+
+4. Report: the SDK version installed and screenshots of the cart in each case above.
+```

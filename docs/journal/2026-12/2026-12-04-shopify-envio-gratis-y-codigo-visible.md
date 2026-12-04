@@ -29,6 +29,33 @@ Angelo contestó (9:10 UTC) las tres decisiones que quedaron del 3/12
   Es el código de la campaña 37 en lugar de SNAGES.
 - **La app gemela de QA** se paró al cerrar la sesión de anoche. El token de la tienda caducó a las 08:51 y el dashboard
   no podía leer los códigos. Se volvieron a arrancar el túnel, `app dev` y el bucle de tokens.
+- **SDK 0.46.0 publicada** por Angelo (~10:00 UTC). npm la da como `latest`; el shasum (`e0150934…`, 40 ficheros) es
+  el del paquete preparado en `sdk-publish-0460`.
+- **Interruptor «Show the code to shoppers»**, mergeado y desplegado en QA:
+  - kernel [package-database#39](https://github.com/vio-live/package-database/pull/39): migración 1793800000000, aplicada
+    en la base de QA con el script idempotente del pod y registrada en `migrations`;
+  - [campaigns#62](https://github.com/vio-live/vio-campaigns-microservice/pull/62): API (`PATCH …/discount-code { showCode }`);
+  - [webapp#123](https://github.com/vio-live/webapp-vio-commerce/pull/123): el interruptor en la campaña. El webapp lo
+    despliega Vercel (staging, 3b63890, 09:41 UTC), no GitHub Actions;
+  - [shopcart#129](https://github.com/vio-live/vio-shopcart-microservice/pull/129): shopcart nombra el código cuando
+    `show_code = 1`.
+- **El gateway volvía a tapar el código.** Con el interruptor encendido en la campaña 37, shopcart contestaba
+  `discount_code: "ALLERFRAKT"`, pero el gateway lo dejaba en null: desde el 11/11 pone a null todo código que llegue
+  con `CAMPAIGN`, como red de seguridad. Solo pasaba el título del envío gratis.
+  - Arreglo, sin quitar esa red: shopcart dice `discount_code_shown: true` cuando la campaña enseña su código
+    ([shopcart#130](https://github.com/vio-live/vio-shopcart-microservice/pull/130)), y el gateway solo deja pasar el
+    código con ese `true` ([graphql#52](https://github.com/vio-live/graphql/pull/52)). Da igual cuál se despliegue
+    primero. Mergeadas y desplegadas en QA (10:05 UTC).
+  - Verificado en QA:
+    - con el interruptor encendido, carrito, checkout y envío gratis dicen «ALLERFRAKT»;
+    - apagado, «Gratis frakt» y ningún código.
+    - Queda encendido en la campaña 37, puesto en la base, porque el dashboard pide el login de Angelo.
+  - En el carrito de la 0.46.0 (preview local contra QA): «Dine rabatter» con PARTY25 −284,75, EKSTRA25 −784,75 y
+    ALLERFRAKT «Gratis frakt −39 Kr» con «Fjern»; «Frakt ~~39 Kr~~ Gratis (ALLERFRAKT)»; «Du sparer 1 108,50 Kr»;
+    total 3 208,50. «Fjern» quita el código y el envío vuelve a 39 Kr. Sin errores en consola.
+- **Texto para Replit** de la 0.46.0 en el
+  [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md#sdk-0460-en-la-copia-de-replit-dine-rabatter-du-sparer-y-allerfrakt-412).
+  Incluye 420325 y 420326, que faltaban en el artículo. Son del grupo sin promoción y el carrito los acepta sin variante.
 
 ## Decisions
 - **Códigos de campaña visibles solo si la campaña lo elige** (Angelo, 4/12):
@@ -37,12 +64,22 @@ Angelo contestó (9:10 UTC) las tres decisiones que quedaron del 3/12
   - se implementa con una columna `surface_campaign_discount_code.show_code`, la API de campaigns, el interruptor del
     dashboard y shopcart enseñando el código cuando está encendido.
 - **Una sola 0.46.0** con #186 y #187, en vez de publicar la 0.45.1 aparte.
+- **El gateway no se fía de un código de campaña sin la señal de shopcart** (`discount_code_shown: true`). Así se
+  mantiene la red de seguridad del 11/11 en vez de quitarla.
 
 ## Blockers
 - Ninguno.
 
 ## Next session
-- Revisar, mergear y desplegar en QA las PRs del interruptor (kernel con la migración, campaigns, webapp y shopcart).
-- Encender el interruptor en la campaña 37 y comprobar que el carrito dice «ALLERFRAKT».
-- Con la 0.46.0 publicada: Replit sube a la 0.46.0 y añade 420325 y 420326 al artículo.
-- Poner al día la #495 de Alan.
+- Pasar a Replit el texto de la 0.46.0 (handoff) y revisar su informe.
+- Ver en el dashboard de QA el interruptor de la campaña 37 encendido; hace falta el login de Angelo.
+- Poner al día la #495 de Alan con lo que ahora es distinto en QA:
+  - nombre de Villoid, «t.o.m. 06.12»;
+  - solo Vipps;
+  - promociones combinables con el envío;
+  - ALLERFRAKT visible en la campaña 37.
+- Prod, solo con autorización de Angelo:
+  - migración 1793800000000;
+  - kernel en los micros;
+  - campaigns, webapp, shopcart #128/#129/#130 y graphql #52.
+  El gateway y shopcart se pueden desplegar en cualquier orden.
