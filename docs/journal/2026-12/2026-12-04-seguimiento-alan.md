@@ -192,6 +192,12 @@ Lo importante, por orden:
   - Es una diferencia de la tarjeta frente a villoid.no. El ADR-0046 dice «precio de promoción en tarjeta y ficha», y
     salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Angelo (18:11): «Ya lo haremos». Queda
     para más adelante y no se toca ahora.
+  - **Corrección (19:22 UTC):** villoid.no enseña dos precios según la página. En la página de cada promoción
+    (`/collections/ekstra25` y `/collections/party25`, con «Rabattkoden din er aktivert» y «Prisene som vises er
+    inkludert rabattkoden»), las tarjetas llevan el precio con la promoción: la Hennie sale a 839 kr. Solo los
+    listados generales (búsqueda, marca, recomendaciones) enseñan 1 119. El artículo hace de página de campaña, así
+    que la tarjeta está bien y el ADR-0046 vale. Lo único que falta es la frase «Prisene som vises er inkludert
+    rabattkoden». Lo vio Alan con una captura de la página de PARTY25. Corregido en la tarjeta (19:22).
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
@@ -217,6 +223,6 @@ Lo importante, por orden:
 - Ninguno en QA. El arreglo de la venta con envío falta en prod: va con el próximo lote de prod.
 
 ## Next session
-- Tarjetas con una promoción con condiciones (EKSTRA25): alinearlas con villoid.no, con el precio normal y la insignia,
-  y el precio rebajado solo en la ficha. Angelo: «Ya lo haremos». Hay que revisar el ADR-0046.
+- SDK: decir «Prisene som vises er inkludert rabattkoden» junto a la cabecera de promociones, como las páginas de
+  promoción de villoid.no.
 - Replit: subir a la siguiente versión de la SDK cuando esté publicada (las fechas del párrafo ya están bien).
