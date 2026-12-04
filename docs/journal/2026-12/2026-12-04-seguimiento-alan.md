@@ -179,6 +179,19 @@ Lo importante, por orden:
   - Contestado (17:39): que borre el blob, quite el enlace de su comentario y corte el `npm publish`.
   - Angelo tiene que revocar el token y emitir otro.
   - 17:44 UTC: el blob ya da 404 (Alan lo borró). Estuvo público unos 7 minutos. Hay que revocar el token igual.
+- **17:47 UTC, Vipps con una dirección de Suecia, OK:** no hay envíos fuera de Noruega, así que no devolvemos opciones
+  y Vipps no deja seguir («The business can't ship to this address»). Contestado (17:49).
+- **18:03 UTC, Alan: la Hennie (420306) enseña 839 en la tarjeta y cobra 1 119 con una unidad.**
+  - El cobro está bien. EKSTRA25 pide 2 prendas y un total de al menos 699 kr. Con una unidad no aplica, y el carrito
+    lo dice: AddItem trae la pista con `items_missing: 1`. Con 2 unidades sale −559,50 y un total de 1 678,50.
+  - En villoid.no, mirado a las 18:07 UTC con la misma chaqueta:
+    - la ficha enseña 839 kr y «Rabatten din på 25% ekstra er aktivert · Gjelder ved kjøp av 2 varer over 699kr
+      totalt», igual que nuestra ficha (SDK 0.46.2);
+    - las tarjetas (colección de la app de búsqueda, búsqueda y «You may also like» del tema) enseñan la insignia
+      EKSTRA25 con 1 119 kr (−30 % y −13 %). Las nuestras enseñan 839 (−48 % y −34 %).
+  - Es una diferencia de la tarjeta frente a villoid.no. El ADR-0046 dice «precio de promoción en tarjeta y ficha», y
+    salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Queda para que lo decida Angelo.
+  - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
