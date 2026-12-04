@@ -190,7 +190,8 @@ Lo importante, por orden:
     - las tarjetas (colección de la app de búsqueda, búsqueda y «You may also like» del tema) enseñan la insignia
       EKSTRA25 con 1 119 kr (−30 % y −13 %). Las nuestras enseñan 839 (−48 % y −34 %).
   - Es una diferencia de la tarjeta frente a villoid.no. El ADR-0046 dice «precio de promoción en tarjeta y ficha», y
-    salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Queda para que lo decida Angelo.
+    salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Angelo (18:11): «Ya lo haremos». Queda
+    para más adelante y no se toca ahora.
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 
 ## Decisions
@@ -200,3 +201,5 @@ Lo importante, por orden:
 - Ninguno en QA. El arreglo de la venta con envío falta en prod: va con el próximo lote de prod.
 
 ## Next session
+- Tarjetas con una promoción con condiciones (EKSTRA25): alinearlas con villoid.no, con el precio normal y la insignia,
+  y el precio rebajado solo en la ficha. Angelo: «Ya lo haremos». Hay que revisar el ADR-0046.
