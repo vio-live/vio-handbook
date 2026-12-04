@@ -343,3 +343,5 @@ Lo importante, por orden:
 - SDK, confirmación «Takk!»: las líneas salen ya rebajadas y debajo se restan otra vez las «Kampanje» (el total sí
   está bien), y se tacha el precio de antes de la rebaja de la tienda en vez del de antes de la promoción, como hace
   el carrito.
+- extensions #83 (código del cupón como lo escribe la tienda) a prod, con el OK de Angelo. Hasta entonces, en prod
+  un carrito que vuelve de Vipps sin pagar enseña el código en minúsculas.
