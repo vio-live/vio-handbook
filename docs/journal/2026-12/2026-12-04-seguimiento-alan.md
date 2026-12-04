@@ -30,6 +30,21 @@ Lo importante, por orden:
   - a 375 px: con la Levante Parka en el carrito, el resumen va debajo de los productos y Vipps queda fijo y
     último; «Dine rabatter» con ALLERFRAKT (−39 Kr, «Fjern») y lo que falta para EKSTRA25. La ficha de Livunn
     enseña «ALLERFRAKT · Gratis frakt» y «Gratis frakt» en la línea de envío.
+- **12:44–14:48 UTC, sin rastro de Alan:** 0 acciones en Trello y 0 pedidos y checkouts en la base de QA. Hubo
+  carritos nuevos hasta las 12:58 y luego nada; alguno era de la comprobación de las 12:45.
+- **14:49–14:56 UTC, Alan cierra la lista 1 («Antes de empezar»), todo OK.**
+  - 7 capturas y un comentario:
+    - el carrito de la 0.46.2 con los totales debajo de los productos;
+    - las 25 tarjetas, incluidas la 420325 y la 420326, revisadas en el inspector;
+    - el stock en su Shopify;
+    - la campaña 37 en el dashboard de QA.
+  - En su primera captura no se ve el botón de Vipps. Es Safari de escritorio con la ventana recortada: reproducido
+    a 820×1180, «Betal med Vipps» queda abajo del todo.
+  - Stock de partida para comparar tras los pedidos: Livunn Cord Dress 249 (7 variantes), Levante Parka 44 (5),
+    Enelin Sl Cardigan 112 (5).
+  - Contestado en la tarjeta (14:56): que marque la lista 1 y siga con la 2. Después de cada pedido, en Shopify
+    solo tiene que bajar la variante comprada, en la cantidad comprada. Cursor de la guardia en 14:56:34.
+  - Apuntado para Replit, sin reporte de Alan: sus tarjetas ponen «Kr» en el precio rebajado y «kr» en los demás.
 
 ## Decisions
 
