@@ -359,6 +359,17 @@ Lo importante, por orden:
   La vuelta a −25 % en el artículo no está capturada: se le pidió (21:51) que salga una insignia de PARTY25 en las
   capturas del punto 5. Recordados los pendientes: «Price before/after» en «Off», ventana privada de Safari, las dos
   capturas del código oculto y el pedido 4800 en Shopify.
+- **21:56 UTC, lista 7, punto 5: EKSTRA25 desactivada y reactivada. Pasa, pero se perdió su fecha de fin.**
+  - En QA, a las 21:54:29 «1 automatic discounts, 1 live». En sus capturas, la cabecera solo con «−25 % · PARTY25»
+    (también cierra la vuelta a −25 % del punto 4), y las chaquetas sin EKSTRA25, con el precio de la tienda.
+  - A las 21:57, en Shopify EKSTRA25 (`1629398532254`) está `ACTIVE` otra vez, pero con `endsAt: null`. Antes
+    acababa el 10/12 a las 00:30 UTC. Desactivar y reactivar en Shopify borra la fecha de fin.
+  - La SDK lo trata como promoción sin final (`openEnded` en `core/promotions.ts`): sigue viva y la cabecera no
+    pone «t.o.m.».
+  - Contestado (21:58): que le vuelva a poner el final, el 9/12 a las 19:30 (la tienda de QA está en
+    `America/New_York`), y mande una captura de la cabecera. Después, la lista 8.
+  - Para prod: si Villoid desactiva y reactiva una promoción, pierde la fecha de fin y el artículo la enseña sin
+    final. Es así en Shopify, no es nuestro.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
