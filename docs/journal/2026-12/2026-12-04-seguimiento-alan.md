@@ -164,6 +164,12 @@ Lo importante, por orden:
     con los descuentos sería una mejora; no bloquea nada.
   - Su pedido del Idun Sparkle Dress (1 499, recogida en punto) llegó bien a Shopify: venta 1 499, envío a 0,
     ALLERFRAKT. Contestado (17:09).
+- **17:11 UTC, cancelar en Vipps y volver, OK** (web y móvil): el carrito sigue entero y no hay pedido. Comprobado en
+  la base: el último pedido sigue siendo el 4798.
+- **17:13 UTC, la 0.46.3 la publica Alan:** Angelo, «él tiene token para publicar». Se le pidió en la tarjeta con el
+  commit `95b1df7` y los comandos.
+- **17:25 UTC, pago de Vipps caducado, OK:** caduca a los 6 min 14 s (límite de Vipps). Con «Go back» vuelve al
+  carrito como estaba, y no hay pedidos desde las 17:10. Contestado (17:26).
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
