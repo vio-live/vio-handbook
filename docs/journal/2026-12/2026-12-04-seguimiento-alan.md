@@ -308,6 +308,15 @@ Lo importante, por orden:
   sugerencias y descuento tardan en pintarse; una captura con la ficha aún vacía), pero nada a medias. Sus cifras
   cuadran (Livunn + Cordelia −509,50; Livunn sola 1 139). Contestado (21:23): queda apuntado que el Android fue
   emulado; siguiente punto, 5 pagos seguidos, el primero con la vuelta de Vipps cancelada para ver «ALLERFRAKT».
+- **21:24–21:28 UTC, lista 6: 5 pagos seguidos, OK.** Pedidos de Vio 4804–4808 = Shopify #1142–#1146, uno a uno y
+  con el mismo total (2 248,50; 4 716,00; 1 958,25; 2 518,25; 2 273,25), también en el dashboard. Cada uno, un solo
+  checkout de Vipps (`attempt: 1`, sin referencias anteriores); ningún duplicado.
+  - Con extensions #83 en QA: en `shopcart`, 0 respuestas con `allerfrakt` y 74 con `ALLERFRAKT` desde las 21:20,
+    con los 5 carritos pasando por el pago (antes del arreglo, cada carrito pagado cambiaba a minúsculas ahí).
+  - No hizo la vuelta de cancelar en Vipps (ningún checkout cancelado desde las 21:20). Contestado (21:30): que la
+    haga con captura, y siguiente punto, consola limpia.
+  - Nota del dashboard, no de Alan: el 4804 (una línea, 2 Idun) sale «0/1 shipped», cuenta líneas; Shopify dice
+    «2 items».
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
