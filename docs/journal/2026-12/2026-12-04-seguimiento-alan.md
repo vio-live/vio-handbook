@@ -157,6 +157,13 @@ Lo importante, por orden:
     `~/vio-commerce/worktrees/sdk-publish-0463`. Falta que Angelo la publique en npm y que Replit la despliegue.
   - El test `vio-cart.stepper` ya fallaba en local sin el cambio. Queda apuntado para mirarlo.
   - Contestado (17:05).
+- **17:08 UTC, lista 3: lo que enseña Vipps, OK.**
+  - Antes de pagar y en el recibo de Vipps sale el comercio («NewCo AS Test MSN», el de pruebas de Vipps; en prod, el
+    de Vio) y el texto del pedido, sin líneas ni descuentos.
+  - Es lo esperado: a Vipps solo le mandamos el importe y el texto. Mandarle el detalle del pedido para que lo enseñe
+    con los descuentos sería una mejora; no bloquea nada.
+  - Su pedido del Idun Sparkle Dress (1 499, recogida en punto) llegó bien a Shopify: venta 1 499, envío a 0,
+    ALLERFRAKT. Contestado (17:09).
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
