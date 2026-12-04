@@ -178,6 +178,7 @@ Lo importante, por orden:
   - No se usó la credencial ni se descargó el fichero; solo se miraron las cabeceras.
   - Contestado (17:39): que borre el blob, quite el enlace de su comentario y corte el `npm publish`.
   - Angelo tiene que revocar el token y emitir otro.
+  - 17:44 UTC: el blob ya da 404 (Alan lo borró). Estuvo público unos 7 minutos. Hay que revocar el token igual.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
