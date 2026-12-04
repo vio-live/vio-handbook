@@ -274,6 +274,16 @@ Lo importante, por orden:
   - Sin cantidades de 3 a 5. En vez de repetirlo, se le pidió la captura en Shopify del 4800 (3 Jessie: 2 249,25 × 3).
   - En el «Takk!» se ven la doble resta de las «Kampanje» y el tachado del precio de antes de la rebaja de la tienda.
     Ya estaba apuntado para la SDK. Contestado (20:51).
+- **20:51–20:55 UTC, lista 5: ficha con el carrito vacío, OK.** Livunn a 854 con PARTY25, sin el bloque de
+  ALLERFRAKT y con «Frakt fra 39 Kr · 14 dagers angrerett». Con la de la Levante (20:43), el punto de la ficha queda
+  con evidencia y la lista 5, completa.
+- **20:55 UTC, lista 6: clics rápidos, OK.** Alan: varios clics en «Legg i handlekurv» sin problema, y «Fjern» y el
+  botón de Vipps se bloquean tras el primer clic. Comprobado en QA:
+  - ningún carrito tocado desde las 20:30 tiene dos líneas activas del mismo producto y variante;
+  - un solo checkout de Vipps (`attempt: 1`, sin referencias anteriores) y un solo pedido, el 4802: 1 139 con el
+    envío a 0 por ALLERFRAKT;
+  - en `shopcart`, todas las respuestas HTTP de los últimos 40 min son 200 o 201.
+  - Le sigue faltando la captura del 4800 en Shopify. Contestado (20:57); siguiente punto, dos pestañas.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
