@@ -99,10 +99,37 @@ Lo importante, por orden:
   - Ruido sin efecto: `asyncrefreshTokenIfApply … Could not find any entity of type "ShopifyConnection"` en cada
     `getShopInfo` con un token recién renovado. Busca la conexión por el token nuevo antes de guardarlo; el token
     queda bien igual.
+- **16:27 UTC, pedido E: en Shopify queda el envío por cobrar** (Vio 4796 = Shopify #1134). Astrid Faux Fur Coat
+  quitando ALLERFRAKT, Helthjem 39.
+  - Alan lo dio por bueno. En Vio y en el pedido de Shopify, el total es 1 499 + 39 = 1 538.
+  - Pero en Shopify el pago registrado es 1 499: quedan 39 pendientes y sale «Collect payment».
+  - Vipps: el pago se crea por 149900 con envío dinámico. El envío se elige en Vipps y la captura
+    (`captureFullPayment`) se lleva lo que quede por capturar en Vipps, así que al comprador se le cobran los 1 538.
+    El descuadre es solo en Shopify.
+  - **Causa, nuestra y de antes.** El servicio de órdenes manda `total_order_amount` con solo las líneas, sin el
+    envío. Extensions, cuando las líneas van a precio de catálogo (sin líneas netas), mandaba la venta como ese total
+    menos el descuento (y menos lo que el envío gratis le quita al envío).
+    - En `master` (prod) es `total_order_amount - total_discount`, igual desde abril. Afecta a cualquier pedido de
+      Shopify con envío pagado que no vaya por líneas netas. Sin comprobar todavía en la base de prod.
+    - Los tests de extensions lo tapaban: daban el total con el envío dentro (747 = 698 + 49).
+  - **Arreglo,** commit local `52212ea` en `fix/shopify-transaccion-con-envio` (extensions, sobre `develop`), sin
+    subir.
+    - La venta pasa a ser las líneas, menos el descuento, más la línea de envío tal como va a Shopify. Es la misma
+      suma que hace Shopify para su total. Las líneas netas no cambian.
+    - Fixtures corregidos a solo las líneas, y casos nuevos que reproducen el E.
+    - Tests: 83 de 83 en verde. Con el código de antes fallan 16.
+  - Abierto: el pedido 4796 tiene `price_amount` a null en la base de QA. Los anteriores con envío pagado lo tienen.
+    Sin efecto visible; queda por mirar.
+  - Contestado (16:34): es nuestro y lo arreglamos; cuando esté en QA, que repita el E. Mientras, que haga el
+    fulfill del E y pegue el aggregate de Vipps: tiene que capturar 153800.
+- **16:29 UTC, cancelación, OK:** Alan canceló el C (4794 = Shopify #1132) y no el 4791.
+  - Shopify: cancelado y reembolsado 2 498. Vio: CANCELLED.
+  - Vipps: CANCELLED por 249800. No estaba capturado, así que se libera la reserva.
+  - Lista 2 cerrada entera. Cursor en 16:34:47.
 
 ## Decisions
 
 ## Blockers
-- Ninguno.
+- Pendiente de Angelo: subir el arreglo de la venta con envío (PR a `develop` de extensions) y desplegarlo en QA.
 
 ## Next session
