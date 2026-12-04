@@ -306,3 +306,6 @@ Lo importante, por orden:
 - SDK, a decidir con Angelo (cambia el carrito de todas las marcas): precio por unidad también en las líneas sin
   promoción, como villoid.no; y qué opciones de la variante se enseñan, en el carrito y en los selectores de la ficha
   (villoid.no: solo la talla en el desplegable y en la ficha, nunca la temporada).
+- SDK, confirmación «Takk!»: las líneas salen ya rebajadas y debajo se restan otra vez las «Kampanje» (el total sí
+  está bien), y se tacha el precio de antes de la rebaja de la tienda en vez del de antes de la promoción, como hace
+  el carrito.
