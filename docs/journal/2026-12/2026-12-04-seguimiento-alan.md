@@ -339,7 +339,16 @@ Lo importante, por orden:
   preguntado). develop lleva #80–#82 sin publicar, así que release solo con el arreglo:
   [#84](https://github.com/vio-live/vio-extensions-microservice/pull/84), cherry-pick de #83 sobre `master` sin la
   parte de envío gratis (`master` no tiene cupones de envío gratis). 120 pruebas, `tsc` y lint en verde. Mergeado
-  21:37; despliegue en curso.
+  21:37; en prod a las 21:43 (pods `extensions-696b579c8d-*`, los dos con `shopifyCodeOfAnswer` en `dist`, arranque
+  limpio, 0 errores). No se llamó a `/coupons/resolve` en prod para no tocar la tienda de ninguna marca.
+- **21:43 UTC, lista 7: interruptores de la campaña, a medias.** «Apply brand promotions» apagado: tarjetas sin insignia
+  ni precio de promoción (Livunn 1 139, la rebaja de la tienda). «Campaign banner» apagado: fuera las insignias de la
+  foto, la cuenta atrás y el párrafo de fechas. En QA, `surface_campaign_promotion_settings` de 37/1340 vuelve a
+  promociones 1, banner 1, `price_display = inherit` (21:41:55). Pero en su captura «todo apagado» siguen
+  «Opprinnelig» y «Siste laveste pris»: o no puso «Price before/after» en «Off», o no se aplicó. Contestado (21:44):
+  que lo diga, o que lo ponga en «Off» con captura de tarjetas y ficha.
+  - Para Replit, sin decírselo aún a Alan: en sus tarjetas el precio sin rebaja sale «1499 kr» (sin separador, «kr»
+    en minúscula) y el rebajado «1 139 Kr». Mirar el formato de villoid.no antes de pedir nada.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
@@ -375,4 +384,3 @@ Lo importante, por orden:
 - SDK, confirmación «Takk!»: las líneas salen ya rebajadas y debajo se restan otra vez las «Kampanje» (el total sí
   está bien), y se tacha el precio de antes de la rebaja de la tienda en vez del de antes de la promoción, como hace
   el carrito.
-- Comprobar en prod extensions #84 (el código como lo escribe la tienda) una vez desplegado.
