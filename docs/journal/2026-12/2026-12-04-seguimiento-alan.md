@@ -205,6 +205,10 @@ Lo importante, por orden:
   para Replit, que quite el párrafo o use las fechas de la SDK.
   - 18:40: a petición suya, se le dejó en la tarjeta el prompt para Replit (quitar el párrafo; si quieren texto propio,
     la regla de la SDK: fecha de Oslo de `endsAt` menos 6 h). Lo comprobaré cuando Replit lo despliegue.
+  - 19:16: Replit lo desplegó y Alan marcó el punto de la cabecera. Comprobado a las 19:18: el párrafo dice «t.o.m.
+    06.12» y «t.o.m. 09.12», como la SDK y villoid.no. Contestado (19:19).
+- **Vigilante de promociones:** con `kubectl logs -l …` sale solo la cola de 10 líneas por contenedor, así que desde
+  las 16:56 no veía nada. Mirado en el pod: «2 live, 2 supported» cada 6 min, sin caídas. Rearmado con `--tail=-1`.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
@@ -215,5 +219,4 @@ Lo importante, por orden:
 ## Next session
 - Tarjetas con una promoción con condiciones (EKSTRA25): alinearlas con villoid.no, con el precio normal y la insignia,
   y el precio rebajado solo en la ficha. Angelo: «Ya lo haremos». Hay que revisar el ADR-0046.
-- Replit: quitar el párrafo con «t.o.m. 07.12 / 10.12» debajo de la imagen del artículo, o ponerle las fechas de la
-  SDK; además, subir a la siguiente versión de la SDK cuando esté publicada.
+- Replit: subir a la siguiente versión de la SDK cuando esté publicada (las fechas del párrafo ya están bien).
