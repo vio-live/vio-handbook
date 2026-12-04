@@ -203,6 +203,8 @@ Lo importante, por orden:
   09.12.** Es un párrafo propio de Replit (`p.container` debajo de la imagen y la cuenta atrás), lo que quedó de su
   cabecera antigua. La cabecera de la SDK del mismo artículo ya dice 06.12 y 09.12. Contestado (18:37): que lo apunte
   para Replit, que quite el párrafo o use las fechas de la SDK.
+  - 18:40: a petición suya, se le dejó en la tarjeta el prompt para Replit (quitar el párrafo; si quieren texto propio,
+    la regla de la SDK: fecha de Oslo de `endsAt` menos 6 h). Lo comprobaré cuando Replit lo despliegue.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
