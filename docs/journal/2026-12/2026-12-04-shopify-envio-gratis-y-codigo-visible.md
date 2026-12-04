@@ -57,6 +57,28 @@ Angelo contestó (9:10 UTC) las tres decisiones que quedaron del 3/12
   [handoff](../../handoff/2026-10-15-replit-y-demo-web-a-commerce.md#sdk-0460-en-la-copia-de-replit-dine-rabatter-du-sparer-y-allerfrakt-412).
   Incluye 420325 y 420326, que faltaban en el artículo. Son del grupo sin promoción y el carrito los acepta sin variante.
 
+- **Tarjeta de Alan reescrita** ([#495 BImWEHHa](https://trello.com/c/BImWEHHa), arriba de To do, 10:44 UTC).
+  Angelo: explicarle qué cambió y por qué, que Villoid quería exactamente lo mismo que en su web, y que hoy lo estrese
+  todo para mandarlo a prod.
+  - **Descripción:** por qué, qué se hizo el 3 y el 4/12, lo que en QA es distinto de Villoid a propósito, dónde se
+    prueba y los productos por grupo.
+  - **Listas:** 7, con 32 pruebas:
+    1. antes de empezar;
+    2. igual que villoid.no;
+    3. carrito;
+    4. checkout y pago;
+    5. estrés;
+    6. dashboard y cambios en vivo;
+    7. go / no-go.
+  - Las 7 listas del 3/12 estaban sin marcar; se quitaron y queda una copia en el scratchpad de la sesión.
+  - La gemela de QA sigue en la máquina de Angelo: Alan no arranca la suya hoy.
+- **La cabecera del artículo de Replit no es la de la SDK.** Pone las condiciones delante de «t.o.m.» y las fechas sin
+  el ajuste de la SDK: 07.12 y 10.12, cuando villoid.no y la SDK dicen 06.12 y 09.12 (PARTY25 acaba el 07/12 a la
+  01:00 UTC y EKSTRA25 el 10/12 a las 00:30 UTC). Está como prueba en la lista 2 de Alan. Hay que pedirle a Replit que
+  use la de la SDK.
+- **Corrección:** la 0.45.1/0.46.0 no quita Apple Pay. Stripe y Apple Pay se ocultaron en la configuración del canal
+  529 el 3/12. Corregido en el handoff.
+
 ## Decisions
 - **Códigos de campaña visibles solo si la campaña lo elige** (Angelo, 4/12):
   - un interruptor por código, apagado por defecto;
@@ -73,11 +95,8 @@ Angelo contestó (9:10 UTC) las tres decisiones que quedaron del 3/12
 ## Next session
 - Pasar a Replit el texto de la 0.46.0 (handoff) y revisar su informe.
 - Ver en el dashboard de QA el interruptor de la campaña 37 encendido; hace falta el login de Angelo.
-- Poner al día la #495 de Alan con lo que ahora es distinto en QA:
-  - nombre de Villoid, «t.o.m. 06.12»;
-  - solo Vipps;
-  - promociones combinables con el envío;
-  - ALLERFRAKT visible en la campaña 37.
+- Seguir la #495 de Alan (estrés de hoy) y, con su go y el OK de Angelo, prod.
+- Pedirle a Replit que use la cabecera de la SDK, no la suya.
 - Prod, solo con autorización de Angelo:
   - migración 1793800000000;
   - kernel en los micros;
