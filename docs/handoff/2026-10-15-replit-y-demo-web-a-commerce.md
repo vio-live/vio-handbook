@@ -990,7 +990,7 @@ new brand promotions. Only the test copy: do not touch the live site.
 ### SDK 0.46.0 en la copia de Replit: «Dine rabatter», «Du sparer» y ALLERFRAKT (4/12)
 
 > [claude, 2026-12-04] `@vio-live/web-sdk@0.46.0` publicada por Angelo el 4/12 (`latest`). Junta la 0.45.1, que no se
-> publicó: precios redondeados como en la web de la marca, Apple Pay fuera, textos «… ekstra …» y «over X totalt». Lo
+> publicó: precios redondeados como en la web de la marca, sin «Siste laveste pris» en lo que no está rebajado, textos «… ekstra …» y «over X totalt». Lo
 > nuevo de la 0.46.0: en el carrito, todos los descuentos juntos en «Dine rabatter» (promociones, el código con su
 > «Fjern» y el envío gratis) y «Du sparer» con el total ahorrado, en un verde suave.
 > La campaña 37 tiene ahora el código ALLERFRAKT (envío gratis a Noruega) en lugar de SNAGES, y lo enseña al comprador
