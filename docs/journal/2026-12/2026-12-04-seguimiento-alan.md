@@ -330,6 +330,16 @@ Lo importante, por orden:
   prendas, mínimo 699 kr, NO, hasta 06.12 y 09.12, con «Applies»; el párrafo del artículo, las mismas fechas.
   Coincide con `/promotions/live` de 1340 en QA (fin 07.12 01:00Z y 10.12 00:30Z, que la regla de Oslo − 6 h deja en
   06.12 y 09.12). No hizo antes la prueba de la ventana privada: contestado (21:35) que la haga antes de seguir.
+- **21:38 UTC, lista 7: código de la campaña visible u oculto, a medias.** Con «Show the code to shoppers» apagado, un
+  carrito nuevo enseña «Kampanjekode · Gratis frakt» sin el nombre; en QA `show_code = 1` otra vez a las 21:37:51.
+  Faltan la ficha con el código apagado y el carrito con «ALLERFRAKT» tras encenderlo. Contestado (21:40): esas dos
+  capturas, y que haga antes la prueba de la ventana privada (ningún checkout desde las 21:28).
+- **21:37 UTC, extensions a prod con el OK de Angelo («continua subiendo»).** Prod tenía el mismo fallo (shopcart
+  `main` vuelve a preguntar con el puntero en minúsculas antes de pagar; extensions `master` devolvía el código
+  preguntado). develop lleva #80–#82 sin publicar, así que release solo con el arreglo:
+  [#84](https://github.com/vio-live/vio-extensions-microservice/pull/84), cherry-pick de #83 sobre `master` sin la
+  parte de envío gratis (`master` no tiene cupones de envío gratis). 120 pruebas, `tsc` y lint en verde. Mergeado
+  21:37; despliegue en curso.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
@@ -365,5 +375,4 @@ Lo importante, por orden:
 - SDK, confirmación «Takk!»: las líneas salen ya rebajadas y debajo se restan otra vez las «Kampanje» (el total sí
   está bien), y se tacha el precio de antes de la rebaja de la tienda en vez del de antes de la promoción, como hace
   el carrito.
-- extensions #83 (código del cupón como lo escribe la tienda) a prod, con el OK de Angelo. Hasta entonces, en prod
-  un carrito que vuelve de Vipps sin pagar enseña el código en minúsculas.
+- Comprobar en prod extensions #84 (el código como lo escribe la tienda) una vez desplegado.
