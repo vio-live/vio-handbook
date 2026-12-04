@@ -89,6 +89,10 @@ Lo importante, por orden:
   - Así es como está diseñado: si el descuento no cubre todas las líneas, va línea a línea para que Shopify no lo
     reparta; si las cubre todas por igual, va como descuento de pedido, como en el A. Contestado (15:45).
   - La confirmación «Takk!» vuelve a tachar el precio de catálogo (499) en las Enelin, y el carrito tacha 319.
+- **15:48 UTC, pedido C OK** (Vio 4794): dos prendas sin promoción, la 420311 y la 420318.
+  - En Shopify, a precio de catálogo; `discount_codes` ALLERFRAKT con importe 0; Helthjem a 0; total 2 498.
+  - Sin promociones, ALLERFRAKT es el código del pedido. Con promociones va en `vio_shipping_discount`, como en
+    A y B. Contestado (15:49).
 
 ## Decisions
 
