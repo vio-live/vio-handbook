@@ -202,6 +202,13 @@ Lo importante, por orden:
   la Astrid Faux Fur Coat (1 499 frente a 2 999) y el «−48 %» de la Isabella Wool Maxi Coat (EKSTRA25: 3 149 × 0,75 =
   2 361,75, frente a 4 499 −47,5 % y frente a 3 374 −30 %). Las dos coinciden con la ficha de villoid.no.
   Contestado (19:31) con las cuentas.
+- **19:34 UTC, Alan: en villoid.no el «−n %» va en otro color.** Lo va en el rojo del precio (rgb(196, 0, 0) en la
+  ficha y en las tarjetas). En la SDK salía gris.
+  - Arreglado: [vio-web-sdk#192](https://github.com/vio-live/vio-web-sdk/pull/192), `.price-ref-off` con
+    `--vio-promo-price-color`. Comprobado en local contra QA (campaña 37).
+  - Release 0.46.4: [vio-web-sdk#193](https://github.com/vio-live/vio-web-sdk/pull/193), commit `90c25c8`, build
+    en `~/vio-commerce/worktrees/sdk-publish-0464`. Lleva también lo de la 0.46.3, que ya no se publica.
+  - Contestado (19:37): que marque las tarjetas y siga con la ficha.
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
@@ -229,4 +236,5 @@ Lo importante, por orden:
 ## Next session
 - SDK: decir «Prisene som vises er inkludert rabattkoden» junto a la cabecera de promociones, como las páginas de
   promoción de villoid.no.
-- Replit: subir a la siguiente versión de la SDK cuando esté publicada (las fechas del párrafo ya están bien).
+- Publicar la 0.46.4 desde `90c25c8` (cuenta `vio-` de npm) y subir Replit a ella. Las fechas del párrafo ya están
+  bien.
