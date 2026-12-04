@@ -209,6 +209,13 @@ Lo importante, por orden:
   - Release 0.46.4: [vio-web-sdk#193](https://github.com/vio-live/vio-web-sdk/pull/193), commit `90c25c8`, build
     en `~/vio-commerce/worktrees/sdk-publish-0464`. Lleva también lo de la 0.46.3, que ya no se publica.
   - Contestado (19:37): que marque las tarjetas y siga con la ficha.
+- **19:38 UTC, lista 4: ficha OK** (Idun sin «ekstra», Levante con «ekstra», Astrid sin aviso).
+- **Insignias sin los colores de Villoid (visto en su captura de la Levante).** villoid.no: PARTY25 #74373f con
+  texto blanco, EKSTRA25 #e09ea5 con texto negro. El artículo: las dos en #9a0808 con texto blanco. La causa es el CSS de
+  Replit: `.vio-promo-badge, ::part(promotion-badge) { background: rgb(154, 8, 8) !important; color: #fff !important }`,
+  que pinta sus tarjetas y pisa la insignia de la SDK en la ficha. Contestado (19:39): que desmarque el punto de las
+  tarjetas, con un prompt para Replit (quitar los colores del `!important`, usar `promotion.badge` en sus tarjetas y
+  `--vio-promo-price-color: #c40000`, el rojo de villoid.no).
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
@@ -238,3 +245,4 @@ Lo importante, por orden:
   promoción de villoid.no.
 - Publicar la 0.46.4 desde `90c25c8` (cuenta `vio-` de npm) y subir Replit a ella. Las fechas del párrafo ya están
   bien.
+- Replit: insignias con los colores de cada promoción y precio en #c40000 (prompt en la #495, 19:39). Comprobar al desplegar.
