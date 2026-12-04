@@ -301,6 +301,13 @@ Lo importante, por orden:
     [#83](https://github.com/vio-live/vio-extensions-microservice/pull/83) (`shopifyCodeOfAnswer`: el código como lo
     escribe la tienda si es el preguntado; si el primer código de la tienda es otro, el preguntado). Mergeado a
     develop a las 21:16 para QA. Contestado (21:05): que no lo reporte, se le avisa para repetirlo.
+  - 21:20: desplegado en QA (pod `extensions-84d64f6fbd`). Comprobado en el pod: `/coupons/resolve` de 1340 con
+    `allerfrakt` contesta `ALLERFRAKT` (antes, `allerfrakt`). Falta la vuelta de Alan: cancelar en Vipps y volver.
+- **21:22 UTC, lista 6: red lenta y móviles, OK con lo que usó.** iPhone real, Safari, 4G a media antena: fluido.
+  Android: Chrome de escritorio emulando un Pixel 9 en 3G, no un Android de verdad: más lento (imágenes,
+  sugerencias y descuento tardan en pintarse; una captura con la ficha aún vacía), pero nada a medias. Sus cifras
+  cuadran (Livunn + Cordelia −509,50; Livunn sola 1 139). Contestado (21:23): queda apuntado que el Android fue
+  emulado; siguiente punto, 5 pagos seguidos, el primero con la vuelta de Vipps cancelada para ver «ALLERFRAKT».
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
