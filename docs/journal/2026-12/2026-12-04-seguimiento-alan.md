@@ -45,6 +45,27 @@ Lo importante, por orden:
   - Contestado en la tarjeta (14:56): que marque la lista 1 y siga con la 2. Después de cada pedido, en Shopify
     solo tiene que bajar la variante comprada, en la cantidad comprada. Cursor de la guardia en 14:56:34.
   - Apuntado para Replit, sin reporte de Alan: sus tarjetas ponen «Kr» en el precio rebajado y «kr» en los demás.
+- **15:17 UTC, pedido A sin descuentos.** Alan: «No veo descuentos al hacer la compra». Livunn + Levante salió
+  por 4 278 en vez de 3 208,50. Lo pagó igual para ver el flujo:
+  - es el pedido 4791, creado en su Shopify (201) con las 2 líneas;
+  - el stock bajó bien y los datos de Vipps son los suyos.
+  - **Causa.** Sobre las 14:48 UTC Alan arrancó su propio `shopify app dev` de `vio-client-dev` y se quedó con
+    el dev preview de la gemela en su tienda. Al recuperarlo, la CLI avisó de que le quitaba el dev preview a la
+    cuenta de Alan. Lo arrancó con una config sin `read_markets`.
+    - En la tienda de QA, PARTY25 y EKSTRA25 de Endless tienen el mercado `["norway"]`. Sin ese permiso,
+      extensions no lo traduce a NO (`missing_scope:read_markets` → `markets_unresolved`).
+    - Resultado: «2 live, 0 supported» de 14:51 a 15:14. El dashboard decía «Not applied: its markets can't be
+      read».
+    - Además, la sesión offline de la gemela se perdió y el token caducó a las 15:21: `unavailable:status_401`
+      a las 15:22.
+  - **Arreglo, 15:20–15:26 UTC:**
+    - se rearrancó el `app dev` de la gemela (dev preview recuperado, `read_markets` auto-concedido);
+    - se abrió la app en el admin de la tienda, que creó la sesión nueva;
+    - se volvió a arrancar el bucle de tokens, que deja el token hasta las 16:23.
+    - A las 15:26: «2 automatic discounts, 2 live, 2 supported». En el artículo, Livunn + Levante dan PARTY25
+      −284,75, EKSTRA25 −784,75, ALLERFRAKT y total 3 208,50.
+  - Contestado en la tarjeta (15:27): que pare su `app dev` y no lo vuelva a arrancar hoy, que repita el pedido A
+    y que guarde el 4791 para la prueba de cancelar. Cursor en 15:27:06.
 
 ## Decisions
 
