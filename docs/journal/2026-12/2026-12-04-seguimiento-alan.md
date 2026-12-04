@@ -131,6 +131,11 @@ Lo importante, por orden:
   Lo marcó a las 16:51.
 - **16:50 UTC, arreglo de la venta con envío en QA:** Angelo dio el OK («no tienes que pedirme autorización»).
   [extensions#82](https://github.com/vio-live/vio-extensions-microservice/pull/82) mergeado a `develop` (`94c6b9f`).
+  - El run de CI/CD terminó bien. El pod nuevo `extensions-5dc79c6f67-vktfd` arrancó a las 16:56 con `saleAmount` en
+    el `dist`, kernel 1.0.296 y logs de arranque limpios.
+  - El artículo sigue enseñando PARTY25 y EKSTRA25. El monitor de promociones vigila ahora la etiqueta del deployment,
+    no el nombre del pod.
+  - Contestado (16:57): que repita el E. En Shopify, pagado 1 538 y nada pendiente; Vipps captura 153800.
 - **Prod, solo lectura:** en 2026 hay 7 pedidos de Shopify con envío pagado, todos sin descuento, así que todos con la
   venta sin el envío.
   - 4 de Dignity Collect, de octubre (4126 a 4129, envío 59). Los dos vivos son el 4128 y el 4129, COMPLETED: en su
