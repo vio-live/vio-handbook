@@ -255,7 +255,7 @@ Lo importante, por orden:
   descuento y «Legg til én vare til…». Bessie + Hennie: −279,75 en cada una, total 1 678,50. Contestado (20:19).
 - **20:23–20:35 UTC, lista 5: redondeo y cobro con øre, OK.** Livunn (854,25) + Cordelia (674,25): Vipps pide
   1 528,50. 3 Jessie: 6 747,75 en el carrito y en Vipps. Alan creía no haber probado el 854,25: está en ese
-  carrito. Los dos pagos no se completaron: no hay pedidos nuevos en QA desde el 4798.
+  carrito. Los dos pagos se completaron: pedidos 4799 (1 528,50) y 4800 (6 747,75) en QA, envío 0, al øre.
   - Ficha y envío gratis: lo marcó con capturas del carrito, no de la ficha. Contestado (20:35): que pase la ficha
     con el carrito vacío y la ficha después de añadir una prenda.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
