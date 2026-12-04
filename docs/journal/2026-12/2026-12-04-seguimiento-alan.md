@@ -198,6 +198,10 @@ Lo importante, por orden:
     listados generales (búsqueda, marca, recomendaciones) enseñan 1 119. El artículo hace de página de campaña, así
     que la tarjeta está bien y el ADR-0046 vale. Lo único que falta es la frase «Prisene som vises er inkludert
     rabattkoden». Lo vio Alan con una captura de la página de PARTY25. Corregido en la tarjeta (19:22).
+- **19:25–19:29 UTC, lista 4: porcentajes de dos tarjetas, OK.** Alan comprobaba con la calculadora el «−50 %» de
+  la Astrid Faux Fur Coat (1 499 frente a 2 999) y el «−48 %» de la Isabella Wool Maxi Coat (EKSTRA25: 3 149 × 0,75 =
+  2 361,75, frente a 4 499 −47,5 % y frente a 3 374 −30 %). Las dos coinciden con la ficha de villoid.no.
+  Contestado (19:31) con las cuentas.
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
