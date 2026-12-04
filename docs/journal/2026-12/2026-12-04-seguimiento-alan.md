@@ -349,6 +349,16 @@ Lo importante, por orden:
   que lo diga, o que lo ponga en «Off» con captura de tarjetas y ficha.
   - Para Replit, sin decírselo aún a Alan: en sus tarjetas el precio sin rebaja sale «1499 kr» (sin separador, «kr»
     en minúscula) y el rebajado «1 139 Kr». Mirar el formato de villoid.no antes de pedir nada.
+- **21:50 UTC, lista 7, punto 4: PARTY25 al 30 % en Endless y vuelta al 25 %. Pasa.** Comprobado:
+  - el metafield de Endless en su tienda de QA estaba a 30 y a las 21:50:53 ya estaba otra vez a 25;
+  - capturas: cabecera «−30 % · PARTY25»;
+  - carrito de 2 Idun: 2 998 − 899,40, ALLERFRAKT −39, total 2 098,60, todo al øre; la línea a 1 049,30 por unidad;
+  - ficha de la Cordelia: 629 Kr (899 × 0,70), «Opprinnelig 1 499 −58 %», «Siste laveste pris 899 −30 %» y el aviso
+    «30 % ekstra».
+
+  La vuelta a −25 % en el artículo no está capturada: se le pidió (21:51) que salga una insignia de PARTY25 en las
+  capturas del punto 5. Recordados los pendientes: «Price before/after» en «Off», ventana privada de Safari, las dos
+  capturas del código oculto y el pedido 4800 en Shopify.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
