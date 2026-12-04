@@ -288,6 +288,19 @@ Lo importante, por orden:
   recargar; sus dos capturas, iguales (Isabella 3 149, ALLERFRAKT, aviso de EKSTRA25). En QA, un solo carrito
   (`8aa8332c`) para las dos pestañas: la Isabella entró a las 20:57:19 y se borró a las 20:58:18. Contestado (20:59);
   siguiente punto, recarga a mitad.
+- **21:03 UTC, lista 6: recarga a mitad, OK.** Carrito Levante + Hennie (`01ad8d0f`): checkout de Vipps `124b6181`
+  en `CANCEL`/`ABORTED`, sin pedido, las dos líneas siguen; su captura al volver: EKSTRA25 −784,75 y −279,75, total
+  3 193,50. (Antes pagó un Livunn + Cordelia: pedido 4803, 1 528,50, como el 4799.)
+  - **Hallazgo nuestro: al volver de Vipps el código sale «allerfrakt» en minúsculas.** En `shopcart` el
+    `discount_code` del carrito pasa de `ALLERFRAKT` a `allerfrakt` justo al pagar o cancelar; pasa desde las 15:08 en
+    todos los carritos que llegan al checkout (14 hoy), pero solo se ve si el carrito sobrevive (cancelar en Vipps).
+    Causa: el puntero del carrito guarda el código en minúsculas (`woocommerce:allerfrakt`, por diseño), antes de un
+    pago `storeCouponDiscounts` pregunta otra vez a la tienda con ese código, y `extensions` contestaba con el código tal
+    como se le preguntó (Shopify lo encuentra sin mirar mayúsculas). Ningún importe cambia.
+  - Arreglo: vio-extensions-microservice
+    [#83](https://github.com/vio-live/vio-extensions-microservice/pull/83) (`shopifyCodeOfAnswer`: el código como lo
+    escribe la tienda si es el preguntado; si el primer código de la tienda es otro, el preguntado). Mergeado a
+    develop a las 21:16 para QA. Contestado (21:05): que no lo reporte, se le avisa para repetirlo.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
