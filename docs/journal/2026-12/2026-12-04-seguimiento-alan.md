@@ -247,6 +247,10 @@ Lo importante, por orden:
   con el envío. El título «Dine rabatter» no sale: el artículo lo oculta con
   `vio-cart::part(discount-list-heading) { display: none }`. villoid.no tampoco lo tiene, así que se deja. Contestado
   (20:12).
+- **20:14–20:15 UTC, lista 5: Astrid sola y «Fjern» en ALLERFRAKT, OK.** Astrid: solo ALLERFRAKT y total 1 499. Con
+  «Fjern»: sale el campo «Rabattkode», envío 39 y total 1 538. Al recargar, ALLERFRAKT vuelve sola. Es lo que hace
+  la SDK (`removeDiscountCode`: ningún código «for the rest of this page load»): al recargar, la campaña lo vuelve a
+  poner, salvo que el carrito ya tenga otro código. Contestado (20:16).
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
