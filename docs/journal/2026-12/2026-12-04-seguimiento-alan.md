@@ -126,10 +126,23 @@ Lo importante, por orden:
   - Shopify: cancelado y reembolsado 2 498. Vio: CANCELLED.
   - Vipps: CANCELLED por 249800. No estaba capturado, así que se libera la reserva.
   - Lista 2 cerrada entera. Cursor en 16:34:47.
+- **16:49 UTC, Alan pregunta qué es «al øre».** Contestado (16:52): son los céntimos de la corona. El importe final de
+  Vipps, ya con el envío elegido, tiene que ser el «Totalt» con decimales. El A (3 208,50) y el B (877,50) lo prueban.
+  Lo marcó a las 16:51.
+- **16:50 UTC, arreglo de la venta con envío en QA:** Angelo dio el OK («no tienes que pedirme autorización»).
+  [extensions#82](https://github.com/vio-live/vio-extensions-microservice/pull/82) mergeado a `develop` (`94c6b9f`).
+- **Prod, solo lectura:** en 2026 hay 7 pedidos de Shopify con envío pagado, todos sin descuento, así que todos con la
+  venta sin el envío.
+  - 4 de Dignity Collect, de octubre (4126 a 4129, envío 59). Los dos vivos son el 4128 y el 4129, COMPLETED: en su
+    Shopify deberían salir con 59 por cobrar cada uno, salvo que la tienda los marcara como pagados a mano.
+  - 3 de Villoid, de noviembre (4131, 4132 y 4140, envío 29), cancelados o reembolsados.
+  - El dinero está bien en los 7. Vipps capturó, canceló o reembolsó siempre el total con el envío: el 4128 capturó
+    65800 y el 4132 reembolsó 122800. El descuadre es solo en el libro de Shopify.
 
 ## Decisions
+- Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
 
 ## Blockers
-- Pendiente de Angelo: subir el arreglo de la venta con envío (PR a `develop` de extensions) y desplegarlo en QA.
+- Ninguno en QA. El arreglo de la venta con envío falta en prod: va con el próximo lote de prod.
 
 ## Next session
