@@ -241,6 +241,16 @@ Angelo, desde el dashboard:
 - crea el canal del publisher y le conecta la colección;
 - crea la campaña en la surface (Mote & Livsstil = **1**) con la marca, la comisión y la fecha de fin.
 
+**Cambiar la colección de una campaña sin el dashboard** (Villoid Dec26, 4/12):
+- Conectar: `POST http://api/channel/group` con `{data: {user_id: <publisher>, channel_id, channel_user_id,
+  collection_shared_id: <id de la COLECCIÓN>}}`. Pese al nombre, el campo es el id de la colección; con el id de
+  `collection_shared` responde 404 `COLLECTION_NOT_SHARED_WITH_SELLER`.
+- Desconectar la vieja: `DELETE http://api/channel/group/delete/<publisher>` con `{data: {channel_id, channel_user_id,
+  obj: [{collection_shared_id: <id numérico de collection_shared>}]}}`.
+- Después, `POST http://products/channel-process/collections/update` con `{collectionsId: [nueva, vieja]}`. **No
+  borra** las filas de `channel_user_products` de la colección desconectada, y la foto del CDN las sigue sirviendo:
+  hay que borrarlas (soft delete, transacción ensayada) y comprobar en la foto que el catálogo tiene N productos.
+
 Comprobar con el script `4-verificar-campana.js` (`CAMPAIGN=<id>`):
 - campaña, canal, colección compartida;
 - **productos en el canal N/N** y **copias del publisher N/N**;
