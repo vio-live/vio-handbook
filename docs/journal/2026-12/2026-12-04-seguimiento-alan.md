@@ -220,6 +220,8 @@ Lo importante, por orden:
   2 353,25; (c) Livunn + Bessie, −284,75 y −279,75, total 1 693,50; (d) Enelin + Mabelle, −79,75, total 638,25; (e) 2
   Enelin, sin descuento y «Handle for 61 Kr til…». (a) y (f) los marcó sin captura. Contestado (19:54): que pase
   esas dos capturas y siga con las 10 combinaciones.
+  - 19:55: capturas de (a), la Livunn sola, con la pista de PARTY25 y total 1 139, y de (f), 2 Harvey sin promoción, con
+    total 4 198. Los 6 quedan con evidencia. Contestado (19:57).
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
