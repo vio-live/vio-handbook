@@ -263,6 +263,11 @@ Lo importante, por orden:
   - Entre las sugerencias de PARTY25 salen «Silkeskjerf (QA)» y «Ullgenser krem (QA)» (420303 y 420304). Son los
     productos «(QA)» de la tienda de pruebas, que siguen en el canal 529 y en la colección PARTY25 desde el 3/12. Es
     cosa del entorno de QA, no de la SDK: en prod el canal de Villoid solo tiene sus productos. Contestado (20:42).
+- **20:43 UTC, lista 5: solo Vipps, OK.** En la ficha, «Kjøp nå med Vipps»; en el carrito, «Betal med Vipps». Su
+  captura de la ficha de la Levante cubre la mitad «después de añadir» del punto de la ficha; falta la ficha con el
+  carrito vacío.
+  - La ficha de la SDK enseña los selectores «COLOR: SVART» y «SEASON: 26-4», con una sola opción cada uno. La de
+    villoid.no solo «Velg størrelse». Va con la decisión de qué opciones de la variante enseñar. Contestado (20:45).
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
@@ -293,5 +298,5 @@ Lo importante, por orden:
   bien.
 - Replit: insignias con los colores de cada promoción y precio en #c40000 (prompt en la #495, 19:39). Comprobar al desplegar.
 - SDK, a decidir con Angelo (cambia el carrito de todas las marcas): precio por unidad también en las líneas sin
-  promoción, como villoid.no; y qué opciones de la variante se enseñan (villoid.no: solo la talla en el desplegable,
-  nunca la temporada).
+  promoción, como villoid.no; y qué opciones de la variante se enseñan, en el carrito y en los selectores de la ficha
+  (villoid.no: solo la talla en el desplegable y en la ficha, nunca la temporada).
