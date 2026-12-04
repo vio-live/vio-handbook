@@ -284,6 +284,10 @@ Lo importante, por orden:
     envío a 0 por ALLERFRAKT;
   - en `shopcart`, todas las respuestas HTTP de los últimos 40 min son 200 o 201.
   - Le sigue faltando la captura del 4800 en Shopify. Contestado (20:57); siguiente punto, dos pestañas.
+- **20:58 UTC, lista 6: dos pestañas, OK.** Añadir, cambiar cantidad y quitar se ven en la otra pestaña al
+  recargar; sus dos capturas, iguales (Isabella 3 149, ALLERFRAKT, aviso de EKSTRA25). En QA, un solo carrito
+  (`8aa8332c`) para las dos pestañas: la Isabella entró a las 20:57:19 y se borró a las 20:58:18. Contestado (20:59);
+  siguiente punto, recarga a mitad.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
