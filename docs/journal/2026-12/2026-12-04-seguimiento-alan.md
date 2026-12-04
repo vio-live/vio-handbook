@@ -268,6 +268,12 @@ Lo importante, por orden:
   carrito vacío.
   - La ficha de la SDK enseña los selectores «COLOR: SVART» y «SEASON: 26-4», con una sola opción cada uno. La de
     villoid.no solo «Velg størrelse». Va con la decisión de qué opciones de la variante enseñar. Contestado (20:45).
+- **20:46–20:49 UTC, lista 6: carrito grande, OK salvo las cantidades.** 10 líneas de los tres grupos, todas a 1:
+  PARTY25 −1 806,50, EKSTRA25 −1 251,50, total 12 632. Pedido 4801 en QA y #1139 en Shopify, pagado 12 632,00, con
+  el descuento de cada línea en sus propiedades y ALLERFRAKT en `vio_shipping_discount`.
+  - Sin cantidades de 3 a 5. En vez de repetirlo, se le pidió la captura en Shopify del 4800 (3 Jessie: 2 249,25 × 3).
+  - En el «Takk!» se ven la doble resta de las «Kampanje» y el tachado del precio de antes de la rebaja de la tienda.
+    Ya estaba apuntado para la SDK. Contestado (20:51).
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
