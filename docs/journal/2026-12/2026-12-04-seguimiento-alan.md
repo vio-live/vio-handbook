@@ -199,6 +199,10 @@ Lo importante, por orden:
   - Desde el arreglo de las 15:26 funciona: en su prueba de las 18:03 salió EKSTRA25 −559,50 con 2 unidades.
   - Contestado (18:15): que repita el mismo carrito si quiere cerrarlo (total 1 678,50) y que no arranque
     `shopify app dev` hoy.
+- **18:36 UTC, Alan: el artículo pone «PARTY25 (t.o.m. 07.12) og EKSTRA25 (t.o.m. 10.12)», y villoid.no 06.12 y
+  09.12.** Es un párrafo propio de Replit (`p.container` debajo de la imagen y la cuenta atrás), lo que quedó de su
+  cabecera antigua. La cabecera de la SDK del mismo artículo ya dice 06.12 y 09.12. Contestado (18:37): que lo apunte
+  para Replit, que quite el párrafo o use las fechas de la SDK.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
@@ -209,3 +213,5 @@ Lo importante, por orden:
 ## Next session
 - Tarjetas con una promoción con condiciones (EKSTRA25): alinearlas con villoid.no, con el precio normal y la insignia,
   y el precio rebajado solo en la ficha. Angelo: «Ya lo haremos». Hay que revisar el ADR-0046.
+- Replit: quitar el párrafo con «t.o.m. 07.12 / 10.12» debajo de la imagen del artículo, o ponerle las fechas de la
+  SDK; además, subir a la siguiente versión de la SDK cuando esté publicada.
