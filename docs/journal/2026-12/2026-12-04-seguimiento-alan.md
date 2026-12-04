@@ -216,6 +216,10 @@ Lo importante, por orden:
   que pinta sus tarjetas y pisa la insignia de la SDK en la ficha. Contestado (19:39): que desmarque el punto de las
   tarjetas, con un prompt para Replit (quitar los colores del `!important`, usar `promotion.badge` en sus tarjetas y
   `--vio-promo-price-color: #c40000`, el rojo de villoid.no).
+- **19:42–19:52 UTC, lista 4: carritos de referencia.** Con captura y al øre: (b) Livunn + Astrid, total
+  2 353,25; (c) Livunn + Bessie, −284,75 y −279,75, total 1 693,50; (d) Enelin + Mabelle, −79,75, total 638,25; (e) 2
+  Enelin, sin descuento y «Handle for 61 Kr til…». (a) y (f) los marcó sin captura. Contestado (19:54): que pase
+  esas dos capturas y siga con las 10 combinaciones.
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
