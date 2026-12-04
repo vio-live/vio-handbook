@@ -192,6 +192,7 @@ Lo importante, por orden:
   - Es una diferencia de la tarjeta frente a villoid.no. El ADR-0046 dice «precio de promoción en tarjeta y ficha», y
     salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Angelo (18:11): «Ya lo haremos». Queda
     para más adelante y no se toca ahora.
+  - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
   - **Corrección (19:22 UTC):** villoid.no enseña dos precios según la página. En la página de cada promoción
     (`/collections/ekstra25` y `/collections/party25`, con «Rabattkoden din er aktivert» y «Prisene som vises er
     inkludert rabattkoden»), las tarjetas llevan el precio con la promoción: la Hennie sale a 839 kr. Solo los
@@ -222,7 +223,26 @@ Lo importante, por orden:
   esas dos capturas y siga con las 10 combinaciones.
   - 19:55: capturas de (a), la Livunn sola, con la pista de PARTY25 y total 1 139, y de (f), 2 Harvey sin promoción, con
     total 4 198. Los 6 quedan con evidencia. Contestado (19:57).
-  - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
+- **19:59–20:07 UTC, lista 4: las 10 combinaciones (13 capturas), OK.** Todas al øre, y con las mismas promociones
+  que villoid.no, mirado producto a producto en sus colecciones `ekstra25` y `party25`. El bolso Dalliea (rebajado,
+  959), las orejeras y la Francis Lace no están en ninguna. Entre ellas:
+  - por debajo y por encima de 699: 2 Enelin, 638, sin descuento y «Handle for 61 Kr til…»; 3 Enelin, 957, EKSTRA25
+    −239,25, total 717,75;
+  - las dos promociones a la vez: −329,75 y −279,75, total 4 186,50;
+  - la Slfgabriella sola (649): «Legg til én vare til for minst 50 Kr», con tres sugerencias de EKSTRA25.
+  - Contrastado con la base de QA (carrito `d7980c22`) y con `POST /promotions/eligibility` de extensions: solo la
+    Ingali entra en PARTY25 entre la Ingali, las orejeras y el bolso.
+  - Con la Francis Lace, «Frakt fra 39 Kr» sumado al total con ALLERFRAKT en −39: el fallo de las 17:02, arreglado
+    en #190 y pendiente de publicar con la 0.46.4.
+  - **Diferencia nueva con villoid.no, sin tocar:** en el carrito de la SDK, las líneas con promoción enseñan el
+    precio por unidad y las demás el total de la línea (orejeras ×2: 2 798). villoid.no pone el precio por unidad en
+    todas, en el desplegable y en `/cart`. Se miró metiendo 2 orejeras y 2 Ingali en un carrito de villoid.no, vaciado
+    después.
+  - **Otra, que Alan no reportó:** la SDK enseña la variante como «40-Svart-26-4». El desplegable de villoid.no pone
+    solo «Størrelse: 40», y `/cart` «Size: 40 · Farge: Svart». Ninguno de los dos enseña la temporada («Season»,
+    26-4).
+  - Contestado (20:09): las 13 bien, lo del envío ya está arreglado, y lo del precio por línea lo apunto yo. La lista
+    4 está completa; sigue con la 5.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
@@ -252,3 +272,6 @@ Lo importante, por orden:
 - Publicar la 0.46.4 desde `90c25c8` (cuenta `vio-` de npm) y subir Replit a ella. Las fechas del párrafo ya están
   bien.
 - Replit: insignias con los colores de cada promoción y precio en #c40000 (prompt en la #495, 19:39). Comprobar al desplegar.
+- SDK, a decidir con Angelo (cambia el carrito de todas las marcas): precio por unidad también en las líneas sin
+  promoción, como villoid.no; y qué opciones de la variante se enseñan (villoid.no: solo la talla en el desplegable,
+  nunca la temporada).
