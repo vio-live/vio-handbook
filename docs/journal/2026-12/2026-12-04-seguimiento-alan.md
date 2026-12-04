@@ -193,6 +193,12 @@ Lo importante, por orden:
     salió de leer el tema, pero la web hoy no lo hace en las tarjetas. Angelo (18:11): «Ya lo haremos». Queda
     para más adelante y no se toca ahora.
   - Contestado (18:09): el cobro está bien y la tarjeta la reviso yo. Que siga con la lista 3.
+- **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
+  - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
+    14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
+  - Desde el arreglo de las 15:26 funciona: en su prueba de las 18:03 salió EKSTRA25 −559,50 con 2 unidades.
+  - Contestado (18:15): que repita el mismo carrito si quiere cerrarlo (total 1 678,50) y que no arranque
+    `shopify app dev` hoy.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
