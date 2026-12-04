@@ -253,6 +253,11 @@ Lo importante, por orden:
   poner, salvo que el carrito ya tenga otro código. Contestado (20:16).
 - **20:17–20:18 UTC, lista 5: subir y bajar cantidades, OK.** 11 Bessie: −3 077,25, total 9 231,75. 1 Bessie: sin
   descuento y «Legg til én vare til…». Bessie + Hennie: −279,75 en cada una, total 1 678,50. Contestado (20:19).
+- **20:23–20:35 UTC, lista 5: redondeo y cobro con øre, OK.** Livunn (854,25) + Cordelia (674,25): Vipps pide
+  1 528,50. 3 Jessie: 6 747,75 en el carrito y en Vipps. Alan creía no haber probado el 854,25: está en ese
+  carrito. Los dos pagos no se completaron: no hay pedidos nuevos en QA desde el 4798.
+  - Ficha y envío gratis: lo marcó con capturas del carrito, no de la ficha. Contestado (20:35): que pase la ficha
+    con el carrito vacío y la ficha después de añadir una prenda.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
