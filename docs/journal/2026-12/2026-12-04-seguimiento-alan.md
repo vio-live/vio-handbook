@@ -93,6 +93,12 @@ Lo importante, por orden:
   - En Shopify, a precio de catálogo; `discount_codes` ALLERFRAKT con importe 0; Helthjem a 0; total 2 498.
   - Sin promociones, ALLERFRAKT es el código del pedido. Con promociones va en `vio_shipping_discount`, como en
     A y B. Contestado (15:49).
+- **16:24 UTC, pedido D OK** (Vio 4795): Francis Lace L-Svart, eligiendo Posten 29 en Vipps.
+  - En Shopify: envío «Posten - Til postkasse…» a 0; ALLERFRAKT como código; total 1 679.
+  - Contestado (16:25).
+  - Ruido sin efecto: `asyncrefreshTokenIfApply … Could not find any entity of type "ShopifyConnection"` en cada
+    `getShopInfo` con un token recién renovado. Busca la conexión por el token nuevo antes de guardarlo; el token
+    queda bien igual.
 
 ## Decisions
 
