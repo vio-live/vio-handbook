@@ -243,6 +243,10 @@ Lo importante, por orden:
     26-4).
   - Contestado (20:09): las 13 bien, lo del envío ya está arreglado, y lo del precio por línea lo apunto yo. La lista
     4 está completa; sigue con la 5.
+- **20:12 UTC, lista 5: Livunn + Levante, OK.** −284,75 y −784,75 (1 069,50), total 3 208,50, «Du sparer» 1 108,50
+  con el envío. El título «Dine rabatter» no sale: el artículo lo oculta con
+  `vio-cart::part(discount-list-heading) { display: none }`. villoid.no tampoco lo tiene, así que se deja. Contestado
+  (20:12).
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
