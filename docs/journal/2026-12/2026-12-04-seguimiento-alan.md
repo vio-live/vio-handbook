@@ -144,6 +144,20 @@ Lo importante, por orden:
   - El dinero está bien en los 7. Vipps capturó, canceló o reembolsó siempre el total con el envío: el 4128 capturó
     65800 y el 4132 reembolsó 122800. El descuadre es solo en el libro de Shopify.
 
+- **16:57 UTC, pedido 4797, el primero tras el arreglo, OK.** Francis Lace XL con Helthjem gratis: venta 1 679,
+  envío 0 y ALLERFRAKT como código.
+- **17:02 UTC, Alan: «Totalt fra 1 708» con ALLERFRAKT.** Fallo de presentación de la SDK.
+  - Con Francis Lace (Posten 29 y Helthjem 39, sin envío elegido), el carrito enseñaba «ALLERFRAKT −29» y «Du sparer
+    29», pero «Totalt fra 1 708». Se cobró 1 679.
+  - Causa: la SDK no aplicaba el envío gratis a un precio «fra». Pero shopcart, antes de elegir envío, lo calcula
+    contra la tarifa más barata, y ese es el `amount` que manda.
+  - Arreglo: [vio-web-sdk#190](https://github.com/vio-live/vio-web-sdk/pull/190) mergeado. Ahora sale «fra 29 Kr»
+    tachado con «Gratis (ALLERFRAKT)», y «Totalt fra 1 679 Kr».
+  - Release 0.46.3 ([#191](https://github.com/vio-live/vio-web-sdk/pull/191)), compilada en
+    `~/vio-commerce/worktrees/sdk-publish-0463`. Falta que Angelo la publique en npm y que Replit la despliegue.
+  - El test `vio-cart.stepper` ya fallaba en local sin el cambio. Queda apuntado para mirarlo.
+  - Contestado (17:05).
+
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
 
