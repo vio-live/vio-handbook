@@ -75,12 +75,20 @@ Lo importante, por orden:
   - tras el fulfill, Vipps capturó 320850 (3 208,50).
   - Alan ejecutaba `shopify app dev` cada hora para arreglar el token. Contestado (15:41): no tiene que hacerlo,
     la gemela renueva el token sola; si algo huele a token, que avise en la tarjeta.
-  - **Pendiente de comprobar:** Shopify reparte el descuento del pedido entre las líneas según su precio. En el A
-    cuadra porque las dos llevan 25 %. En un pedido con una prenda con promoción y otra sin ella, el reparto por
-    línea no será el del carrito. Pedido a Alan que lo mire en el primero mixto.
+  - ~~Pendiente de comprobar el reparto por línea en un pedido mixto~~: resuelto con el B, más abajo. Ya estaba
+    diseñado así en extensions (`shopifyOrderDiscount`).
   - Para la SDK, sin bloquear: la confirmación «Takk!» enseña las líneas ya rebajadas y luego resta otra vez
     «Kampanje (PARTY25/EKSTRA25)». El total está bien, pero parece que se resta dos veces. Además tacha 1 899 en
     Livunn, mientras el carrito tacha 1 139.
+- **15:43 UTC, pedido B OK** (Vio 4793): 2 Enelin, en S y en XL, y una Mabelle; EKSTRA25 solo en las Enelin.
+  - En el carrito, −79,75 por Enelin, total 877,50.
+  - En Shopify:
+    - las Enelin van a 239,25 con el descuento dentro de la línea, y la Mabelle a 399;
+    - `discount_codes` EKSTRA25 con importe 0, solo para nombrarlo;
+    - total 877,50 y nada pendiente.
+  - Así es como está diseñado: si el descuento no cubre todas las líneas, va línea a línea para que Shopify no lo
+    reparta; si las cubre todas por igual, va como descuento de pedido, como en el A. Contestado (15:45).
+  - La confirmación «Takk!» vuelve a tachar el precio de catálogo (499) en las Enelin, y el carrito tacha 319.
 
 ## Decisions
 
