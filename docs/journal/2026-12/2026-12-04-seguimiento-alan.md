@@ -170,6 +170,14 @@ Lo importante, por orden:
   commit `95b1df7` y los comandos.
 - **17:25 UTC, pago de Vipps caducado, OK:** caduca a los 6 min 14 s (límite de Vipps). Con «Go back» vuelve al
   carrito como estaba, y no hay pedidos desde las 17:10. Contestado (17:26).
+- **17:38 UTC, la publicación de la 0.46.3 no sale, y queda un token de npm expuesto.**
+  - `npm publish` hizo el build y el tarball bien, pero se paró pidiendo autenticarse en el navegador como la cuenta
+    `vio-` (la dueña del scope), y Alan no entra con esa cuenta.
+  - Para que lo publicara yo, Alan subió su `.npmrc` con el token al blob `others/.npmrc` de `containerqasc`. Responde
+    200 sin autenticar, así que es público desde las 17:37 UTC.
+  - No se usó la credencial ni se descargó el fichero; solo se miraron las cabeceras.
+  - Contestado (17:39): que borre el blob, quite el enlace de su comentario y corte el `npm publish`.
+  - Angelo tiene que revocar el token y emitir otro.
 
 ## Decisions
 - Angelo, 4/12: los arreglos de la guardia van a QA sin pedirle autorización. A prod, con su OK.
