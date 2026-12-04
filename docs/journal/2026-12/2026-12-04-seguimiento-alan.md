@@ -326,6 +326,10 @@ Lo importante, por orden:
     oculta, la vuelta en ventana privada podría no enseñar el «Takk!». No probado aún. Contestado (21:33): en la
     misma ventana privada, cancelar en Vipps y volver (de paso, la vuelta pendiente de «ALLERFRAKT») y luego pagar y
     volver, con captura y consola.
+- **21:34 UTC, lista 7: promociones de la campaña 37, OK.** El dashboard enseña PARTY25 y EKSTRA25 al 25 %, 2–80
+  prendas, mínimo 699 kr, NO, hasta 06.12 y 09.12, con «Applies»; el párrafo del artículo, las mismas fechas.
+  Coincide con `/promotions/live` de 1340 en QA (fin 07.12 01:00Z y 10.12 00:30Z, que la regla de Oslo − 6 h deja en
+  06.12 y 09.12). No hizo antes la prueba de la ventana privada: contestado (21:35) que la haga antes de seguir.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
