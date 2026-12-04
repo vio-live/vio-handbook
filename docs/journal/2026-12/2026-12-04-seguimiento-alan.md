@@ -258,6 +258,11 @@ Lo importante, por orden:
   carrito. Los dos pagos se completaron: pedidos 4799 (1 528,50) y 4800 (6 747,75) en QA, envío 0, al øre.
   - Ficha y envío gratis: lo marcó con capturas del carrito, no de la ficha. Contestado (20:35): que pase la ficha
     con el carrito vacío y la ficha después de añadir una prenda.
+- **20:38–20:41 UTC, lista 5: móvil, OK** (iPhone, Safari). Productos a la vista al abrir, totales y promesas al
+  bajar, «Betal med Vipps» fijo encima de la barra. Idun + Cordelia: −599,50, total 1 798,50.
+  - Entre las sugerencias de PARTY25 salen «Silkeskjerf (QA)» y «Ullgenser krem (QA)» (420303 y 420304). Son los
+    productos «(QA)» de la tienda de pruebas, que siguen en el canal 529 y en la colección PARTY25 desde el 3/12. Es
+    cosa del entorno de QA, no de la SDK: en prod el canal de Villoid solo tiene sus productos. Contestado (20:42).
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
   - Comprobado en la base: el carrito `2f261bcd` tenía la primera Hennie desde las 14:37 UTC y la segunda desde las
     14:53:45 UTC. Cae dentro de «2 live, 0 supported» (14:51–15:14 UTC), la caída que provocó su `shopify app dev`.
