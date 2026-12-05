@@ -257,5 +257,8 @@ Arreglado como hace Shopify: el que no se combina va solo si ahorra más, y si n
 - Menores: mensaje de error del gateway, nivel de log de los rechazos esperados, `callbackToken` en claro.
 - PARTY25 acaba el 7/12 a las 01:00 UTC y EKSTRA25 el 10/12 a las 00:30 UTC (en la tienda de Villoid). Vio las quita
   solas al terminar.
+  > [claude, 2026-12-05] Comprobación programada en la máquina de Angelo para el 7/12 01:30 UTC y el 10/12 01:00 UTC
+  > (`~/vio-commerce/tools/fin-promos-villoid/`): la tienda como referencia, el carrito de pruebas de prod, solo lectura
+  > si falla. Cada una anota aquí su resultado. Con las dos activas (5/12): 2 Livunn ahorran 569,50 y 3 Enelin 239,25.
 - Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`,
   `combis/pago-real/`, `combis/prod-vivo/`, `combis/regresion/`).
