@@ -87,3 +87,6 @@ Se cubre todo lo de 2026 que vale para cualquier comprador. Queda fuera:
   - «Frakt: Gratis (CÓDIGO)» o «Frakt: Gratis (TÍTULO)», y el precio de envío tachado;
   - pista «Handle for {rest} til for gratis frakt»;
   - sugerencias, cabecera de campaña y colores de la insignia.
+
+> [claude, 2026-12-05] Cómo llega el envío gratis al pedido de Shopify queda actualizado por la
+> [ADR-0049](0049-promociones-tope-cache-pago-y-pedido-en-shopify.md) (apartado 4).

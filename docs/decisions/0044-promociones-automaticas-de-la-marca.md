@@ -195,3 +195,6 @@ En `buildSponsorBlock`, `commerce.promotions: [{ id, title, percentage, startsAt
 > sus países; sin ese permiso, un handle de dos letras se sigue tomando como país y cualquier otro deja la promoción en
 > `markets_unresolved`. Las apps de cliente piden `read_markets`
 > ([extensions#81](https://github.com/vio-live/vio-extensions-microservice/pull/81)).
+
+> [claude, 2026-12-05] El tope (`maxQuantity`), la caché al pagar y el pedido en Shopify quedan actualizados por la
+> [ADR-0049](0049-promociones-tope-cache-pago-y-pedido-en-shopify.md).
