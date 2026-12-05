@@ -39,7 +39,7 @@ web no hay ninguno de Vio con el que comparar.
 
 | Qué | Cuántos | Resultado |
 |---|---|---|
-| Carritos en lote por la API de la SDK: sueltos, parejas, cantidades, mezclas | 575 | Con ≤80 unidades por promoción, todos cuadran al øre |
+| Carritos en lote por la API de la SDK: sueltos, parejas, cantidades, mezclas | 575 | Antes de los arreglos, 574 al øre; después, 575 |
 | Escenarios del agente de números: umbral, pistas, mercado SE, `DeleteItem`, tallas, `AddItem` doble | 67 carritos, 203 estados | 186 cuadran; los 17 que no son >80 unidades o >30 por línea |
 | Checkouts: Express y estándar, ALLERFRAKT, hasta la URL de Vipps sin pagar | 58 | 50 cuadran; 6 son >80 u. y 2 no se crearon por falta de existencias |
 | Pedidos pagados del 3 y 4/12 (4790–4808): Vio, Vipps y Shopify | 19 | 15 cuadran del todo; 4791, 4796 y 4790 ya tienen causa o arreglo |
@@ -102,6 +102,49 @@ Los tres pedidos raros ya están explicados:
    - El bloqueo por carrito que se puso tras los pedidos duplicados 4710/4711 solo existe para Kustom.
    - Dos pagos a la vez sobre el mismo checkout dan al comprador el error crudo «Vipps 409: Idempotency error».
 
+### Arreglos desplegados en QA (5/12, 10:38–11:00 UTC)
+Angelo (5/12): «Ve con todo! Tienes autorización para desplegar en qa». Todo en `develop`, cada despliegue esperado
+antes del siguiente merge. Prod sigue igual hasta su OK.
+
+| PR | Qué arregla |
+|---|---|
+| [shopcart#131](https://github.com/vio-live/vio-shopcart-microservice/pull/131) | `AddItem` validado (cantidad entera ≥1, la variante es del producto); existencias contando lo que ya hay en el carrito; cada escritura de línea bloquea el carrito (`SELECT … FOR UPDATE`); `UpdateItem` con 0 quita la línea; `CreateCart` rechaza monedas sin tipo de cambio; mensajes legibles |
+| [extensions#85](https://github.com/vio-live/vio-extensions-microservice/pull/85) + [shopcart#132](https://github.com/vio-live/vio-shopcart-microservice/pull/132) | Caché fría: lecturas iguales juntas en los dos servicios; extensions contesta con lo leído hasta 30 min mientras relee; shopcart espera 2,5 s pero la respuesta tardía sirve al siguiente carrito y guarda su copia 1 h |
+| [shopcart#133](https://github.com/vio-live/vio-shopcart-microservice/pull/133) | Tope de 80 como villoid.no: por promoción, las unidades más baratas primero; una línea rebajada en parte se guarda como dos items |
+| [extensions#86](https://github.com/vio-live/vio-extensions-microservice/pull/86) | Pedido en Shopify: el envío gratis va como código `shipping` con la línea de envío a su precio; las dos partes de una línea rebajada en parte van juntas; cancelar un item toca su línea; IVA solo para las tiendas en `SHOPIFY_TAX_LINES` (vacío por defecto) |
+| [shopcart#134](https://github.com/vio-live/vio-shopcart-microservice/pull/134) | Pago coherente: el total del checkout sale de las mismas líneas que la rebaja; empezar Vipps con el carrito cambiado da `CART_CHANGED`; un solo pago a la vez por carrito (`PAYMENT_IN_PROGRESS`); el pedido que no cuadra con lo autorizado se rechaza y se cancela la autorización; secretos enmascarados en el log |
+| [graphql#53](https://github.com/vio-live/graphql/pull/53) | `UpdateItem` con 0 llega a shopcart |
+
+Pendientes de publicar (Alan tiene el token de npm): [vio-web-sdk#194](https://github.com/vio-live/vio-web-sdk/pull/194) (tope de 80 en la SDK) y
+[vio-web-sdk#195](https://github.com/vio-live/vio-web-sdk/pull/195) (textos en noruego para `CART_CHANGED`, `PAYMENT_IN_PROGRESS` y la vuelta de Vipps con el
+carrito cambiado).
+
+### Verificación después del despliegue
+| Qué | Resultado |
+|---|---|
+| Lote de 575 carritos repetido | 575 de 575 cuadran al øre (antes 574: el de 81 unidades, ahora 43 979,25) |
+| Escenarios del agente de números | 203 de 203 estados (antes 186) |
+| Checkouts Express y estándar, 29 carritos | 56 hasta la URL de Vipps, todos al øre, también 81, 90 y 120 unidades; los otros 2 no hay existencias para montarlos |
+| Falsos `CART_CHANGED` / `PAYMENT_IN_PROGRESS` / `PROMOTION_CHANGED` | Ninguno en 56 checkouts ni en 11 flujos extra (reintento, cambio y pago enseguida, Express y luego estándar) |
+| Carreras y fallos forzados repetidos | Pago y cambio de cantidad a la vez: importe coherente o `CART_CHANGED`, nunca mezclado; doble `CreateCheckout`: un checkout ACTIVE; dos pagos a la vez: uno sale y el otro `PAYMENT_IN_PROGRESS`; 30 + 30 con 46 en stock rechazado; cinco +1 a la vez dan 6 |
+| Ráfaga de 10 compradores con la caché pasada | 62 de 62 respuestas con las promociones (antes 0 de 50); shopcart preguntó una vez para los 10 carritos |
+
+Sin comprobar, porque hace falta autorizar un pago de verdad en Vipps: la guarda del pedido al volver de Vipps (que no
+rechace pagos buenos y que rechace y cancele los de carrito cambiado) y la forma nueva del pedido en Shopify. Esta
+última solo está simulada dentro del pod, sin crear nada en la tienda.
+
+Pedido de Shopify simulado con el código nuevo:
+- el envío gratis llega como en villoid.no (línea a 39 y ALLERFRAKT −39);
+- cuando además hay promociones que cubren todas las líneas, el único hueco de `discount_codes` va al código de envío, y
+  las promociones pasan a precio neto por línea con su nota. El pedido 4792 llegaba antes con 4 278 en artículos y
+  −1 069,50 de descuento; ahora llega con 3 208,50 y −39. Total y transacción iguales en los dos casos. Queda para que
+  decida Angelo.
+
+Menores que no cambian importes:
+- el gateway pierde el mensaje de error de `CreateCart` y de las existencias (`INTERNAL_SERVER_ERROR`);
+- los rechazos esperados salen como `[ERROR]` en el log;
+- `origin_payment_body` guarda el `callbackToken` de Vipps en claro y el log de `by-orders-ids` lo escribe.
+
 ### Diferencias con villoid.no que no son de importe
 - **Más de 30 unidades por línea:** Vio las acepta. Además, la comprobación de existencias no suma: 30 + 30 = 60 con
   46 en stock. El checkout rechaza la línea de 60, pero con el mensaje «[object Object]».
@@ -128,23 +171,24 @@ Los tres pedidos raros ya están explicados:
 ## Decisions
 - La referencia es el checkout de villoid.no. Lo que es límite de su plataforma (21 líneas o más) se anota como
   diferencia y no como fallo de Vio.
-- Ningún arreglo aplicado todavía: se proponen a Angelo (abajo).
+- Angelo autoriza todos los arreglos y el despliegue en QA. Prod, con su OK.
+- La caché de shopcart se usa hasta 1 h también al pagar, y no 5 min como decía ADR-0044: preferible a cobrar sin la promoción cuando extensions tarda.
 
 ## Blockers
 - Las pistas de villoid.no no se han comparado: solo salen en el carrito, no en el checkout.
 - 699 kr exactos no se pueden montar con estos precios.
 
 ## Next session
-- Arreglos propuestos a Angelo, pendientes de su elección:
-  - robustez en shopcart y extensions: juntar lecturas iguales, que la copia de respaldo dure más que la caché y
-    una espera más corta tras un fallo;
-  - total del pago sacado de las mismas líneas;
-  - validar cantidad y variante en `AddItem`;
-  - bloquear el carrito mientras haya un pago abierto, y un bloqueo por carrito en el checkout como el de Kustom;
-  - tope de 80 por promoción como villoid.no (shopcart, SDK, líneas en parte);
-  - forma de los pedidos en Shopify (títulos por promoción, IVA).
-- Decisiones de negocio:
+- Un pago de prueba de verdad en Vipps en QA, hecho por una persona: Express y estándar con promoción y ALLERFRAKT, y
+  uno añadiendo un artículo mientras se está en Vipps. Comprueba la guarda del pedido y el pedido en Shopify.
+- Decisiones de Angelo:
+  - con promociones y envío gratis a la vez, ¿cuál se queda el único código del pedido de Shopify?
+  - IVA en los pedidos de Shopify: ¿se prueba en QA (`SHOPIFY_TAX_LINES`)? ¿y para qué tiendas en prod?
   - ¿30 por línea?
-  - ¿Copiar el corte de 21 líneas? Mi recomendación: no.
+  - ¿copiar el corte de 21 líneas? Mi recomendación: no.
+- Publicar la SDK con #194 y #195 (y 0.46.4): lo hace Alan.
+- ADR que actualice la ADR-0044 (tope por promoción, caché, guarda del pedido, forma del pedido, IVA).
+- Menores: mensaje de error del gateway, nivel de log de los rechazos esperados, `callbackToken` en claro.
+- Prod: nada desplegado de lo de hoy.
 - PARTY25 de la tienda de prueba acaba el 7/12 a las 01:00 UTC.
-- Scripts y resultados en el scratchpad de la sesión (`combis/`). No se ha hecho commit en ningún repo de código.
+- Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`).
