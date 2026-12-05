@@ -116,6 +116,7 @@ antes del siguiente merge. Prod sigue igual hasta su OK.
 | [graphql#53](https://github.com/vio-live/graphql/pull/53) | `UpdateItem` con 0 llega a shopcart |
 | [extensions#87](https://github.com/vio-live/vio-extensions-microservice/pull/87) (14:10 UTC) | Tras las decisiones de Angelo: con promociones sobre todo el pedido, las promociones se quedan el código y el envío gratis va como nota con el envío a 0; el IVA se llama `VAT`, como en los pedidos de la web de la marca |
 | [extensions#88](https://github.com/vio-live/vio-extensions-microservice/pull/88) (15:27 UTC) | `total_tax` con el IVA: el primer pedido pagado de verdad llegó con las líneas de IVA pero con `totalTaxSet` a 0, y los pedidos de la web de la marca lo llevan |
+| [extensions#89](https://github.com/vio-live/vio-extensions-microservice/pull/89) | `SHOPIFY_PROMOTIONS`: qué tiendas tienen promociones automáticas (`*` o dominios; vacío, ninguna). Sin estar en la lista, `/promotions/live` y `/eligibility` contestan sin promociones y no preguntan a Shopify. Para llevar a prod solo las de Villoid |
 
 Pendientes de publicar (Alan tiene el token de npm): [vio-web-sdk#194](https://github.com/vio-live/vio-web-sdk/pull/194) (tope de 80 en la SDK) y
 [vio-web-sdk#195](https://github.com/vio-live/vio-web-sdk/pull/195) (textos en noruego para `CART_CHANGED`, `PAYMENT_IN_PROGRESS` y la vuelta de Vipps con el
@@ -165,6 +166,45 @@ checkout estándar no se prueba. ALLERFRAKT lo aplica la SDK sola (código de la
 La guarda del pedido al volver de Vipps queda comprobada con un pago real: no rechazó ninguno de los tres buenos y
 rechazó y canceló el del carrito cambiado. El carrito sigue con sus 4 unidades para volver a pagar.
 
+### Prod (5/12, tarde)
+Angelo: «Ve desplegando ya a prod, tienes mi autorización»; solo las promociones de Villoid, y «Sí, escribe en la base».
+
+| Hora UTC | Qué |
+|---|---|
+| ~18:55 | Base de prod: las 4 migraciones del kernel (1793500000000–1793800000000), con un script idempotente desde un pod; registradas en `migrations`; esquema igual que QA |
+| 19:07 | extensions [#90](https://github.com/vio-live/vio-extensions-microservice/pull/90) (release desde `master` con develop salvo `charts/`) |
+| 19:17 | `SHOPIFY_PROMOTIONS` y `SHOPIFY_TAX_LINES` = `villoid.myshopify.com` en el Secret `env-sc-extensions` (copia `env-sc-extensions-backup-20261205`) y `rollout restart`. Antes se había editado por error el blob `.env` de la raíz de `env-file-microservices`, que no usa ningún pod: devuelto a su copia, idéntico byte a byte ([playbook](../../playbooks/commerce-deploy.md)) |
+| 19:22 | shopcart [#135](https://github.com/vio-live/vio-shopcart-microservice/pull/135) |
+| ~19:27 | graphql [#54](https://github.com/vio-live/graphql/pull/54) |
+| 19:31–19:34 | Comprobación en vivo (abajo) |
+| ~20:05 | extensions [#92](https://github.com/vio-live/vio-extensions-microservice/pull/92) y shopcart [#137](https://github.com/vio-live/vio-shopcart-microservice/pull/137): códigos que no se combinan ([ADR-0050](../../decisions/0050-codigo-de-la-tienda-que-no-se-combina-va-solo.md)) |
+
+**Comprobación en prod**, sin pagar. Un solo carrito en el canal 485 (los 26 productos de Villoid), sesión
+`qa-agent-prod-`, vaciado entre pruebas para que solo haya un evento «Create a Cart» en Mixpanel:
+- `/promotions/live` de Villoid (1323) da PARTY25 (acaba el 7/12 01:00 UTC), EKSTRA25 (10/12 00:30 UTC) y CHARMS20.
+  Las otras marcas Shopify no tienen ninguna;
+- los productos de cada promoción en Vio son los mismos que dice la tienda (`inCollection`): 7 de PARTY25, 8 de
+  EKSTRA25 y 11 en ninguna. CHARMS20 no toca ningún producto del canal;
+- los precios de Vio prod son los de la tienda, variante a variante;
+- los 18 carritos de la tabla de villoid.no, más uno con el bolso sin variantes, dan la cifra de la web al øre: de
+  1 139 a 92 780 (90 de PARTY25, 10 Idun sin rebaja). 19 de 19, antes y después del arreglo de los códigos;
+- 0 `[ERROR]` en shopcart, extensions y graphql.
+
+**Códigos de la tienda junto a las promociones** (Angelo: «deben funcionar con lo que ellos tienen»). Casi todos los
+códigos abiertos de la tienda dicen que no se combinan con descuentos de producto. Comprobado en el checkout de
+villoid.no con uno del 15 % sobre todo:
+- vestido de PARTY25 + abrigo sin promoción: la web se queda solo con el código (2 242,30). Vio prod mezclaba
+  promoción y código línea a línea (2 128,40);
+- dos vestidos: la web deja PARTY25 y el código no se usa (1 708,50). Vio, igual.
+
+Arreglado como hace Shopify: el que no se combina va solo si ahorra más, y si no, no rebaja nada
+([ADR-0050](../../decisions/0050-codigo-de-la-tienda-que-no-se-combina-va-solo.md);
+[extensions#91](https://github.com/vio-live/vio-extensions-microservice/pull/91),
+[shopcart#136](https://github.com/vio-live/vio-shopcart-microservice/pull/136)).
+- QA, con QA-PCT10: 2 203,35 → 2 353,25 y 3 552,45 → 3 723,30, lo que da la regla. Los 276 carritos de promociones sin
+  código siguen cuadrando.
+- Prod: 2 242,30 y 1 708,50, lo mismo que la web.
+
 ### Diferencias con villoid.no que no son de importe
 - **Más de 30 unidades por línea:** Vio las acepta. Además, la comprobación de existencias no suma: 30 + 30 = 60 con
   46 en stock. El checkout rechaza la línea de 60, pero con el mensaje «[object Object]».
@@ -200,15 +240,22 @@ rechazó y canceló el del carrito cambiado. El carrito sigue con sus 4 unidades
 - Angelo (5/12): no se copia el tope de 30 unidades por línea. Tampoco el corte de 21 líneas.
 - Angelo (5/12): el pago de prueba de verdad en Vipps lo hace él. En el artículo todo se paga por Express.
 - Todo lo anterior queda en la [ADR-0049](../../decisions/0049-promociones-tope-cache-pago-y-pedido-en-shopify.md).
+- Angelo (5/12, tarde): a prod solo las promociones de Villoid (`SHOPIFY_PROMOTIONS`), con permiso para escribir las
+  migraciones en la base.
+- Un código de la tienda que no se combina con descuentos de producto va solo, como en Shopify
+  ([ADR-0050](../../decisions/0050-codigo-de-la-tienda-que-no-se-combina-va-solo.md)).
 
 ## Blockers
 - Las pistas de villoid.no no se han comparado: solo salen en el carrito, no en el checkout.
 - 699 kr exactos no se pueden montar con estos precios.
 
 ## Next session
-- Prod, con el OK de Angelo y después del pago de prueba: desplegar shopcart, extensions y graphql, y añadir la tienda
-  de la marca a `SHOPIFY_TAX_LINES` en la configuración de prod.
-- Publicar la SDK con #194 y #195 (y 0.46.4): lo hace Alan.
+- Publicar la SDK con #194 y #195 (y 0.46.4): lo hace Alan. Hasta entonces, la SDK de prod no tiene los textos de
+  `CART_CHANGED` / `PAYMENT_IN_PROGRESS`.
+- La campaña de Villoid en prod no tiene código de envío gratis (ALLERFRAKT solo existe en la tienda de prueba de QA).
+  Preguntar a Angelo si hace falta uno.
 - Menores: mensaje de error del gateway, nivel de log de los rechazos esperados, `callbackToken` en claro.
-- PARTY25 de la tienda de prueba acaba el 7/12 a las 01:00 UTC.
-- Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`).
+- PARTY25 acaba el 7/12 a las 01:00 UTC y EKSTRA25 el 10/12 a las 00:30 UTC (en la tienda de Villoid). Vio las quita
+  solas al terminar.
+- Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`,
+  `combis/pago-real/`, `combis/prod-vivo/`, `combis/regresion/`).

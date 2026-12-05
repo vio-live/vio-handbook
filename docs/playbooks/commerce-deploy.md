@@ -62,11 +62,29 @@ los valores viajan por privado y se pegan en el blob.
 Comprobación tras el deploy: `kubectl --context kubernetesqa-sc exec deploy/<svc> -c <svc> -- sh -c
 'grep -c ^NOMBRE_VAR= /usr/src/app/.env.local'` (cuenta, no imprime el valor).
 
+## Cambiar variables del entorno de prod (Secret `env-sc-<servicio>`)
+
+En prod (clúster `vio-commerce-prod-sc`) el `.env` **no** es el de la imagen ni el de los blobs de
+`containerproductionsc/env-file-microservices` (`.env` de la raíz, `<servicio>/.env`): cada pod monta el Secret
+`env-sc-<servicio>` en `/usr/src/app/.env` (subPath). Un cambio de variable es:
+
+1. copia del Secret (`kubectl get secret env-sc-<svc> -o yaml` a un Secret `env-sc-<svc>-backup-AAAAMMDD`, sin
+   imprimir valores);
+2. leer el `.env` en base64 con un script, cambiar la línea y aplicar con `kubectl patch secret env-sc-<svc> --type merge
+   --patch-file` (el valor nunca en la línea de comandos);
+3. `kubectl rollout restart deployment/<svc>` y comprobar en el log de arranque o contando la variable (`grep -c`).
+
+El 5/12 se editó primero el blob `.env` de la raíz pensando que era el de prod: no lo usa ningún pod. Se devolvió a su
+copia (idéntica byte a byte) y el cambio se hizo en el Secret
+([journal](../journal/2026-12/2026-12-05-villoid-promos-todas-las-combinaciones.md)).
+
 ### Variables que deciden comportamiento por entorno
 
 | Variable | Dónde | Qué hace |
 |---|---|---|
 | `EMAIL_DELIVERY` | orders-ms, users-ms, api-ms (vía `@vio-/service`, kernel ≥ 1.0.268) | `off` (por defecto, también si falta): no sale ni se escribe nada en Mailjet, una línea `[mailService] … skipped` por llamada. `sandbox`: Mailjet valida sin entregar. `on`: entrega real, contactos y listas incluidos. **Apagado en todos los entornos, prod incluido** (Angelo, 2026-10-21: «los mails siempre apagados»; reemplaza el «prod debe llevar `on`» del 06/10). Prod lo tuvo `on` en orders, users y api entre el release del 16/10 y el **22/10**, cuando se quitó del Secret `env-sc-<servicio>` y del blob por servicio, y se recrearon los pods ([journal](../journal/2026-10/2026-10-22-prod-correos-apagados.md)). Hoy **ningún entorno la tiene**. |
+| `SHOPIFY_PROMOTIONS` | extensions | Tiendas Shopify con promociones automáticas en Vio (`*` o dominios separados por comas; vacío: ninguna). Sin estar en la lista, `/promotions/live` y `/promotions/eligibility` contestan sin promociones. QA: `*`. Prod: `villoid.myshopify.com` desde el 5/12 ([ADR-0049](../decisions/0049-promociones-tope-cache-pago-y-pedido-en-shopify.md)). El arranque lo dice: `[shopifyService] promociones automáticas (SHOPIFY_PROMOTIONS): …`. |
+| `SHOPIFY_TAX_LINES` | extensions | Tiendas Shopify cuyo pedido lleva IVA por línea y `total_tax` (`*` o dominios; vacío: ninguna). QA: `alan-test-supplier.myshopify.com`. Prod: `villoid.myshopify.com` desde el 5/12. |
 
 ## Kernel compartido (`@vio-/*`) — no se "despliega", se publica
 
