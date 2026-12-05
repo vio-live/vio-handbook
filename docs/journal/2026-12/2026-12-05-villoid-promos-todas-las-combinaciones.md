@@ -151,6 +151,20 @@ Menores que no cambian importes:
 - los rechazos esperados salen como `[ERROR]` en el log;
 - `origin_payment_body` guarda el `callbackToken` de Vipps en claro y el log de `by-orders-ids` lo escribe.
 
+### Pagos de verdad en Vipps (QA, Angelo, 5/12)
+Todo por Vipps Express: Angelo confirma que en el artículo se paga siempre así, también con varios artículos, así que el
+checkout estándar no se prueba. ALLERFRAKT lo aplica la SDK sola (código de la campaña 37); nadie lo escribe.
+
+| Hora UTC | Carrito | Vio y Vipps | Shopify (tienda de prueba) |
+|---|---|---|---|
+| 15:23 | Idun + Livunn (PARTY25) | 2 638 − 659,50, envío gratis: 1 978,50 autorizado. Pedido 4809 | #1147: código `PARTY25` −659,50 repartido 374,75 + 284,75; envío 0 con ALLERFRAKT en nota; IVA `VAT` 25 % 224,85 + 170,85, pero `totalTaxSet` 0 → [extensions#88](https://github.com/vio-live/vio-extensions-microservice/pull/88) |
+| 18:40 | 1 Idun (una unidad: sin promoción) | 1 499, envío gratis. Pedido 4810 | #1148: ALLERFRAKT como código de envío (39 → 0, cuenta su uso); IVA 299,80, también en `totalTaxSet` (#88 en QA) |
+| 18:45 | 3 Hennie Puffer (EKSTRA25) | 3 357 − 839,25: 2 517,75. Pedido 4811 | #1149: código `EKSTRA25` −839,25; ALLERFRAKT en nota; IVA 503,55 en la línea y en el total |
+| 18:48 | 3 Idun, y con Vipps abierto una Livunn desde otra pestaña | Autorizado 3 372,75 por las 3 Idun; el carrito pasó a 4 unidades (18:49:04). Al aprobar (18:49:39): `CART_CHANGED`, autorización cancelada en Vipps, checkout CANCEL, ningún pedido | Nada |
+
+La guarda del pedido al volver de Vipps queda comprobada con un pago real: no rechazó ninguno de los tres buenos y
+rechazó y canceló el del carrito cambiado. El carrito sigue con sus 4 unidades para volver a pagar.
+
 ### Diferencias con villoid.no que no son de importe
 - **Más de 30 unidades por línea:** Vio las acepta. Además, la comprobación de existencias no suma: 30 + 30 = 60 con
   46 en stock. El checkout rechaza la línea de 60, pero con el mensaje «[object Object]».
@@ -184,7 +198,7 @@ Menores que no cambian importes:
 - Angelo (5/12): el IVA del pedido de Shopify, como en los pedidos de la web de la marca en prod. En QA solo para la
   tienda de prueba; en prod, la de la marca, al desplegar con su OK.
 - Angelo (5/12): no se copia el tope de 30 unidades por línea. Tampoco el corte de 21 líneas.
-- Angelo (5/12): el pago de prueba de verdad en Vipps lo hace él.
+- Angelo (5/12): el pago de prueba de verdad en Vipps lo hace él. En el artículo todo se paga por Express.
 - Todo lo anterior queda en la [ADR-0049](../../decisions/0049-promociones-tope-cache-pago-y-pedido-en-shopify.md).
 
 ## Blockers
@@ -192,9 +206,6 @@ Menores que no cambian importes:
 - 699 kr exactos no se pueden montar con estos precios.
 
 ## Next session
-- El pago de prueba de verdad en Vipps en QA, que hace Angelo: Express y estándar con promoción y ALLERFRAKT, y uno
-  añadiendo un artículo mientras se está en Vipps. Comprobar la guarda del pedido y el pedido en Shopify (forma, IVA,
-  uso de ALLERFRAKT).
 - Prod, con el OK de Angelo y después del pago de prueba: desplegar shopcart, extensions y graphql, y añadir la tienda
   de la marca a `SHOPIFY_TAX_LINES` en la configuración de prod.
 - Publicar la SDK con #194 y #195 (y 0.46.4): lo hace Alan.
