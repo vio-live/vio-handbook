@@ -81,3 +81,31 @@ origen cerradas en 80 y 443, así que Full (strict) de zona no podía romper nad
   duplica: el mes en curso debe subir en el gasto de un día, no doblarse.
 - Dos registros de la zona apuntan a IPs muertas (`ws-dev.vio.live` → 522,
   `staging.vio.live` → solo redirect). Limpiarlos quitaría ruido; no los toco sin preguntar.
+
+## [miguel, 2026-12-05 08:35 UTC] Verificado el run programado — y el reporte estaba mintiendo a la baja
+
+**Lo que se vino a comprobar, bien:** los dos runs programados (04/12 y 05/12 a las 02:00 UTC)
+salieron `Scheduled Completed` y **no hay duplicado**. Comprobado a mano sobre el CSV más reciente:
+la suma de los días (330,73 + 330,73 + 330,01 + 145,43) iguala el total de 1.136,90 NOK al céntimo.
+
+**Confirmado que `OverwritePreviousReport` no borra nada en esta suscripción:** la carpeta del mes
+acumula un CSV por run (tres el 05/12). O sea que el arreglo del 03/12 —leer solo el más reciente—
+no era precaución, era necesario: sin él el reporte de hoy habría sumado tres copias del mes.
+
+**El problema que sí había:** el reporte daba el gasto de **ayer**, y ayer está a medio llenar.
+
+| Día | Lo que reporté | Lo que cerró |
+|---|---|---|
+| 02/12 | 312,64 NOK | 330,73 NOK |
+| 03/12 | **148,76 NOK** | **330,01 NOK** |
+
+Las cifras que pasé a Angelo el 03 y el 04 subestimaban el gasto casi a la mitad. **El run-rate real
+es ~330 NOK/día ≈ 9.900 NOK/mes**, no los ~150 que se venían viendo. La lección de septiembre ya
+avisaba («el último día o dos vienen incompletos, usar el último día cerrado») y escribí el script
+contra ese mismo día.
+
+**Arreglado:** `scripts/azure-cost-daily.sh` reporta ahora el **último día cerrado** con su desglose,
+publica el de ayer aparte y marcado `PROVISIONAL`, y añade el run-rate. Lección:
+[`el-gasto-de-ayer-en-azure-esta-a-medio-llenar.md`](../../lessons/el-gasto-de-ayer-en-azure-esta-a-medio-llenar.md).
+
+Con esto el pendiente del 04/12 queda cerrado.
