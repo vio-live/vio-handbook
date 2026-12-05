@@ -114,6 +114,8 @@ antes del siguiente merge. Prod sigue igual hasta su OK.
 | [extensions#86](https://github.com/vio-live/vio-extensions-microservice/pull/86) | Pedido en Shopify: el envío gratis va como código `shipping` con la línea de envío a su precio; las dos partes de una línea rebajada en parte van juntas; cancelar un item toca su línea; IVA solo para las tiendas en `SHOPIFY_TAX_LINES` (vacío por defecto) |
 | [shopcart#134](https://github.com/vio-live/vio-shopcart-microservice/pull/134) | Pago coherente: el total del checkout sale de las mismas líneas que la rebaja; empezar Vipps con el carrito cambiado da `CART_CHANGED`; un solo pago a la vez por carrito (`PAYMENT_IN_PROGRESS`); el pedido que no cuadra con lo autorizado se rechaza y se cancela la autorización; secretos enmascarados en el log |
 | [graphql#53](https://github.com/vio-live/graphql/pull/53) | `UpdateItem` con 0 llega a shopcart |
+| [extensions#87](https://github.com/vio-live/vio-extensions-microservice/pull/87) (14:10 UTC) | Tras las decisiones de Angelo: con promociones sobre todo el pedido, las promociones se quedan el código y el envío gratis va como nota con el envío a 0; el IVA se llama `VAT`, como en los pedidos de la web de la marca |
+| [extensions#88](https://github.com/vio-live/vio-extensions-microservice/pull/88) (15:27 UTC) | `total_tax` con el IVA: el primer pedido pagado de verdad llegó con las líneas de IVA pero con `totalTaxSet` a 0, y los pedidos de la web de la marca lo llevan |
 
 Pendientes de publicar (Alan tiene el token de npm): [vio-web-sdk#194](https://github.com/vio-live/vio-web-sdk/pull/194) (tope de 80 en la SDK) y
 [vio-web-sdk#195](https://github.com/vio-live/vio-web-sdk/pull/195) (textos en noruego para `CART_CHANGED`, `PAYMENT_IN_PROGRESS` y la vuelta de Vipps con el
@@ -133,12 +135,16 @@ Sin comprobar, porque hace falta autorizar un pago de verdad en Vipps: la guarda
 rechace pagos buenos y que rechace y cancele los de carrito cambiado) y la forma nueva del pedido en Shopify. Esta
 última solo está simulada dentro del pod, sin crear nada en la tienda.
 
-Pedido de Shopify simulado con el código nuevo:
-- el envío gratis llega como en villoid.no (línea a 39 y ALLERFRAKT −39);
-- cuando además hay promociones que cubren todas las líneas, el único hueco de `discount_codes` va al código de envío, y
-  las promociones pasan a precio neto por línea con su nota. El pedido 4792 llegaba antes con 4 278 en artículos y
-  −1 069,50 de descuento; ahora llega con 3 208,50 y −39. Total y transacción iguales en los dos casos. Queda para que
-  decida Angelo.
+Pedido de Shopify con extensions#87, simulado dentro del pod (sin crear nada en la tienda):
+- 4792 (dos promociones, todo rebajado): 4 278 en artículos, código `PARTY25 + EKSTRA25` −1 069,50, envío 0 con
+  ALLERFRAKT en `vio_shipping_discount`, IVA `VAT` 25 % 470,85 y 170,85, `taxes_included`. Transacción 3 208,50.
+- 4793 (Enelin ×2 + Mabelle, una línea sin rebaja): Enelin a 239,25 con su nota `EKSTRA25`, ALLERFRAKT como código
+  `shipping` 39 con la línea de envío a 39, IVA 47,85 + 47,85 + 79,80. Transacción 877,50.
+- Sin avisos en ninguno de los dos.
+
+Configuración de QA: `SHOPIFY_TAX_LINES=alan-test-supplier.myshopify.com` en `.env.local` del contenedor
+`env-file-microservices` (copia previa `.env.local.backup-2026-12-05-tax-lines`). El pod nuevo de extensions lo
+anuncia al arrancar.
 
 Menores que no cambian importes:
 - el gateway pierde el mensaje de error de `CreateCart` y de las existencias (`INTERNAL_SERVER_ERROR`);
@@ -173,22 +179,25 @@ Menores que no cambian importes:
   diferencia y no como fallo de Vio.
 - Angelo autoriza todos los arreglos y el despliegue en QA. Prod, con su OK.
 - La caché de shopcart se usa hasta 1 h también al pagar, y no 5 min como decía ADR-0044: preferible a cobrar sin la promoción cuando extensions tarda.
+- Angelo (5/12), con promociones y envío gratis a la vez: el único código del pedido de Shopify es para las
+  promociones; el envío gratis va como nota.
+- Angelo (5/12): el IVA del pedido de Shopify, como en los pedidos de la web de la marca en prod. En QA solo para la
+  tienda de prueba; en prod, la de la marca, al desplegar con su OK.
+- Angelo (5/12): no se copia el tope de 30 unidades por línea. Tampoco el corte de 21 líneas.
+- Angelo (5/12): el pago de prueba de verdad en Vipps lo hace él.
+- Todo lo anterior queda en la [ADR-0049](../../decisions/0049-promociones-tope-cache-pago-y-pedido-en-shopify.md).
 
 ## Blockers
 - Las pistas de villoid.no no se han comparado: solo salen en el carrito, no en el checkout.
 - 699 kr exactos no se pueden montar con estos precios.
 
 ## Next session
-- Un pago de prueba de verdad en Vipps en QA, hecho por una persona: Express y estándar con promoción y ALLERFRAKT, y
-  uno añadiendo un artículo mientras se está en Vipps. Comprueba la guarda del pedido y el pedido en Shopify.
-- Decisiones de Angelo:
-  - con promociones y envío gratis a la vez, ¿cuál se queda el único código del pedido de Shopify?
-  - IVA en los pedidos de Shopify: ¿se prueba en QA (`SHOPIFY_TAX_LINES`)? ¿y para qué tiendas en prod?
-  - ¿30 por línea?
-  - ¿copiar el corte de 21 líneas? Mi recomendación: no.
+- El pago de prueba de verdad en Vipps en QA, que hace Angelo: Express y estándar con promoción y ALLERFRAKT, y uno
+  añadiendo un artículo mientras se está en Vipps. Comprobar la guarda del pedido y el pedido en Shopify (forma, IVA,
+  uso de ALLERFRAKT).
+- Prod, con el OK de Angelo y después del pago de prueba: desplegar shopcart, extensions y graphql, y añadir la tienda
+  de la marca a `SHOPIFY_TAX_LINES` en la configuración de prod.
 - Publicar la SDK con #194 y #195 (y 0.46.4): lo hace Alan.
-- ADR que actualice la ADR-0044 (tope por promoción, caché, guarda del pedido, forma del pedido, IVA).
 - Menores: mensaje de error del gateway, nivel de log de los rechazos esperados, `callbackToken` en claro.
-- Prod: nada desplegado de lo de hoy.
 - PARTY25 de la tienda de prueba acaba el 7/12 a las 01:00 UTC.
-- Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`).
+- Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`).
