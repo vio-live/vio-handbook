@@ -45,6 +45,23 @@ la lección [`cron-de-container-app-jobs-es-solo-utc.md`](../lessons/cron-de-con
 Los cuatro están en `1-5`, así que los fines de semana queda apagado: **el viernes a las 23:00
 Oslo se apaga y no vuelve hasta el lunes a las 08:30**.
 
+### Lo que corre dentro de la ventana (mirar antes de mover el horario)
+
+Cambiar la hora de arranque cambia el contrato de todo lo programado dentro del cluster. CronJobs
+vivos en QA:
+
+| CronJob | Schedule (UTC) | Nota |
+|---|---|---|
+| `campaigns-report-daily` | `15 8 * * 1-5` | 45 min después del arranque: el pull de imágenes tarda ~25 min |
+| `campaigns-discount-check` | `15 8 * * 1-5` | igual |
+| `orders-reconcile` | `*/15 * * * *` | falla en cada ventana de apagado y se recupera solo |
+| `shopcart-reconcile` | `*/10 * * * *` | igual |
+
+Los dos primeros estuvieron en `0 7 * * *` y **fallaron del 02/12 al 05/12** porque el arranque
+pasó a 07:30 UTC: ver la lección
+[mover la ventana de encendido](../lessons/mover-la-ventana-de-encendido-rompe-lo-que-corre-dentro.md).
+Comprobar con `kubectl get cronjobs -A` antes de tocar el horario.
+
 ## Lógica
 
 Cada job es idempotente:
@@ -142,4 +159,6 @@ La identidad `id-qa-aks-scheduler` tiene el rol custom **`MySQL Start-Stop (vio-
   (`az containerapp job execution list`).
 - **Al cambiar la hora a verano (último domingo de marzo) hay que bajar los cuatro cron una hora**,
   y al volver a invierno (último domingo de octubre) subirlos. No hay nada automático que lo haga;
-  el síntoma de olvidarlo es que todo sale `Succeeded` pero a la hora local equivocada.
+  el síntoma de olvidarlo es que todo sale `Succeeded` pero a la hora local equivocada. **Al moverlos,
+  mover también los CronJobs de la tabla de arriba**, que van en UTC y se quedarían fuera de ventana.
+- Los informes de QA del 02/12 y 03/12 no se generaron (cronjob fuera de ventana) y no se rehicieron.
