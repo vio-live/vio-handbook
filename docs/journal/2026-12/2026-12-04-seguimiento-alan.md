@@ -377,6 +377,12 @@ Lo importante, por orden:
 - **22:00 UTC, QA apagado.** `kubectl` contestaba a las 21:57:13 y a las 22:02:56 ya no resolvía el API del clúster;
   `/health` en 000 a las 22:03. Es la tercera vez esta semana (1/12, 3/12, 4/12) que se apaga a las 22:00 UTC, no a las
   23:00 que decía el playbook: corregido allí.
+- **22:08 UTC, Alan, ya con la guardia cerrada (leído el 5/12):** dos capturas.
+  - Pedido 4800 en Shopify (#1138): 3 Jessie a 2 999, PARTY25 −2 249,25, envío 0 con `vio_shipping_discount`
+    ALLERFRAKT −39, total 6 747,75. Igual que en QA, al øre.
+  - Fin de EKSTRA25 corregido a 2026-12-09 19:30 EST (00:30 UTC del 10/12). Visto solo en su captura: con QA apagado
+    no se puede consultar Shopify.
+  - Sin contestar en la tarjeta todavía; el cursor sigue en 22:04:11.
 - **22:05 UTC, guardia cerrada.** Bucle parado, y también los dos monitores, el túnel, el `shopify app dev` de la app
   gemela y el bucle de tokens. Cursor en 22:04:11.
 - **18:11 UTC, Alan: un carrito de las 14:54 UTC con 2 Hennie sin EKSTRA25** (total 2 238, solo ALLERFRAKT).
@@ -404,11 +410,10 @@ Lo importante, por orden:
 
 ## Next session
 - Alan, en la #495, cuando QA esté encendido:
-  - fin de EKSTRA25 en el 9/12 a las 19:30 EST y captura de la cabecera con «t.o.m. 09.12»;
+  - captura de la cabecera con «t.o.m. 09.12» (el fin de EKSTRA25 ya lo corrigió a las 22:08);
   - la ventana privada de Safari (cancelar en Vipps y volver; luego pagar y volver);
   - las dos capturas del código oculto;
   - «Price before/after» en «Off»;
-  - la captura del pedido 4800 en Shopify;
   - después, la lista 8 (Go/No-Go).
 - PARTY25 de su tienda acaba, como la de Villoid, el 7/12 a las 01:00 UTC: el lunes ya no estará viva. Decidir con
   Angelo si se alarga en la tienda de prueba o se aprovecha para probar que desaparece sola al acabar.
