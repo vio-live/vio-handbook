@@ -42,6 +42,8 @@ delante, «arréglalo todo y también haz lo que sea necesario para que no vuelv
 ## Blockers
 - **Causa de fondo sin tocar:** el conector `mysql2` 1.5.2 de los 13 servicios. Actualizarlo es un cambio en todos y
   pide su propia pasada por QA.
+  > [claude, 2026-12-07] Hecho en QA esa misma tarde, con la causa demostrada:
+  > [conector de MySQL nuevo en QA](2026-12-07-kernel-conector-mysql-en-qa.md). Producción sigue pendiente.
 - **Un pod colgado de varios** no lo ve la guarda (pregunta al servicio, no a cada pod). Lo cubriría una
   comprobación dentro de cada proceso, en el kernel.
 - La guarda entra a la base con el usuario administrador del backup para leer un contador.

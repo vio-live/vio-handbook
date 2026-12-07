@@ -69,9 +69,13 @@ estar caído a propósito. Parada más de 20 minutos, salta `GuardaSinPasar`: es
 - **`latest`.** Los deployments de producción usan la etiqueta `latest` con `imagePullPolicy: Always`: un reinicio
   baja lo que `latest` señale en ese momento. Hoy coincide siempre con lo desplegado porque el mismo workflow
   publica y despliega; si alguien publicara una imagen sin desplegarla, el siguiente reinicio la pondría.
-- **La causa de fondo.** El conector de MySQL de todos los servicios es `mysql2` 1.5.2 (2018) y su pool no se
-  recupera siempre de un corte. Los ajustes `enableKeepAlive` e `idleTimeout` que tienen configurados son de
-  versiones posteriores. Actualizarlo es un cambio en los 13 servicios y está pendiente.
+- **La causa de fondo.** En producción el conector de MySQL de todos los servicios sigue siendo `mysql2` 1.5.2
+  (2018), cuyo pool no se recupera de un reinicio de la base. El cambio a 3.24.6 está hecho y probado en QA desde el
+  7/12 ([ADR-0052](../decisions/0052-conector-mysql-3-24-por-el-kernel.md)) y llega a producción con el siguiente
+  release. Cuando esté, los servicios volverán solos y el reinicio general de la guarda será solo una red.
+- **`base-api` arrancando sin base.** Si la base no contesta cuando `base-api` arranca, se queda encendido sin
+  conexión y no reintenta. La guarda lo reinicia junto con los demás cuando ve que la base se reinició, pero no
+  tiene una ruta de prueba para él.
 - **La contraseña.** La guarda entra a la base con el usuario administrador del backup, solo para leer un contador.
   Un usuario propio sin permisos sería mejor.
 

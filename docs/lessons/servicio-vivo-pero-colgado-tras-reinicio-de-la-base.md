@@ -29,11 +29,18 @@ nada.
    pods.
 3. Los avisos que sí existían (CPU, memoria, conexiones, almacenamiento de la base) no saltan con un reinicio.
 
-**Por qué no reconectaron.** No está demostrado. Todos los servicios usan el conector `mysql2` 1.5.2 (2018) con
-TypeORM 0.2.41, y los ajustes `enableKeepAlive`, `keepAliveInitialDelay` e `idleTimeout` de su configuración son de
-versiones posteriores del conector, así que probablemente no hacen nada. Que fueran esos dos y no otros parece
-cuestión de qué hacía cada uno en el momento del corte: `campaigns` escribe un snapshot cada 90 s y `api` tiene
-tráfico constante.
+**Por qué no reconectaron.** Demostrado el mismo 7/12, en local y en QA
+([ADR-0052](../decisions/0052-conector-mysql-3-24-por-el-kernel.md)). Todos los servicios usaban el conector
+`mysql2` 1.5.2 (2018). Con TLS, ese conector no se entera cuando el servidor cierra una conexión sin mandar antes un
+paquete, que es lo que pasa en un reinicio. Las conexiones muertas se quedan en el pool; una consulta escrita en una
+de ellas no recibe respuesta nunca y la conexión no se devuelve. Con las 10 entregadas, todo lo demás espera en cola
+para siempre. Los ajustes `enableKeepAlive`, `keepAliveInitialDelay` e `idleTimeout` de la configuración son de
+versiones posteriores: no hacían nada.
+
+Un corte por inactividad sí lo detecta, porque MySQL avisa antes de cerrar. Por eso los servicios aguantaban semanas
+y solo morían en un reinicio. Que el 6/12 fueran `campaigns` y `api` y no otros es cuestión de cuántas conexiones
+tenía abiertas cada uno en el momento del corte: `campaigns` escribe un snapshot cada 90 s y `api` tiene tráfico
+constante.
 
 **Cómo se arregló.** Reinicio de `campaigns` (08:23 UTC) y de `api` (08:39 UTC) con la misma imagen. Después, por
 precaución, de `payment-processors`, `orders`, `users`, `base-api` y `tracking`, que nadie pudo confirmar contra la
@@ -45,12 +52,18 @@ base pod por pod. A las 08:41 los productos volvían a salir.
   configuración de campañas o los métodos de pago de `api` no contestan, reinicia ese servicio.
 - Avisos por correo desde Azure: la base se reinició, una tarea programada falló, un servicio tiene réplicas de
   menos, un pod se reinicia en bucle, la guarda no pasa.
+- El conector nuevo (`mysql2` 3.24.6, kernel 1.0.298): con él los servicios vuelven solos cuando la base arranca.
+  En QA desde el 7/12; en producción cuando salga el siguiente release.
 
 **Reglas que salen de aquí.**
 
 - **«Running» y `/health` 200 no dicen que un servicio funcione.** Para saberlo hay que pedirle algo que lea la
   base. Una key inventada basta: un servicio sano responde 401 al momento; uno colgado no responde.
-- **Después de un reinicio de la base se reinicia todo lo que la usa**, sin esperar a ver quién falla.
+- **Después de un reinicio de la base se reinicia todo lo que la usa**, sin esperar a ver quién falla. Con el
+  conector nuevo ya no hace falta para los microservicios, pero `base-api` sí hay que mirarlo: si la base no contesta
+  cuando él arranca, se queda sin conexión y no reintenta.
+- **Una opción de configuración que la versión instalada no conoce no da error: simplemente no hace nada.** Los
+  ajustes de keep-alive llevaban años puestos sin efecto. Comprobar contra la versión que de verdad corre.
 - **Una tarea programada que falla tiene que avisar.** Un `Error` en `kubectl get pods` no lo ve nadie.
 - **Antes de reiniciar un deployment con etiqueta `latest`, comprobar que `latest` es lo que ya corre.** Si no, el
   reinicio es un despliegue.

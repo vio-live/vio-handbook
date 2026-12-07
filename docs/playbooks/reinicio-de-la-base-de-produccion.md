@@ -40,6 +40,22 @@ curl -s -o /dev/null -w '%{http_code} en %{time_total}s\n' --max-time 15 \
 
 La salud (`/health`) **no sirve** para esto: un servicio colgado la contesta bien.
 
+`base-api` se comprueba aparte, desde dentro del cluster, con una ruta que lee la base y una key inventada con el
+formato correcto (responde 401 al momento si tiene conexión):
+
+```bash
+kubectl --context vio-commerce-prod-sc exec deploy/api -c api -- node -e \
+  "require('http').get('http://base-api/vipps/payment/1',{headers:{Authorization:'AAAAAAA-BBBBBBB-CCCCCCC-DDDDDDD'}},r=>{console.log(r.statusCode);process.exit(0)});setTimeout(()=>{console.log('no contesta');process.exit(1)},12000)"
+```
+
+(Probado en QA el 7/12. El `process.exit` importa: sin él el proceso se queda vivo dentro del pod.)
+
+Si en su log de arranque aparece «Cannot connect database», arrancó sin base y hay que reiniciarlo.
+
+Cuando producción lleve el conector nuevo ([ADR-0052](../decisions/0052-conector-mysql-3-24-por-el-kernel.md)), los
+12 microservicios vuelven solos a los pocos segundos de arrancar la base. Hasta entonces, y siempre para `base-api`,
+vale lo de abajo.
+
 ## Qué dice el log de la guarda
 
 - `ok db_up=…s config=ok payment-methods=ok`: todo contesta.
