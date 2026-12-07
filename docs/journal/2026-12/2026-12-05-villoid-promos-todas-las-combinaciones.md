@@ -260,5 +260,16 @@ Arreglado como hace Shopify: el que no se combina va solo si ahorra más, y si n
   > [claude, 2026-12-05] Comprobación programada en la máquina de Angelo para el 7/12 01:30 UTC y el 10/12 01:00 UTC
   > (`~/vio-commerce/tools/fin-promos-villoid/`): la tienda como referencia, el carrito de pruebas de prod, solo lectura
   > si falla. Cada una anota aquí su resultado. Con las dos activas (5/12): 2 Livunn ahorran 569,50 y 3 Enelin 239,25.
+  > [claude, 2026-12-07] Comprobado en prod a las 01:55 y 08:31 UTC: FALLA (`all_ok` false). PARTY25 EXPIRED en la tienda
+  > y sin aplicar en Vio (2 Livunn, saving 0, subtotal 2278), pero EKSTRA25 sigue ACTIVE en la tienda y Vio tampoco la
+  > aplica (3 Enelin, saving 0 en vez de 239,25, subtotal 957), así que el 0 de PARTY25 no prueba el filtro por fecha.
+  > Causa, leyendo logs: shopcart registra `[promotionsOfCart] ... PAYMENT_METHODS_UNVERIFIED; no promotion` porque
+  > `api` no responde. En los dos pods de `api` (6 días levantados) toda ruta que lee la base (`available-payment-methods/:id`,
+  > `channel-user/.../all-items`) se queda colgada desde la última respuesta buena, el 6/12 a las 01:59 UTC: INIT sin FINISH,
+  > unas 100 + 330 peticiones colgadas en canales 482-487 a las 08:xx; las que no tocan la base sí responden. shopcart y
+  > extensions (desplegados hace ~29 h) leen la base bien. Hipótesis sin confirmar: pool MySQL de `api` muerto desde ~02:00
+  > del 6/12 (avisos `got packets out of order`). Impacto probable mayor que las promociones: sin la lista de métodos
+  > shopcart rechaza también los pagos (ADR-0028) y `all-items` alimenta los productos de los canales. No se tocó nada
+  > (sin reinicios ni despliegues); queda para Angelo decidir, p. ej. reiniciar `api`, y repetir run.sh después.
 - Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`,
   `combis/pago-real/`, `combis/prod-vivo/`, `combis/regresion/`).
