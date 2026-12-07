@@ -77,6 +77,12 @@ Un envío gratis con `source: CAMPAIGN` va como el de una promoción: nunca en `
 `vio_shipping_discount` y la línea de envío con su `code`/`source` mapeados, a lo cobrado (0). El 3PL la recibe igual
 que una de pago. En Woo, la línea con su método e importe 0.
 
+> [claude, 2026-12-07] Corrección: el envío gratis de una promoción **sí** va a `discount_codes` (su título, como
+> descuento de envío) cuando el hueco del código está libre (ADR-0049 §4). El de `CAMPAIGN` no va nunca: solo la nota
+> `vio_shipping_discount` y la línea mapeada a 0, y el hueco del código queda para el descuento de los productos.
+> extensions lo distingue por `applied_shipping_discount.source`, que shopcart añade en `by-orders-ids` (también en
+> `brands[]`).
+
 ### 5. SDK
 
 - El tag «Gratis frakt» de la ficha también sale con un envío gratis `CAMPAIGN` del carrito (sin nombre de código).
