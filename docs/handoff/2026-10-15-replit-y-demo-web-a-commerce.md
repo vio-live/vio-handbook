@@ -1197,3 +1197,30 @@ events.vio.live), so the 0.46.5 part B from earlier today has not reached the li
    (Gratis frakt).
 4. Report: the new article URL, and the sdk_version the live site sends after publishing.
 ```
+
+> [claude, 2026-12-08] Angelo: «falta el tag de gratis frakt». El tag verde «Gratis frakt» de las tarjetas es de la web
+> (no de la SDK): sale cuando `getShippingRates` da un envío a 0 kr. Valía con Posten a 0 kr en la marca; con el camino 2
+> (ADR-0051) Posten vuelve a 29 kr y el gratis lo pone la campaña, así que el tag desaparece. Comprobado en vivo:
+> `Vio.campaignFreeShipping(1323, { campaignId: 5 })` da Posten `c484657e…` y los rates de los productos lo traen con ese
+> mismo `id` a 29 kr. Texto para los dos Replit:
+
+```
+Fix: the green "Gratis frakt" tag on the product cards (test copy and live site)
+
+Since today Vio can give free shipping per campaign: the brand's Posten keeps its price (29 kr) and the campaign
+makes it free in the cart. Your card tag (the green "Gratis frakt", data-testid vio-free-shipping-<id>) only looks
+for a shipping rate that costs 0, so it no longer shows on the Villoid article. Make it also show when the campaign
+gives free shipping:
+
+1. In the same queryFn where you call getShippingRates, after importing Vio:
+     const free = Vio.campaignFreeShipping(sponsorId, { campaignId })
+     const campaignFree = !!free && free.countries.includes('NO')
+2. Show the tag when either:
+   - a rate costs 0 (what you do today; keep the store pickup exclusion), or
+   - campaignFree is true and one of the product's rates has id === free.shippingId.
+3. Hardcode nothing (brands, campaigns, methods): when the campaign stops giving free shipping, Vio stops returning
+   it and the tag goes away by itself.
+
+Checks with ?vio_internal=1: on the Villoid article all 25 cards show the green "Gratis frakt" tag; the Careless and
+No7 articles look exactly as before. Publish the site, and report back with a screenshot of two Villoid cards.
+```
