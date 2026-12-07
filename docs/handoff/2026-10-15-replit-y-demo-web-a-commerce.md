@@ -1176,3 +1176,24 @@ PART B - for the production Replit agent (live site www.moteoglivsstil.no)
 YOUR REPORT (test copy agent): the SDK version on the test copy and a screenshot of the product page there, plus the
 production agent's report as it sent it.
 ```
+
+> [claude, 2026-12-07] Al pasar la parte B a prod, la web en vivo seguía en la 0.44.1 (`sdk_version` "0.44.1" en el
+> bundle servido): la parte B de la 0.46.5 de la mañana (marcado de tarjetas, colores de los badges y el artículo nuevo
+> de Villoid, sin listar) no había llegado a la web. La de la 0.47.0 da ese artículo por hecho, así que va con este
+> añadido:
+
+```
+ADDENDUM to PART B (0.47.0) - for the production Replit agent
+
+The live site www.moteoglivsstil.no still serves SDK 0.44.1 (its bundle sends "sdk_version":"0.44.1" to
+events.vio.live), so the 0.46.5 part B from earlier today has not reached the live site. Before the 0.47.0 checks:
+
+1. If you already did the 0.46.5 part B in your workspace: bump to 0.47.0 as described and publish (redeploy) the live
+   site. Changes in the workspace are not live until the deployment is published again.
+2. If you have not done it: do its steps 2 to 4 now (product card markup, badge colours, and the new unlisted Villoid
+   article with data-vio-campaign="5", its own new contentId and the 25 products), with 0.47.0 instead of 0.46.5, and
+   then publish the live site. If you do not have that text, say so and we send it again.
+3. Then run both checklists on the new article: the 0.46.5 checks (cards, badges, EKSTRA25) and the 0.47.0 checks
+   (Gratis frakt).
+4. Report: the new article URL, and the sdk_version the live site sends after publishing.
+```
