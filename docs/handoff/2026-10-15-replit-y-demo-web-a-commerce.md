@@ -1019,3 +1019,69 @@ live site.
 
 4. Report: the SDK version installed and screenshots of the cart in each case above.
 ```
+
+## SDK 0.46.5 y artículo de Villoid en la web real (7/12) — texto para el agente de Replit
+
+> [claude, 2026-12-07] Angelo: hoy no hay artículo de Villoid en prod y hay que crearlo. El 193 («15 julebordkjoler vi
+> elsker nå») es del piloto de noviembre: no lleva `data-vio-campaign` ni las marcas de producto. Se pasa cuando se
+> cumplan las dos condiciones:
+> - Angelo ha publicado `@vio-live/web-sdk@0.46.5`;
+> - [campaigns#63](https://github.com/vio-live/vio-campaigns-microservice/pull/63) (promociones en el bootstrap de prod)
+>   está desplegado. Sin él, el carrito aplica EKSTRA25, pero las tarjetas, la ficha y la cabecera no la enseñan.
+>
+> Datos de prod:
+> - campaña 5 «Villoid test», surface 1, marca 1323, canal 485 (solo Vipps);
+> - los 25 productos de la colección `B6_bAHpAF`, en los grupos de la hoja de Villoid;
+> - EKSTRA25 (hasta el 10.12, 00:30 UTC), según su tienda a las 09:00 UTC del 7/12, cubre 13: 422677, 422678, 422680,
+>   422681, 422690, 422691, 422692, 422694, 422699, 422700, 422701, 422702 y 422703. PARTY25 terminó el 7.12 a la 01:00 UTC.
+>
+> La copia de pruebas sigue forzando el color de las insignias:
+> `.vio-promo-badge,::part(promotion-badge){color:#fff!important;…background:#9a0808!important}`.
+
+```
+Vio is launching a shoppable article for the brand Villoid on the LIVE site (www.moteoglivsstil.no, Vio
+production). There is no article for it yet: please create it. The SDK version is published and the backend is ready.
+
+1. Bump @vio-live/web-sdk to 0.46.5 (exact) on the live site and on the test copy:
+   npm i --save-exact @vio-live/web-sdk@0.46.5
+   No code changes are needed for the bump. The live site is still on 0.44.1, so it also gets what the test copy
+   already has (0.45.0 to 0.46.2): the brand's promotions on product cards and on the product page, "Dine rabatter"
+   and "Du sparer" in the cart, and the free shipping lines.
+
+2. Product cards on the live site must be marked as on the test copy (if the card component is shared, this is
+   already done): on every .seo-product-card, data-vio-product-id="<Vio product id>" and data-vio-sponsor-id="<brand
+   id>"; on its .price element, data-vio-price. Keep rendering your price as today: it is the fallback.
+
+3. Badge colours: your CSS forces ".vio-promo-badge, ::part(promotion-badge)" to background #9a0808 and color #fff
+   with !important. Remove "background" and "color" from that rule (keep the rest if you like). Each promotion has
+   the brand's own colours, and the SDK paints them.
+
+4. Create the article on the live site, on the production surface the live site already uses:
+   - data-vio-campaign="5" on the article container, and a new contentId of its own (not 193: that one belongs to
+     an older article);
+   - 25 product cards, all with data-vio-sponsor-id="1323", in these groups:
+     - Jakker: 422678, 422681, 422682, 422690, 422691, 422692, 422693
+     - Topper: 422677, 422685, 422701, 422702, 422703
+     - Kjoler: 421856, 422680, 422694, 422695, 422696, 422699, 422700
+     - Fottøy: 422679, 422683, 422688, 422689
+     - Accessories: 422684, 422687
+   - keep titles, images and prices as you render them. Vio adds the badges, the campaign prices and, when the
+     campaign has it switched on, the banner at the top;
+   - do not write promotions into the article text (names, percentages or dates): Vio shows the live ones and
+     removes them when they end;
+   - keep it unlisted (not on the front page, in category lists or in the sitemap) until we confirm. We test it
+     there first.
+
+5. Checks on the live article, with ?vio_internal=1 on the URL (do not complete any purchase: we place one
+   controlled test order ourselves):
+   - 25 cards. The cards of 422677, 422678, 422680, 422681, 422690, 422691, 422692, 422694, 422699, 422700, 422701,
+     422702 and 422703 show the EKSTRA25 badge and the campaign price with the struck before-price; the other 12 look
+     exactly as you render them;
+   - cart with 2 x 422701 (638 kr): no discount, and a line saying how much is missing to 699 kr; with 3 x 422701
+     (957 kr): EKSTRA25 takes 239.25 off;
+   - only Vipps is offered; no console errors;
+   - requests to events.vio.live carry "sdk_version":"0.46.5".
+
+6. Report: the article URL, the SDK version on the live site and on the test copy, and screenshots of a card with
+   the badge, of one without, and of the cart in both cases.
+```
