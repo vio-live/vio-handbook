@@ -1,0 +1,118 @@
+# vio-guard — restarts the services when the production database restarts, and the two that hang
+# when they stop answering. What it is for and how to operate it: docs/infrastructure/guarda-de-produccion.md
+#
+# Apply (the script goes in its own ConfigMap, made from guard.sh):
+#   kubectl -n default create configmap vio-guard-script --from-file=guard.sh --dry-run=client -o yaml | kubectl apply -f -
+#   kubectl -n default apply -f vio-guard.yaml
+# Secrets it reads, never written here:
+#   db-backup-creds/DB_PASSWORD      the one the offsite backup already uses
+#   vio-guard-probe/SURFACE_KEY      the PUBLIC key of a surface, to ask campaigns for its config
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vio-guard
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: vio-guard
+  namespace: default
+rules:
+  # Only a rolling restart (a patch of the pod template), and only of these.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: [api, base-api, campaigns, collections, extensions, middleware, orders, payment-processors, products, shopcart, templates, tracking, users]
+    verbs: ["patch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["vio-guard-state"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: vio-guard
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: vio-guard
+    namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: vio-guard
+---
+# When the database last started, as the guard saw it. The guard writes it; applying this file again does not erase it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vio-guard-state
+  namespace: default
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vio-guard
+  namespace: default
+  labels:
+    app: vio-guard
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # A run that restarts everything takes ~7 min; nothing may hang longer than this under Forbid.
+      activeDeadlineSeconds: 900
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app: vio-guard
+          annotations:
+            sidecar.istio.io/inject: "false"
+        spec:
+          serviceAccountName: vio-guard
+          restartPolicy: Never
+          containers:
+            - name: guard
+              image: mysql:8.0
+              command: ["bash", "/guard/guard.sh"]
+              env:
+                - name: DB_HOST
+                  value: vio-ecom-db-prod-sc.mysql.database.azure.com
+                - name: DB_USER
+                  value: dbadmin
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: db-backup-creds
+                      key: DB_PASSWORD
+                - name: GUARD_SURFACE_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: vio-guard-probe
+                      key: SURFACE_KEY
+                - name: GUARD_DB_DEPLOYMENTS
+                  value: "api base-api campaigns collections extensions middleware orders payment-processors products shopcart templates tracking users"
+                # name|deployment|url|header — routes that read the database and change nothing.
+                - name: GUARD_PROBES
+                  value: |
+                    config|campaigns|http://campaigns/v2/mobile/config?platform=web|X-Api-Key: @SURFACE_KEY@
+                    payment-methods|api|http://api/channel/available-payment-methods/487|
+              resources:
+                requests:
+                  cpu: 20m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              volumeMounts:
+                - name: script
+                  mountPath: /guard
+          volumes:
+            - name: script
+              configMap:
+                name: vio-guard-script

@@ -1,0 +1,107 @@
+{
+  "location": "swedencentral",
+  "properties": {
+    "description": "Avisos de produccion de Vio Commerce: tareas programadas que fallan, servicios con replicas de menos y pods en bucle. Creado tras el incidente del 6/12/2026 (la base se reinicio y campaigns y api quedaron colgados 30 h sin que nadie lo supiera).",
+    "scopes": [
+      "/subscriptions/<suscripcion>/resourceGroups/DefaultResourceGroup-swedencentral/providers/microsoft.monitor/accounts/DefaultAzureMonitorWorkspace-swedencentral",
+      "/subscriptions/<suscripcion>/resourcegroups/rg-vio-commerce-prod-sc/providers/Microsoft.ContainerService/managedClusters/vio-commerce-prod-sc"
+    ],
+    "clusterName": "vio-commerce-prod-sc",
+    "enabled": true,
+    "interval": "PT1M",
+    "rules": [
+      {
+        "alert": "TareaProgramadaFallida",
+        "expression": "(kube_job_failed{cluster=\"vio-commerce-prod-sc\",namespace=\"default\",condition=\"true\"} == 1) unless on (job_name) (kube_job_failed{cluster=\"vio-commerce-prod-sc\",namespace=\"default\",condition=\"true\"} offset 30m == 1)",
+        "for": "PT1M",
+        "severity": 2,
+        "enabled": true,
+        "labels": {
+          "entorno": "produccion"
+        },
+        "annotations": {
+          "summary": "Una tarea programada de produccion fallo: {{ $labels.job_name }}",
+          "description": "Un Job del cluster de produccion termino en fallo en los ultimos 30 min. Si es vio-guard, algo sigue sin contestar despues de reiniciarlo, o la base no responde. Si es campaigns-report-daily o campaigns-discount-check, el servicio de campanas no contesto. Ver el log: kubectl --context vio-commerce-prod-sc logs job/{{ $labels.job_name }}. Playbook: vio-handbook docs/playbooks/reinicio-de-la-base-de-produccion.md"
+        },
+        "actions": [
+          {
+            "actionGroupId": "/subscriptions/<suscripcion>/resourceGroups/rg-vio-databases/providers/microsoft.insights/actionGroups/ag-vio-commerce-staging"
+          }
+        ],
+        "resolveConfiguration": {
+          "autoResolved": true,
+          "timeToResolve": "PT10M"
+        }
+      },
+      {
+        "alert": "ServicioConReplicasDeMenos",
+        "expression": "kube_deployment_spec_replicas{cluster=\"vio-commerce-prod-sc\",namespace=\"default\"} - on (deployment) kube_deployment_status_replicas_available{cluster=\"vio-commerce-prod-sc\",namespace=\"default\"} > 0",
+        "for": "PT15M",
+        "severity": 2,
+        "enabled": true,
+        "labels": {
+          "entorno": "produccion"
+        },
+        "annotations": {
+          "summary": "{{ $labels.deployment }} lleva 15 min con replicas de menos en produccion",
+          "description": "Un servicio de produccion tiene menos pods disponibles de los que pide desde hace 15 min (no arranca, no pasa la sonda o no cabe en los nodos). kubectl --context vio-commerce-prod-sc get pods | grep {{ $labels.deployment }}"
+        },
+        "actions": [
+          {
+            "actionGroupId": "/subscriptions/<suscripcion>/resourceGroups/rg-vio-databases/providers/microsoft.insights/actionGroups/ag-vio-commerce-staging"
+          }
+        ],
+        "resolveConfiguration": {
+          "autoResolved": true,
+          "timeToResolve": "PT10M"
+        }
+      },
+      {
+        "alert": "PodReiniciandose",
+        "expression": "increase(kube_pod_container_status_restarts_total{cluster=\"vio-commerce-prod-sc\",namespace=\"default\"}[30m]) >= 3",
+        "for": "PT5M",
+        "severity": 2,
+        "enabled": true,
+        "labels": {
+          "entorno": "produccion"
+        },
+        "annotations": {
+          "summary": "{{ $labels.pod }} se reinicio 3 veces o mas en 30 min",
+          "description": "Un contenedor de produccion se esta reiniciando en bucle. kubectl --context vio-commerce-prod-sc describe pod {{ $labels.pod }} y logs --previous."
+        },
+        "actions": [
+          {
+            "actionGroupId": "/subscriptions/<suscripcion>/resourceGroups/rg-vio-databases/providers/microsoft.insights/actionGroups/ag-vio-commerce-staging"
+          }
+        ],
+        "resolveConfiguration": {
+          "autoResolved": true,
+          "timeToResolve": "PT10M"
+        }
+      },
+      {
+        "alert": "GuardaSinPasar",
+        "expression": "absent((kube_job_status_succeeded{cluster=\"vio-commerce-prod-sc\",namespace=\"default\",job_name=~\"vio-guard-.*\"} == 1) and on (job_name) (time() - kube_job_status_start_time{cluster=\"vio-commerce-prod-sc\",namespace=\"default\",job_name=~\"vio-guard-.*\"} < 1200))",
+        "for": "PT10M",
+        "severity": 2,
+        "enabled": true,
+        "labels": {
+          "entorno": "produccion"
+        },
+        "annotations": {
+          "summary": "La guarda de produccion (vio-guard) lleva 20 min sin pasar bien",
+          "description": "Ninguna pasada de vio-guard termino bien en los ultimos 20 min: esta parada, no arranca o falla siempre. Mientras tanto nadie reinicia los servicios si la base se reinicia. kubectl --context vio-commerce-prod-sc get cronjob vio-guard; get jobs | grep vio-guard. Doc: vio-handbook docs/infrastructure/guarda-de-produccion.md"
+        },
+        "actions": [
+          {
+            "actionGroupId": "/subscriptions/<suscripcion>/resourceGroups/rg-vio-databases/providers/microsoft.insights/actionGroups/ag-vio-commerce-staging"
+          }
+        ],
+        "resolveConfiguration": {
+          "autoResolved": true,
+          "timeToResolve": "PT10M"
+        }
+      }
+    ]
+  }
+}
