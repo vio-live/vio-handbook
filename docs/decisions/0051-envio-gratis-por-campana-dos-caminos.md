@@ -71,6 +71,18 @@ leen con SQL directo, como `show_code`, y toleran que la columna aún no exista 
 - Sale en `shipping_discounts` con `source: "CAMPAIGN"`, `code: null` y `title: "Gratis frakt"`, y en los totales y el
   importe de pago como cualquier envío gratis.
 
+> [claude, 2026-12-07] Tras la revisión de shopcart y extensions:
+> - **La campaña tiene que estar viva**, con las mismas condiciones que el código de la campaña del camino 1
+>   (`campaignCodeFor`): activa y en fechas, la marca sigue de sponsor y el canal del carrito es de la campaña. El
+>   `campaign_id` del origen de la línea lo manda el navegador sin validar, así que sin esto cualquiera lo conseguiría
+>   desde otro canal, y una campaña terminada lo seguiría dando hasta ponerlo en «Off». Si no se puede saber, no hay
+>   envío gratis.
+> - **Una sola oferta de envío gratis por marca:** si aplican varias (un código de la tienda y la campaña, o dos
+>   campañas), la del tope más alto; con la entrega elegida, la que la cubre. Lo que el carrito enseña como gratis se
+>   ofrece gratis en Vipps Express.
+> - **Métodos de pago:** como cualquier envío gratis (ADR-0045), con él activo solo pagan los métodos que aceptan
+>   descuentos. Por eso campaigns solo manda `commerce.freeShipping` a la SDK si el canal tiene alguno.
+
 ### 4. extensions (pedido en la tienda)
 
 Un envío gratis con `source: CAMPAIGN` va como el de una promoción: nunca en `discount_codes`, una nota
@@ -82,6 +94,10 @@ que una de pago. En Woo, la línea con su método e importe 0.
 > `vio_shipping_discount` y la línea mapeada a 0, y el hueco del código queda para el descuento de los productos.
 > extensions lo distingue por `applied_shipping_discount.source`, que shopcart añade en `by-orders-ids` (también en
 > `brands[]`).
+>
+> [claude, 2026-12-07] En un pago con varias marcas, cada pedido de tienda usa la entrada de su marca en
+> `applied_shipping_discount.brands[]`, no la de arriba (que lleva el origen de la primera y la suma de todas). Sin
+> `brands[]` (shopcart viejo), se queda como antes.
 
 ### 5. SDK
 
@@ -112,3 +128,6 @@ su precio). Guarda con el `PUT` de arriba. El código de la campaña y «Show th
 
 - Quien paga el porte en el camino 2 es la marca, como con el envío a 0 kr. Si Vio quiere pagarlo, es otra decisión.
 - El tope por precio hace gratis también un método más barato que el elegido, si lo hay.
+- **Orden de despliegue:** extensions antes que shopcart. Con el extensions viejo, el envío de la campaña entraría en
+  `discount_codes` como un código falso «Gratis frakt». Y la columna no se rellena en ninguna campaña hasta que los dos
+  estén desplegados (un pod viejo de shopcart descartaría la entrada `CAMPAIGN` al volver de Vipps).
