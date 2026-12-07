@@ -1119,3 +1119,60 @@ PART B - for the production Replit agent (live site www.moteoglivsstil.no)
 YOUR REPORT (test copy agent): the SDK version on the test copy and a screenshot of a badge there, plus the
 production agent's report as it sent it.
 ```
+
+## SDK 0.47.0: el envío gratis de la campaña (7/12) — texto para el Replit de QA, que pasa la parte B al de prod
+
+> [claude, 2026-12-07] Angelo: «necesito que vayamos live hoy». La 0.47.0 trae el tag «Gratis frakt» del envío gratis
+> que da la campaña ([ADR-0051](../decisions/0051-envio-gratis-por-campana-dos-caminos.md), vio-web-sdk#197/#198).
+> Backend en prod el 7/12: extensions#94, shopcart#139, campaigns#66, webapp#125. En prod, la campaña 5 da gratis
+> Posten (marca 1323) y Posten vuelve a 29 kr en la marca; en QA, la campaña 37 da gratis Posten de la marca 1340 (en
+> QA solo el 420307 tiene Posten, y la 37 lleva además el código ALLERFRAKT, así que la ficha puede decir
+> «ALLERFRAKT · Gratis frakt»).
+
+```
+Vio has published @vio-live/web-sdk 0.47.0: a campaign can now give the brand's standard shipping (Posten) for free,
+and the SDK shows it ("Gratis frakt" on the product page, a "Gratis frakt" row in "Dine rabatter", "Frakt: Gratis"
+in the cart). The backend is live. You look after the test copy; the live site belongs to the production Replit
+agent. Do part A yourself, then send part B to the production agent, and report back with both results.
+
+PART A - on the test copy (you)
+
+1. Check that npm has it: npm view @vio-live/web-sdk version must say 0.47.0. If it still says 0.46.5, npm is
+   processing it: wait a few minutes and check again. Then bump (exact):
+   npm i --save-exact @vio-live/web-sdk@0.47.0
+   No code changes are needed.
+
+2. Check on the test article /mote/shoppingtips/promo-test-desember-qa (campaign 37), with ?vio_internal=1 and
+   without completing any purchase:
+   - open "Francis Lace Mini Dress - Black" (product 420307): under the price there is a green "Gratis frakt" line
+     (it may read "ALLERFRAKT · Gratis frakt": this test campaign also has that code);
+   - add it to the cart: the cart says "Frakt" with 29 kr struck and "Gratis", and the total has no shipping;
+   - no console errors; requests to events.vio.live carry "sdk_version":"0.47.0".
+
+3. Send part B to the production Replit agent word for word. It does not know this conversation, so everything it
+   needs must be in what you send.
+
+PART B - for the production Replit agent (live site www.moteoglivsstil.no)
+
+1. Check that npm has it: npm view @vio-live/web-sdk version must say 0.47.0 (if not, wait a few minutes). Then
+   bump (exact) on the live site:
+   npm i --save-exact @vio-live/web-sdk@0.47.0
+   No code changes are needed. Do not write "free shipping" into the article text: Vio shows it while the campaign
+   gives it, and removes it when it stops.
+
+2. Checks on the Villoid article (data-vio-campaign="5"), with ?vio_internal=1 on the URL. Do not complete any
+   purchase: we place one controlled test order ourselves.
+   - open any product of the article, for example 422701: under the price there is a green "Gratis frakt" line,
+     already before anything is in the cart;
+   - cart with 1 x 422701: "Dine rabatter" has a "Gratis frakt" row, "Frakt" shows 29 kr struck and "Gratis", and
+     the total is the product alone;
+   - in the checkout, the shipping method Posten is free and Helthjem costs 39 kr;
+   - EKSTRA25 still works with it: 3 x 422701 (957 kr) gets 239.25 off, and shipping stays free;
+   - only Vipps is offered; no console errors; requests to events.vio.live carry "sdk_version":"0.47.0".
+
+3. Report back: the SDK version on the live site, and screenshots of the product page with "Gratis frakt" and of
+   the cart with "Dine rabatter".
+
+YOUR REPORT (test copy agent): the SDK version on the test copy and a screenshot of the product page there, plus the
+production agent's report as it sent it.
+```
