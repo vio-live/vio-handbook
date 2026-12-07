@@ -1035,6 +1035,12 @@ live site.
 > - EKSTRA25 (hasta el 10.12, 00:30 UTC), según su tienda a las 09:00 UTC del 7/12, cubre 13: 422677, 422678, 422680,
 >   422681, 422690, 422691, 422692, 422694, 422699, 422700, 422701, 422702 y 422703. PARTY25 terminó el 7.12 a la 01:00 UTC.
 >
+> [claude, 2026-12-07] Las dos condiciones se cumplieron hacia las 09:00 UTC. Para el precio antes/después hicieron falta
+> además [products#78](https://github.com/vio-live/vio-products-microservice/pull/78), la reimportación de los 25
+> productos y [api#85](https://github.com/vio-live/vio-api-microservice/pull/85): `lowest_price` estaba en develop y no
+> en master. Con el precio antes/después encendido para la marca, los 9 productos rebajados en su tienda sin EKSTRA25
+> también enseñan «Opprinnelig». El paso 5 se corrigió para decirlo y para comprobar el banner.
+>
 > La copia de pruebas sigue forzando el color de las insignias:
 > `.vio-promo-badge,::part(promotion-badge){color:#fff!important;…background:#9a0808!important}`.
 
@@ -1074,9 +1080,13 @@ production). There is no article for it yet: please create it. The SDK version i
 
 5. Checks on the live article, with ?vio_internal=1 on the URL (do not complete any purchase: we place one
    controlled test order ourselves):
-   - 25 cards. The cards of 422677, 422678, 422680, 422681, 422690, 422691, 422692, 422694, 422699, 422700, 422701,
-     422702 and 422703 show the EKSTRA25 badge and the campaign price with the struck before-price; the other 12 look
-     exactly as you render them;
+   - 25 cards, and the campaign banner at the top of the article;
+   - the 13 cards of 422677, 422678, 422680, 422681, 422690, 422691, 422692, 422694, 422699, 422700, 422701, 422702
+     and 422703 show the EKSTRA25 badge and the campaign price, with the brand's lines under it ("Opprinnelig" with
+     the struck recommended price and, where the brand has it, "Siste laveste pris");
+   - the 9 cards of 421856, 422682, 422683, 422685, 422687, 422689, 422693, 422695 and 422696 have no badge: they show
+     the brand's sale price with the same "Opprinnelig" / "Siste laveste pris" lines;
+   - the 3 cards of 422679, 422684 and 422688 (not reduced) look exactly as you render them;
    - cart with 2 x 422701 (638 kr): no discount, and a line saying how much is missing to 699 kr; with 3 x 422701
      (957 kr): EKSTRA25 takes 239.25 off;
    - only Vipps is offered; no console errors;
