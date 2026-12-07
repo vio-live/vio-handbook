@@ -1020,7 +1020,7 @@ live site.
 4. Report: the SDK version installed and screenshots of the cart in each case above.
 ```
 
-## SDK 0.46.5 y artículo de Villoid en la web real (7/12) — texto para el agente de Replit
+## SDK 0.46.5 y artículo de Villoid en la web real (7/12) — texto para el Replit de QA, que pasa la parte B al de prod
 
 > [claude, 2026-12-07] Angelo: hoy no hay artículo de Villoid en prod y hay que crearlo. El 193 («15 julebordkjoler vi
 > elsker nå») es del piloto de noviembre: no lleva `data-vio-campaign` ni las marcas de producto. Se pasa cuando se
@@ -1046,21 +1046,42 @@ live site.
 
 ```
 Vio is launching a shoppable article for the brand Villoid on the LIVE site (www.moteoglivsstil.no, Vio
-production). There is no article for it yet: please create it. The SDK version is published and the backend is ready.
+production). The SDK version is published and the backend is ready. You look after the test copy; the live site
+belongs to the production Replit agent. Do part A yourself, then send part B to the production agent, and report
+back with both results.
 
-1. Bump @vio-live/web-sdk to 0.46.5 (exact) on the live site and on the test copy:
+PART A - on the test copy (you)
+
+1. Bump @vio-live/web-sdk to 0.46.5 (exact):
    npm i --save-exact @vio-live/web-sdk@0.46.5
-   No code changes are needed for the bump. The live site is still on 0.44.1, so it also gets what the test copy
-   already has (0.45.0 to 0.46.2): the brand's promotions on product cards and on the product page, "Dine rabatter"
-   and "Du sparer" in the cart, and the free shipping lines.
+   No code changes are needed for the bump.
 
-2. Product cards on the live site must be marked as on the test copy (if the card component is shared, this is
-   already done): on every .seo-product-card, data-vio-product-id="<Vio product id>" and data-vio-sponsor-id="<brand
-   id>"; on its .price element, data-vio-price. Keep rendering your price as today: it is the fallback.
-
-3. Badge colours: your CSS forces ".vio-promo-badge, ::part(promotion-badge)" to background #9a0808 and color #fff
+2. Badge colours: your CSS forces ".vio-promo-badge, ::part(promotion-badge)" to background #9a0808 and color #fff
    with !important. Remove "background" and "color" from that rule (keep the rest if you like). Each promotion has
    the brand's own colours, and the SDK paints them.
+
+3. Check on the test copy: pages with Vio products load with no console errors, requests to events.vio.live carry
+   "sdk_version":"0.46.5", and promotion badges, where there are any, are no longer forced to red.
+
+4. Send part B to the production Replit agent word for word. It does not know this conversation, so everything it
+   needs must be in what you send. Add, from the test copy, the markup of a marked product card and the CSS rule as
+   you left it in step 2, so it can copy them.
+
+PART B - for the production Replit agent (live site www.moteoglivsstil.no)
+
+1. Bump @vio-live/web-sdk to 0.46.5 (exact) on the live site:
+   npm i --save-exact @vio-live/web-sdk@0.46.5
+   No code changes are needed for the bump. The live site is still on 0.44.1, so it also gets what the test copy
+   already has: the brand's promotions on product cards and on the product page, "Dine rabatter" and "Du sparer" in
+   the cart, and the free shipping lines.
+
+2. Product cards must be marked as on the test copy (if the card component is shared, this is already done): on
+   every .seo-product-card, data-vio-product-id="<Vio product id>" and data-vio-sponsor-id="<brand id>"; on its
+   .price element, data-vio-price. Keep rendering your price as today: it is the fallback. The test copy agent
+   attaches its markup as a reference.
+
+3. Badge colours: if your CSS forces ".vio-promo-badge, ::part(promotion-badge)" to a background or a color, remove
+   those two properties. Each promotion has the brand's own colours, and the SDK paints them.
 
 4. Create the article on the live site, on the production surface the live site already uses:
    - data-vio-campaign="5" on the article container, and a new contentId of its own (not 193: that one belongs to
@@ -1071,8 +1092,8 @@ production). There is no article for it yet: please create it. The SDK version i
      - Kjoler: 421856, 422680, 422694, 422695, 422696, 422699, 422700
      - Fottøy: 422679, 422683, 422688, 422689
      - Accessories: 422684, 422687
-   - keep titles, images and prices as you render them. Vio adds the badges, the campaign prices and, when the
-     campaign has it switched on, the banner at the top;
+   - keep titles, images and prices as you render them. Vio adds the badges, the campaign prices, the brand's
+     price lines and the banner at the top;
    - do not write promotions into the article text (names, percentages or dates): Vio shows the live ones and
      removes them when they end;
    - keep it unlisted (not on the front page, in category lists or in the sitemap) until we confirm. We test it
@@ -1092,6 +1113,9 @@ production). There is no article for it yet: please create it. The SDK version i
    - only Vipps is offered; no console errors;
    - requests to events.vio.live carry "sdk_version":"0.46.5".
 
-6. Report: the article URL, the SDK version on the live site and on the test copy, and screenshots of a card with
-   the badge, of one without, and of the cart in both cases.
+6. Report back: the article URL, the SDK version on the live site, and screenshots of a card with the badge, of a
+   reduced card without it, and of the cart in both cases.
+
+YOUR REPORT (test copy agent): the SDK version on the test copy and a screenshot of a badge there, plus the
+production agent's report as it sent it.
 ```
