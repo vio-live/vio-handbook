@@ -1414,3 +1414,37 @@ If any card still shows "VILLOID", find where that card or the server copy takes
 product.brand first, the sponsor name only when it is empty. Keep the article unlisted, and send a screenshot of the
 first row of Villoid cards.
 ```
+
+## SDK 0.48.1: la línea con promoción tacha el «Opprinnelig» (8/12) — texto para los dos Replit
+
+> [claude, 2026-12-08] Michael, tras su pedido real en el artículo de Villoid: la ficha dice «Opprinnelig 1 299 Kr» y la
+> línea del carrito tachaba 899 Kr (el precio actual), y «Du sparer» da 333,50 (EKSTRA25 + envío), no los ~885 contra
+> el «Opprinnelig». Angelo eligió que la línea tache el «Opprinnelig» como la ficha y que «Du sparer» no cambie (el
+> 26/11 había quitado sumar la rebaja de la tienda). Reproducido en QA: el carrito sí manda `compare_at_incl_taxes`;
+> solo `renderPromotionLinePrice` lo ignoraba. vio-web-sdk#202 (arreglo) y #203 (release 0.48.1). La 0.48.1 incluye la
+> 0.48.0 (reel); un artículo sin reel no tiene que hacer nada por ella. Publica Angelo: 0.48.0 y luego 0.48.1.
+
+```
+Vio has published @vio-live/web-sdk 0.48.1 (it includes 0.48.0). On the articles the only visible change is in the
+cart: a line with the brand's promotion now strikes the product's original price ("Opprinnelig"), as the product page
+shows it, instead of its current price: "1 299 Kr" struck and 674,25 Kr, where it said "899 Kr" struck. The rest of
+0.48.0 is about <vio-reel>: a page without a reel needs nothing.
+
+1. Check that npm has it: npm view @vio-live/web-sdk version must say 0.48.1 (if it still says less, wait a few
+   minutes). Then bump (exact):
+   npm i --save-exact @vio-live/web-sdk@0.48.1
+   No code changes are needed.
+
+2. Checks with ?vio_internal=1 — production: the Villoid article (id 200, /mote/shoppingtips/villoid-vinterens-favoritter);
+   test copy: /mote/shoppingtips/promo-test-desember-qa. Do not complete any purchase, and keep the Villoid article
+   unlisted.
+   - add "Mari Wool Sweater - Dark Brown" and "Enelin Sl Cardigan 7442 - Buttercream" to the cart: the lines read
+     "1 299 Kr" struck and 674,25 Kr, and "499 Kr" struck and 239,25 Kr, each with its EKSTRA25 chip;
+   - the totals as before: Sum 1 218 Kr, Kampanje (EKSTRA25) -304,50 Kr, Frakt Gratis, Du sparer 333,50 Kr, Totalt
+     fra 913,50 Kr;
+   - "Til kassen": the order summary shows the same two struck prices;
+   - a line without a promotion looks as before; the Careless and No7 articles look as before;
+   - no console errors; requests to events.vio.live carry "sdk_version":"0.48.1".
+
+Publish, and report: the sdk_version the site sends after publishing, and a screenshot of the cart with the two lines.
+```
