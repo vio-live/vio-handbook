@@ -1388,3 +1388,29 @@ or a promotion look exactly as before; plain prices on the other articles use th
 the JSON-LD price is still 1599. Keep the Villoid article unlisted. Publish, and send a screenshot of the W Disquette
 card.
 ```
+
+## Marca de cada producto en las tarjetas (8/12) — sin cambios en Replit, solo comprobar
+
+> [claude, 2026-12-08] Angelo pidió que las tarjetas del artículo de Villoid muestren la marca de cada producto (p. ej.
+> «UGG») y no «VILLOID». Los productos de Shopify no traían marca: products#79/#80 la toman del `vendor` de la tienda
+> y la release products#81 la llevó a prod el 8/12; los productos existentes se reimportaron (496 de 501 con marca;
+> los 25 del artículo de Villoid, todos). **En Replit no hace falta código:** su bloque ya pinta la marca del producto
+> de Vio y solo cae al nombre del vendedor cuando viene vacía (`VioProductsBlock`: `brand: n.brand?.trim() || a`; la
+> tarjeta «careless»: `$.brand || e.sponsorName`). Por eso salía «VILLOID». Al 8/12 la SDK en la web real ya recibe
+> la marca (snapshot con «Francis Lace Mini Dress - Black» → «Love Lolina»). Texto por si las tarjetas no cambian:
+
+```
+Vio now sends each product's brand (product.brand) for the Villoid products in production; until today it was empty,
+which is why the cards fell back to the sponsor name "VILLOID". Your card code already prefers product.brand, so no
+code change should be needed.
+
+Check on the Villoid article (id 200, /mote/shoppingtips/villoid-vinterens-favoritter) with ?vio_internal=1, after
+your server-side product cache has refreshed (or clear it):
+- the cards show the product's brand above the title: "W Disquette - Chestnut" -> UGG, "Francis Lace Mini Dress -
+  Black" -> LOVE LOLINA, "Shearling Low Velcro - Grey" -> INUIKII;
+- the same in the server-rendered HTML ("view source"), so nothing changes when React mounts;
+- the Careless and No7 articles look exactly as before.
+If any card still shows "VILLOID", find where that card or the server copy takes the brand from and make it use
+product.brand first, the sponsor name only when it is empty. Keep the article unlisted, and send a screenshot of the
+first row of Villoid cards.
+```
