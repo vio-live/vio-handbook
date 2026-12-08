@@ -1258,3 +1258,45 @@ artikkelen"; the 25 product images have "Gratis frakt" at the bottom left, and t
 price; the Careless and No7 articles look exactly as before. Keep the article unlisted. Publish, and send screenshots
 of the cover and of two cards.
 ```
+
+> [claude, 2026-12-08] La copia de QA seguía en la 0.46.5 (no hizo la parte A de la 0.47.0) y su función del modo
+> «campaign» solo mira el código de campaña. Para el pedido de prueba, la campaña 37 de QA quedó como la 5 de prod: sin
+> código (ALLERFRAKT apagado) y con Posten en los 14 productos del artículo. Sin código, la copia perdió la pastilla verde
+> y el tag de las fotos. Angelo quiere QA exactamente como prod. Texto para el Replit de QA:
+
+```
+Test copy: make the test article look and behave exactly like the live Villoid article
+
+Since this morning, test campaign 37 works like the live campaign 5: it has no discount code any more (ALLERFRAKT is
+off), and Vio makes the brand's Posten free in the campaign. Your copy is still on SDK 0.46.5 and only knows the code,
+so the test article lost its green "Gratis frakt bare i artikkelen" pill and the "Gratis frakt" on the product images.
+Do not change anything in Vio or in the campaign settings.
+
+1. Bump the SDK (exact). Check first that npm view @vio-live/web-sdk version says 0.47.0:
+   npm i --save-exact @vio-live/web-sdk@0.47.0
+
+2. The function that decides the "campaign" mode of an article's vioDiscount (it looks at
+   Vio.bootstrapCache.campaigns[...].primarySponsor / secondarySponsors and their discount) must also return true when
+   the campaign gives free shipping, exactly as on the live site:
+     const free = Vio.campaignFreeShipping(sponsorId, { campaignId })
+     free && free.countries.includes('NO')
+   (code check first, as now; if it is false, this one).
+
+3. Leave as they are:
+   - the green tag next to the price (vio-free-shipping-<id>): it keeps showing only for a shipping rate that costs 0,
+     so on this article it does not show;
+   - the article's data: vioDiscount { "mode": "campaign", "label": "Gratis frakt", "field": true, "code": null } and
+     showCta: false on its product blocks. Both are already right.
+
+Checks on /mote/shoppingtips/promo-test-desember-qa with ?vio_internal=1. Do not complete any purchase: we place one
+controlled test order ourselves.
+- the cover shows "-25 % · EKSTRA25" and, under it, the green "Gratis frakt bare i artikkelen";
+- every product image has the green "Gratis frakt" at its bottom left; no "Se mer" buttons; no green tag next to the
+  price;
+- open "Francis Lace Mini Dress - Black" (420307): a green "Gratis frakt" line under the price, without any code name;
+- cart with that dress and "Hennie Puffer Belt Jacket - Black" (420310): "Dine rabatter" shows EKSTRA25 -279.75 and a
+  "Gratis frakt" row; in the checkout, Posten is free and Helthjem costs 39 kr;
+- only Vipps is offered; no console errors; requests to events.vio.live carry "sdk_version":"0.47.0".
+
+Publish, and report: the SDK version on the test copy, and screenshots of the cover, two cards and the cart.
+```
