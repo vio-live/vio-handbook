@@ -1356,3 +1356,35 @@ Vio has published @vio-live/web-sdk 0.47.1 (the live site serves 0.47.0 today): 
 Publish the live site, and report: the sdk_version the live site sends after publishing, and a screenshot of
 "Frakt & retur" open on 422701.
 ```
+
+> [claude, 2026-12-08] Angelo, en el artículo de Villoid en prod: «W Disquette - Chestnut» sale «1599 kr» y el resto
+> «2 239 Kr». El importe es dinámico (sale de Vio en cada carga), pero las tarjetas sin rebaja ni promoción las escribe la
+> web con su formateador (`${importe} kr`, sin separador de miles); las que llevan rebaja o promoción las pinta la SDK
+> (`formatPrice`, «1 599 Kr»). Texto para el Replit (vale igual para la copia de QA):
+
+```
+Fix: Vio product prices on the cards must be written exactly like the Vio SDK writes them
+
+On the Villoid article (id 200), "W Disquette - Chestnut" shows its price as "1599 kr", while every price the SDK
+paints reads like "2 239 Kr" (thousands separated by a space, "Kr" with a capital K). The amount is right and already
+comes from Vio on each load: keep it that way. Change only how the number is written; never hardcode a price.
+
+1. Your function that formats Vio card prices (today it returns `${amount} kr` for NOK; it is used for the card price,
+   the original price and the price of the chosen size) must write them as the SDK's formatPrice does:
+   - amount.toLocaleString('nb-NO', { minimumFractionDigits: d, maximumFractionDigits: d }), with d = 0 when the
+     amount has no øre (Math.round(amount * 100) % 100 === 0) and 2 otherwise;
+   - every non-breaking or narrow space in the result becomes a normal space;
+   - then a space and "Kr" for NOK and DKK; other currencies keep their code after the number.
+   Examples: 1599 -> "1 599 Kr", 499 -> "499 Kr", 349.5 -> "349,50 Kr".
+   If importing formatPrice from "@vio-live/web-sdk" does not pull the SDK into the first bundle the page loads, use
+   it directly; otherwise write the equivalent as above.
+2. Use the same format wherever the server writes those prices into the HTML (server-rendered cards), so the first
+   paint and the hydrated card read the same.
+3. The structured data (JSON-LD Offer price) must still get the plain number (1599): check that it still parses the
+   new format.
+
+Checks with ?vio_internal=1: on the Villoid article, "W Disquette - Chestnut" reads "1 599 Kr"; the cards with a sale
+or a promotion look exactly as before; plain prices on the other articles use the same format; in the page source
+the JSON-LD price is still 1599. Keep the Villoid article unlisted. Publish, and send a screenshot of the W Disquette
+card.
+```
