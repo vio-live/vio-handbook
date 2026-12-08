@@ -1329,3 +1329,30 @@ now; do not send anything to the production agent yet.
 
 Publish, and report: the SDK version on the test copy and a screenshot of "Frakt & retur" open on 420307.
 ```
+
+> [claude, 2026-12-08] Angelo pasa la 0.47.1 a la vez a QA y a prod: el cambio solo toca «Frakt & retur», está
+> comprobado en local contra QA y la web en vivo ya sirve la 0.47.0 (con `campaignFreeShipping`). Texto para el Replit
+> de prod:
+
+```
+Vio has published @vio-live/web-sdk 0.47.1 (the live site serves 0.47.0 today): on the product page, the
+"Frakt & retur" fold now shows the delivery the campaign makes free ("29 Kr" struck, "Gratis", on a green row with a
+"Bare i artikkelen" pill). Only a version bump.
+
+1. Check that npm has it: npm view @vio-live/web-sdk version must say 0.47.1 (if it still says 0.47.0, wait a few
+   minutes). Then bump (exact):
+   npm i --save-exact @vio-live/web-sdk@0.47.1
+   No code changes are needed.
+
+2. Checks on the Villoid article (id 200, /mote/shoppingtips/villoid-vinterens-favoritter, data-vio-campaign="5")
+   with ?vio_internal=1. Do not complete any purchase, and keep the article unlisted.
+   - open product 422701 and open "Frakt & retur": the Posten row is green, shows 29 Kr struck and "Gratis", and has a
+     green "Bare i artikkelen" pill under its name; Helthjem shows 39 Kr as before;
+   - add 422701 to the cart, open another product of the article: its "Frakt & retur" shows the same;
+   - everything else as before: cover pill, "Gratis frakt" on the product images, no "Se mer";
+   - on the Careless and No7 articles, "Frakt & retur" looks exactly as before (no green row);
+   - no console errors; requests to events.vio.live carry "sdk_version":"0.47.1".
+
+Publish the live site, and report: the sdk_version the live site sends after publishing, and a screenshot of
+"Frakt & retur" open on 422701.
+```
