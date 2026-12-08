@@ -1224,3 +1224,37 @@ gives free shipping:
 Checks with ?vio_internal=1: on the Villoid article all 25 cards show the green "Gratis frakt" tag; the Careless and
 No7 articles look exactly as before. Publish the site, and report back with a screenshot of two Villoid cards.
 ```
+
+> [claude, 2026-12-08] Angelo, sobre el artículo de Villoid en prod (id 200): quiere «Se mer» escondido, el tag de envío
+> gratis abajo en la imagen del producto (no junto al precio) y en el cover «Gratis frakt bare i artikkelen», como en la
+> copia de QA (artículo 153). Diferencias encontradas: el 153 tiene `vioDiscount: { mode: "campaign", label: "Gratis
+> frakt" }` y `showCta: false` en sus bloques; el 200, `vioDiscount: null` y los bloques sin `showCta`. Y el modo
+> «campaign» de la web solo cuenta si el sponsor tiene código de campaña (camino 1); la campaña 5 va por el camino 2. El
+> tag junto al precio del texto anterior sobra. Texto para el Replit de prod:
+
+```
+Villoid article (id 200, /mote/shoppingtips/villoid-vinterens-favoritter): make it work like the test copy article
+(promo-test-desember-qa, id 153)
+
+1. Undo the previous change: take the campaign check out of the green "Gratis frakt" tag next to the price
+   (vio-free-shipping-<id>). That tag goes back to exactly what it did before (only a shipping rate that costs 0).
+
+2. Hide "Se mer" on the cards: showCta: false on the 5 product blocks of the article, as on the test copy.
+
+3. Set the article's vioDiscount as on the test copy: { "mode": "campaign", "label": "Gratis frakt", "field": true,
+   "code": null }.
+
+4. Today the "campaign" mode only counts when the campaign has a discount code for the sponsor (the function that
+   looks at bootstrapCache.campaigns[...].primarySponsor / secondarySponsors and their discount). Campaign 5 has no
+   code: Vio makes the brand's Posten free in the campaign. Make that function also return true when
+     const free = Vio.campaignFreeShipping(sponsorId, { campaignId })
+     free && free.countries.includes('NO')
+   Nothing else needs to change: with it, the cover shows the green "Gratis frakt bare i artikkelen" pill under
+   "−25 % · EKSTRA25", and the article gets data-vio-free, so every product image shows the green "Gratis frakt" at
+   its bottom left (your existing CSS).
+
+Checks with ?vio_internal=1: no "Se mer" buttons; the cover shows "−25 % · EKSTRA25" and "Gratis frakt bare i
+artikkelen"; the 25 product images have "Gratis frakt" at the bottom left, and there is no green tag next to the
+price; the Careless and No7 articles look exactly as before. Keep the article unlisted. Publish, and send screenshots
+of the cover and of two cards.
+```
