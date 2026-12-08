@@ -1300,3 +1300,32 @@ controlled test order ourselves.
 
 Publish, and report: the SDK version on the test copy, and screenshots of the cover, two cards and the cart.
 ```
+
+## SDK 0.47.1: «Frakt & retur» con el envío gratis de la campaña (8/12) — texto para el Replit de QA
+
+> [claude, 2026-12-08] Angelo, con el artículo de Villoid en prod: la ficha «no muestra las opciones reales de villoid
+> de envio, y no pone que es gratis»; quiere «Gratis» en el tipo de envío y «solo en el artículo», llamativo. La 0.47.1
+> (vio-web-sdk#199/#200) pinta en «Frakt & retur» el envío que da gratis la campaña: «~~29 Kr~~ Gratis» en fila verde
+> con la pastilla «Bare i artikkelen», con el carrito vacío o con líneas. Las opciones reales de Villoid (7, con tramo
+> en 1.000 kr) no se añaden hoy: Vio sigue con Posten y Helthjem. Primero QA; el texto de prod va tras revisarlo.
+
+```
+Vio has published @vio-live/web-sdk 0.47.1: on the product page, the "Frakt & retur" fold now shows the delivery the
+campaign makes free ("29 Kr" struck, "Gratis", on a green row with a "Bare i artikkelen" pill). Test copy only for
+now; do not send anything to the production agent yet.
+
+1. Check that npm has it: npm view @vio-live/web-sdk version must say 0.47.1 (if it still says 0.47.0, wait a few
+   minutes). Then bump (exact):
+   npm i --save-exact @vio-live/web-sdk@0.47.1
+   No code changes are needed.
+
+2. Checks on /mote/shoppingtips/promo-test-desember-qa with ?vio_internal=1. Do not complete any purchase.
+   - open "Francis Lace Mini Dress - Black" (420307) and open "Frakt & retur": the Posten row is green, shows 29 Kr
+     struck and "Gratis", and has a green "Bare i artikkelen" pill under its name; Helthjem shows 39 Kr as before;
+   - add the dress to the cart, open another product of the article: its "Frakt & retur" shows the same;
+   - everything else as before: cover pill, "Gratis frakt" on the product images, no "Se mer";
+   - the other test articles look as before;
+   - no console errors; requests to events.vio.live carry "sdk_version":"0.47.1".
+
+Publish, and report: the SDK version on the test copy and a screenshot of "Frakt & retur" open on 420307.
+```
