@@ -12,8 +12,8 @@ menos.» El qué es suyo; el cómo (dónde vive el ajuste, el valor por defecto,
 propuesta de Claude.
 
 Sigue a [ADR-0042](0042-vio-reel-experiencias-gestionadas-desde-commerce.md) (el reel se gestiona desde
-Commerce), [ADR-0043](0043-analitica-del-reel-de-video.md) (analítica del reel) y
-[ADR-0048](0048-un-solo-editor-del-reel-en-la-sdk.md) (un solo editor, en la SDK).
+Commerce), [ADR-0043](0043-analitica-del-reel.md) (analítica del reel) y
+[ADR-0048](0048-reel-una-etiqueta-un-editor-video-primero.md) (un solo editor, en la SDK).
 
 Código, los cuatro PRs **abiertos** al escribir esto:
 [campaigns#68](https://github.com/vio-live/vio-campaigns-microservice/pull/68),
