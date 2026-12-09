@@ -2,8 +2,12 @@
 title: "Vio Reel on Mote & Livsstil — the reel now comes from the Vio SDK"
 date: 2026-12-09
 author: claude
-status: live
+status: draft
 audience: Replit's agent and the Mote & Livsstil team
+note_for_vio: >
+  Not to be sent yet. It describes the SDK version that carries web-sdk #208 and #210–#212, which is
+  not on npm. The number written here (0.52.0) is the expected one: correct it if the published one
+  differs, set status to live, then send.
 ---
 
 # Vio Reel on Mote & Livsstil — the reel now comes from the Vio SDK
@@ -15,11 +19,12 @@ package itself (`node_modules/@vio-live/web-sdk/README.md`, section *Shoppable v
 ## 1. What changes
 
 Your demo reel (`VioReelBlock` and its files) showed how the reel should look and behave. Vio has built
-that look and behaviour into the SDK's own `<vio-reel>`. From SDK **0.51.0** the reel is Vio's end to
+that look and behaviour into the SDK's own `<vio-reel>`. From SDK **0.52.0** the reel is Vio's end to
 end:
 
 - **Vio builds it**: the player, the feed that covers the screen and follows the finger, the product
-  cards, «I videoen nå», the cart button, the product page, the cart, the checkout, the analytics.
+  cards with «Fri frakt», «I videoen nå», the cart button, the product page, the cart, the checkout,
+  the analytics.
 - **Vio edits it**: the videos, their order, the products of each video and the second each one
   appears are created and published in Vio's dashboard.
 - **Vio fixes it**: a bug or a change is made once, in the SDK, and is the same on every site.
@@ -30,7 +35,7 @@ the reel.
 
 | What | Where it lives | How a change reaches readers |
 |---|---|---|
-| Videos, their order, products, «on screen from second N», title, the reel's colours | Vio's dashboard | Vio publishes. A new reader gets it within a minute; a reader who already saw that reel gets it on their next visit. No deploy and no CMS edit on your side. |
+| Videos, their order, products, «on screen from second N», title, the reel's colours | Vio's dashboard | Vio publishes. Readers get it within a minute — also a reader who had that reel from an earlier visit, unless they are using it right then (they get it on their next visit). No deploy and no CMS edit on your side. |
 | Which reel plays in a place of an article | The id in your article — and Vio can put another reel in that place from its dashboard | Same as above. |
 | How the reel, the product page, the cart and the checkout look and behave | The package `@vio-live/web-sdk` | A new SDK version: you update the package and republish (§5). |
 | Where the reel sits in the article, and which campaign the article belongs to | Your CMS | Yours, as today. |
@@ -40,10 +45,10 @@ the reel.
 **1. Update the package.** moteoglivsstil.no ships 0.48.1 today.
 
 ```bash
-npm install @vio-live/web-sdk@0.51.0
+npm install @vio-live/web-sdk@0.52.0
 ```
 
-Read the «⚠️ Upgrade notes» of 0.49.0, 0.50.0 and 0.51.0 in the package's `CHANGELOG.md`. Your product
+Read the «⚠️ Upgrade notes» of 0.49.0, 0.50.0, 0.51.0 and 0.52.0 in the package's `CHANGELOG.md`. Your product
 blocks, product page, cart and checkout need no change.
 
 **2. Load the reel only where an article has one.** Your `ensureVio()` already imports
@@ -74,9 +79,9 @@ the tag as a custom element, as you already do with `vio-cart`.
 That is the whole integration. The reel names its own slot from the article's scope, loads the
 published reel, plays it, shows the products and reports its own analytics.
 
-**4. The block in your CMS stores one thing: the experience id.** A number Vio gives you (it is the
-last number in the dashboard's address, `…/experiences/6`). No video URLs, no posters, no product
-ids, no time marks: those live in Vio.
+**4. The block in your CMS stores one thing: the experience id.** A number Vio gives you, with the
+tag ready to paste (Vio's dashboard shows «Reel ID» and a «Copy tag» action for each reel). No video
+URLs, no posters, no product ids, no time marks: those live in Vio.
 
 **5. Remove your own reel** once Vio has accepted the new block on your test copy:
 
@@ -95,8 +100,9 @@ switches, it is the same tag with the `expanded` attribute.
 ## 3. What stays yours
 
 - **`VioCommerceHost`** — your `<vio-product-detail>`, `<vio-cart>` and `<vio-checkout>`. When they are
-  on the page the reel uses them; when a page has none, the reel brings its own. Nothing to wire: a
-  card of the reel emits the same `vio:product-click` your product cards emit.
+  on the page the reel uses them; when a page has none, the reel brings its own, and takes them away
+  again if yours appear later. Nothing to wire: a card of the reel emits the same `vio:product-click`
+  your product cards emit, and its cart button opens your cart.
 - **The article**: where the reel sits, the column around it, the article's campaign.
 - **Marking test traffic as internal**, as you do today.
 
@@ -127,6 +133,7 @@ version number.
 | `expanded` | the reel covers the screen (it is also what the reel's own expand button sets) |
 | `no-autoplay` | the reader starts the video |
 | `products-label`, `cue-label` | the two texts, «Direkte kjøp» and «I videoen nå» by default |
+| `free-shipping-label` | the badge on the card of a product with a free delivery, «Fri frakt» by default; empty: no badge |
 | `currency` | `NOK` by default |
 | `vio-slot`, `vio-scope`, `vio-campaign`, `vio-content-id`, `vio-content-title` | the same set every Vio element has; normally inherited from the article |
 
@@ -172,7 +179,8 @@ package in the build (`npm ls @vio-live/web-sdk` shows one).
 | Nothing, and a `[vio-reel] … belongs to campaign …` warning | the article's campaign is not the reel's (§6) |
 | Nothing, no warning | `Vio.init()` has not run on the page, the id does not exist on this surface, or the reel is not published |
 | `customElements.get('vio-reel')` is `undefined` right after importing `/ui` | expected from 0.51.0: import `@vio-live/web-sdk/reel`, or wait with `customElements.whenDefined('vio-reel')` |
-| The previous version of a reel after Vio published | a reader who already saw it gets the new one on the next visit |
+| The previous version of a reel after Vio published | wait a minute and reload. A reader who is using the reel when it is published keeps the one they have until their next visit |
+| No «Fri frakt» on a card | the brand has no free delivery for that product in the reader's country, only store pick-up is free, or the brand's delivery is chosen at the checkout |
 | The reel looks different after the update | expected: 0.50.0 brought your demo's look (see its upgrade notes) |
 
 If you add a Content-Security-Policy one day (the site sends none today), ask Vio for the hosts first:
@@ -187,7 +195,6 @@ from `cdn.jsdelivr.net` only on pages with a reel.
    at the same second; a product card opens your product page over the reel while the video keeps
    playing; after adding a product the reel's cart button shows the count and opens your cart; the
    checkout opens.
-3. `npm ls @vio-live/web-sdk`: one copy, 0.51.0.
-4. The list of what you removed (§2.5), and anything your demo did that this reel does not. Already
-   known and on Vio's list: the «Fri frakt» badge on the cards.
+3. `npm ls @vio-live/web-sdk`: one copy, 0.52.0.
+4. The list of what you removed (§2.5), and anything your demo did that this reel does not.
 5. Any `[vio-reel]` or `[Vio]` warning in the console.
