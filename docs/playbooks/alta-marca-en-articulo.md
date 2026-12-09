@@ -59,6 +59,14 @@ kubectl --context vio-commerce-prod-sc exec $P -c users -- rm -rf /usr/src/app/a
 
 En QA: `--context kubernetesqa-sc` y `ENV_FILE=/usr/src/app/.env.local`. QA se apaga de 23:00 a 06:30 UTC.
 
+Un script autocontenido (el `2c`, que no requiere `./_db`) va por la entrada estándar, sin copiar nada al pod:
+
+```bash
+kubectl --context vio-commerce-prod-sc exec -i $P -c users -- sh -c 'cd /usr/src/app && BRAND=<user_id> IDS=<ids> MODE=dry node -' < docs/playbooks/scripts/alta-marca/2c-woo-importar-desde-la-tienda.js
+```
+
+Pasar siempre `--context`: el contexto por defecto del portátil puede ser el de prod.
+
 ## 0. Datos de entrada (preguntar al empezar, de una vez)
 
 - **Marca:** usuario de Commerce (`user_id`) y tienda (Shopify o Woo, URL).
@@ -124,6 +132,22 @@ precio, stock de al menos 1, categoría y **`referralFee` de al menos 1**. Los d
 - **Un producto que no está en Vio** (Shopify, piloto de Villoid el 3/11): `POST http://products/shopify/import` con
   `{user: {id: <marca>}, ids: [<shopify product id>]}`. Trae variantes, stock e imágenes; después, `bulk` +
   `bulk-publish` como arriba.
+- **Un producto que no está en Vio (Woo)** (Faves, 9/12: 17 de 22): script `2c-woo-importar-desde-la-tienda.js` con
+  `BRAND`, `IDS` (ids de producto de Woo) y `MODE=dry`; cuando el listado cuadra, `MODE=apply` con `EDGE`.
+  - Hace lo mismo que el botón del plugin de la tienda: manda el registro corto a `POST <edge>/api/products/create-sqs`
+    con la credencial de la marca, y Vio lee el producto de la tienda, lo guarda con fotos, categorías y envío, y
+    escribe su id en la tienda (meta `vio-product-id`, lo que el plugin enseña como «Synced»).
+  - Ensayarlo antes en QA contra una tienda de prueba, comparando el registro (`DUMP=1`) con el que manda el plugin.
+  - **Precios:** se leen como los enseña la tienda, no del `sale_price` crudo. Un descuento de campaña puesto por un
+    plugin no está en el campo crudo (Faves: crudo 229/-, en la tienda 229/172). `EXPECT` coteja con la página.
+  - Llegan en Draft y con `referral_fee` 0: después, `bulk` + `bulk-publish`.
+  - `POST extensions/woo/import-products` no sirve para esto: importa el catálogo entero por páginas.
+- **`bulk-publish` responde 200 aunque no publique.** Hay que leer el mensaje de cada producto y releer `status`.
+- **Sin descripción no se publica** (el producto queda `active 0`). `bulk` no acepta descripción: se pone como lo haría
+  el plugin, `PUT <edge>/api/products/<id>` con `{description}` y la credencial de la marca. La marca tiene que
+  rellenarla también en su tienda, o el plugin volverá a mandar la vacía al guardar el producto (Faves, Kiss Lip Oil).
+- **Tope del plan:** el plan de la marca limita los productos publicados (`plan.options.skus`). En QA el «Free» para en
+  20 y `bulk-publish` rechaza el resto uno a uno; en prod el mismo plan tiene 5000. Mirarlo antes de publicar muchos.
 
 ## 3. Envíos que entienda el 3PL de la marca
 
@@ -240,6 +264,23 @@ Angelo, desde el dashboard:
 - comparte la colección con el publisher (Aller = **1330**);
 - crea el canal del publisher y le conecta la colección;
 - crea la campaña en la surface (Mote & Livsstil = **1**) con la marca, la comisión y la fecha de fin.
+
+**Si Angelo pide que lo haga claude** (Faves, reels de diciembre, 9/12):
+- Compartir: `POST http://collections/collectionShared/join` con
+  `{data: {collection_id: "<id de la colección>", user_id: <publisher>}}`. Responde 200 con las colecciones del
+  publisher; comprobar la fila de `collection_shared` y las copias N/N en `custom_product`.
+- Canal y campaña: **la campaña no tiene ruta interna** (`POST /api/campaigns` del micro pide el token de Firebase del
+  publisher). Se hacen en el dashboard con la sesión del publisher, por sus pantallas: «New channel» (nombre → marca →
+  colección) y «New campaign» (surface, sponsor y **el canal nuevo**; sin fechas = desde ya y sin fin). El formulario
+  no pide comisión: queda en 15.
+- **Segunda campaña de la misma marca en la misma surface:** se puede. Antes de crearla, comprobar que
+  - la surface ya tiene otra campaña por defecto (`surface_campaign.is_default`) y el interruptor «Default campaign»
+    queda apagado: si no, `/v2/mobile/config` cambia de campaña principal;
+  - el artículo vivo de la marca declara su campaña (`data-vio-campaign` en sus bloques). Sin eso, la SDK busca «la
+    campaña del sponsor» y se queda con la más reciente: las ventas del artículo pasarían a la campaña nueva en los
+    informes.
+- El aviso «A second channel shares the API key…» del formulario ya no se cumple en prod: el canal nuevo sale con
+  su propia key en la config.
 
 **Cambiar la colección de una campaña sin el dashboard** (Villoid Dec26, 4/12):
 - Conectar: `POST http://api/channel/group` con `{data: {user_id: <publisher>, channel_id, channel_user_id,
