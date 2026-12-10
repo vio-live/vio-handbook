@@ -271,5 +271,11 @@ Arreglado como hace Shopify: el que no se combina va solo si ahorra más, y si n
   > del 6/12 (avisos `got packets out of order`). Impacto probable mayor que las promociones: sin la lista de métodos
   > shopcart rechaza también los pagos (ADR-0028) y `all-items` alimenta los productos de los canales. No se tocó nada
   > (sin reinicios ni despliegues); queda para Angelo decidir, p. ej. reiniciar `api`, y repetir run.sh después.
+  > [claude, 2026-12-10] Comprobado en prod a las 01:01 UTC: INCOMPLETO (`all_ok` false). En la tienda las dos EXPIRED
+  > (EKSTRA25 terminó el 10/12 00:30 UTC). PARTY25 sigue fuera de Vio (2 Livunn, sin aplicar ni sugerir, saving 0,
+  > subtotal 2278). EKSTRA25 no se pudo probar: shopcart rechaza la línea con `Variant (318665) is not a variant of
+  > product (422701)` (400), así que los ids fijos de Enelin en `check.js` ya no casan con el catálogo de Vio (la
+  > variante se habrá recreado al sincronizar). No es caché ni la promoción, por eso no se repitió a los 30 min. Carrito
+  > de pruebas vacío al acabar. No se tocó nada; falta actualizar el `variant_id` de Enelin y volver a lanzar run.sh.
 - Scripts y resultados en el scratchpad de la sesión (`combis/`, `combis/post/`, `combis/acciones/`, `combis/iva/`,
   `combis/pago-real/`, `combis/prod-vivo/`, `combis/regresion/`).
