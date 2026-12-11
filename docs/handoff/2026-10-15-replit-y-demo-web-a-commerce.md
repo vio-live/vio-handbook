@@ -1617,3 +1617,17 @@ Check with ?vio_internal=1, each test in a new private window, on an iPhone (Saf
 Report: the SDK version installed (npm ls @vio-live/web-sdk shows one copy, 0.52.0), the article URL, a screenshot of
 the first two sections on a phone, a screenshot of the cart after adding one product, and any warning you saw.
 ```
+
+> [claude, 2026-12-11] **Hecho en la copia de pruebas (publicada 11/12 ~13:05 UTC).** Lo montó el agente de Replit con
+> el texto de arriba; Claude lo condujo y lo publicó.
+> - Artículo: `https://mote-livsstil-hub-vio.replit.app/skjonnhet/trender/desemberfavorittene-fra-faves-qa?vio_internal=1`
+>   (Staging, campaña 38). Lo crea un importador de arranque que solo actúa en la copia de pruebas y donde está la
+>   conexión de Staging (como el de Boots). La conexión de desarrollo vuelve a quedar en Prod.
+> - Bloque nuevo «Vio reel (SDK)»: guarda solo el experience id y pinta `<vio-reel experience-id>`; carga
+>   `@vio-live/web-sdk/reel` solo ahí. El reel propio de la web (`vioRemoteReel`, `/demo/vio-reel`) no se tocó.
+> - Comprobado por Claude en el publicado: el reel 10 se reproduce con sus productos, la ficha abre, el carrito trae la
+>   brocha gratis y el envío gratis (−238), y con el reel en pantalla completa el carrito sale por encima.
+> - **Cambio de CSS de toda la web**: se quitó `z-index: 0` de `.seo-crossfade__app`. Con él, la ficha y el carrito de
+>   la página (nivel 1100) quedaban atrapados por debajo del reel ampliado (nivel 90). Villoid y Boots salen idénticos
+>   en las capturas del agente. **Al llevar el artículo a la web real hay que llevar también este cambio.**
+> - Pendiente para el SDK: la ficha dice «Frakt fra 59 Kr» aunque la campaña da envío gratis (el carrito sí lo muestra).
