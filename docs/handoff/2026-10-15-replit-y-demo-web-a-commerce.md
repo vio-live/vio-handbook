@@ -1448,3 +1448,172 @@ shows it, instead of its current price: "1 299 Kr" struck and 674,25 Kr, where i
 
 Publish, and report: the sdk_version the site sends after publishing, and a screenshot of the cart with the two lines.
 ```
+
+## Artículo de Faves, un reel por vídeo, en la copia de pruebas (11/12) — texto para el Replit de QA
+
+> [claude, 2026-12-11] Angelo: «ir avanzando con el artículo en Replit; después actualizamos el SDK para los bloques;
+> primero en QA, después en prod, para probar». Modelo (confirmado por Angelo): un reel = un vídeo con sus productos,
+> un bloque por reel; en pantalla completa, todos los reels de la página en un solo reproductor; el primer reel decide
+> pantalla completa, pistas y prueba A/B para todos.
+>
+> Datos de QA:
+> - campaña 38 «Faves Reels», marca 1347 «Faves Test», surface 13 «Mote Livestill Hub»; códigos de campaña
+>   bufferbrush (regalo) + gratisfrakt (envío gratis);
+> - reels 10–19, uno por vídeo, creados desde el reel 9 (cada uno con una media `url` al mismo HLS, sin volver a
+>   subir nada). El 10 lleva pantalla completa al cargar, pistas y la prueba `ab-20261211-7lhsgn` (A pantalla completa,
+>   B estándar); los demás, estándar. El reel 9 (los diez vídeos juntos) queda sin usar;
+> - la demo `vio-web` (`/artikkel/video-faves-reels`) ya usa los reels 10–19.
+>
+> Con la 0.52.0 de npm cada reel funciona por su cuenta: reproduce y se amplía con su botón, pero ignora el
+> reproductor y la prueba de Vio (sin pantalla completa al cargar, sin pistas, sin `experiment_exposure`). La unión en
+> un solo reproductor, las pistas y la prueba llegan con la próxima versión publicada (la publica Angelo).
+>
+> Prod, cuando toque: reels en prod (prod aún no tiene las rutas nuevas del reel), varios códigos por campaña en prod,
+> la web real a la versión que se publique, y los ids de prod (campaña y productos).
+
+```
+Please create a new shoppable article on the TEST COPY (mote-livsstil-hub-vio.replit.app, Vio staging) for the
+brand Faves: ten short beauty videos, each in its own block with a short text and its products right under it.
+Only the test copy: do not touch the live site. The same article goes to the live site later, with production ids,
+once we have tested it here.
+
+PART 1 - The reel comes from the Vio SDK
+
+1. Bump the SDK on the test copy to 0.52.0 (exact):
+   npm i --save-exact @vio-live/web-sdk@0.52.0
+   Read the "Upgrade notes" of 0.49.0 to 0.52.0 in the package's CHANGELOG.md. Your product blocks, product page,
+   cart and checkout need no change.
+
+2. Your reel block keeps storing one thing: the Vio experience id (as your remote reel block does today). Render it
+   with the SDK's own element instead of your player, inside the article's usual Vio context (data-vio-scope,
+   data-vio-scope-name and data-vio-campaign, exactly as your product blocks have today):
+
+     <vio-reel experience-id="123"></vio-reel>
+
+   React: import { VioReel } from '@vio-live/web-sdk/react/reel' -> <VioReel experienceId={123} />.
+   Load the reel's code only in the reel block, next to the imports your ensureVio() already does:
+     await import('@vio-live/web-sdk/reel')
+   An article without a reel must not import it.
+
+   The reel brings everything: the player, the product cards over the video, the product page, the cart and the
+   analytics, and it registers its own slot. Do not wrap it, copy it, style its inside (no shadowRoot queries, no
+   ::part(), no injected CSS), add buttons over it, fetch or cache experiences for it, or send analytics for it.
+   If something should look or behave differently, tell Vio: it is changed in the SDK.
+
+   Keep your own reel code for now; it is removed later, once the SDK block has been accepted on the test copy.
+
+PART 2 - The article
+
+Vio campaign 38 ("Faves Reels"), brand id 1347, on the staging surface the test copy already uses
+("Mote Livestill Hub").
+
+- Section: Skjønnhet. Breadcrumbs: Skjønnhet > Trender. Slug: desemberfavorittene-fra-faves-qa
+- Author: Silje Olsen, Innholdsprodusent (her usual photo).
+- data-vio-campaign="38" on the article container. Its own contentId (do not reuse another article's).
+- Title: Desemberfavorittene fra Faves – se dem i bruk
+- Ingress: Øyenskygge, mascara, bronzer, bryn, lepper og duft: vi har samlet månedens favoritter fra Faves i korte
+  videoer, så du ser farge, finish og teknikk før du bestemmer deg. Alt kan handles rett fra saken.
+- Main image: a gallery of these three, hosted as you host other article images:
+  https://faves.no/wp-content/uploads/2026/08/NUDE-BEAUTY-MYKONOS-EDP-PERFUME-2.webp
+  https://faves.no/wp-content/uploads/2026/10/VENDELA-BEAUTY-BRONZING-POWDER-2.webp
+  https://faves.no/wp-content/uploads/2026/08/NUDE-BEAUTY-LIP-OIL-ANGEL-2.webp
+  Caption: Duft og leppeolje fra NUDE Beauty og bronzer fra Vendela Kirsebom er blant månedens favoritter. Foto: Faves
+
+Body, in this order. Each video section is: heading (h2), paragraph, reel block, product block. Product block: your
+vioProducts block with sponsorId 1347, seller "Faves" and the product ids in this order; layout "carousel" when there
+are 3 or more products, "stack" (big single cards) with 1 or 2. Cards keep data-vio-product-id, data-vio-sponsor-id
+and data-vio-price on the price element, as in your other articles.
+
+  Paragraph: Desember er høysesong for julebord, gaveønsker og en sminkeveske som skal tåle litt mer enn ellers. Da er
+  det godt å vite hvilke produkter som faktisk holder det de lover.
+
+  Paragraph: Noen ting må rett og slett ses i bruk. Derfor har vi samlet korte videoer med månedens favoritter hos
+  Faves: øyenskygge, mascara og bronzer fra Vendela Kirsebom, og bryn, lepper, kinn og duft fra NUDE Beauty. Under hver
+  video ligger produktene, klare til å handles.
+
+  1. h2: Get ready with me: øyenskygge i stift
+     p: Øyenskygge i stiftform er det enkleste vi vet om en travel desembermorgen. Her bygges hele looken opp med
+        Vendela Kirsebom Eye Shadow Sticks i Vanilla Nude, Olive Smoke og Mulberry Mood, og fullføres med mascara,
+        bronzer, lipgloss og duft fra samme serie.
+     reel: experience-id 10
+     products (carousel): 420336, 420343, 420338, 420337, 420339, 420340, 420341
+
+  2. h2: Nyhet: Élégance Mascara
+     p: Den nye mascaraen fra Vendela Kirsebom kommer i en gyllen hylse som fortjener en fast plass i sminkevesken. Se
+        hvordan den legger seg på vippene.
+     reel: experience-id 11
+     products (stack): 420337
+
+  3. h2: Nyhet: Bronzer
+     p: Litt varme i ansiktet gjør mye i årets mørkeste måned. Vendela Kirseboms nye bronzer legges på med Bronzer &
+        Powder Brush, og alt får plass i sminkevesken fra samme serie.
+     reel: experience-id 12
+     products (carousel): 420339, 420344, 420342
+
+  4. h2: Shaping Brow Gel
+     p: En god brynsgel former brynene og holder dem på plass. Shaping Brow Gel fra NUDE Beauty er en av de små tingene
+        som gjør stor forskjell.
+     reel: experience-id 13
+     products (stack): 420345
+
+  5. h2: Kiss Lip Oil
+     p: Leppeolje er vinterens beste venn når kulden tørker ut leppene. Kiss Lip Oil fra NUDE Beauty i nyansen Angel
+        gir glans og pleie i ett.
+     reel: experience-id 14
+     products (stack): 420348
+
+  6. h2: To dufter: Saint Germain og Courage
+     p: To parfymer fra NUDE Beauty med hver sin personlighet. Se dem side om side og finn den som er deg – eller den
+        perfekte julegaven.
+     reel: experience-id 15
+     products (stack): 416114, 420347
+
+  7. h2: Mykonos
+     p: Mykonos fra NUDE Beauty er duften for deg som allerede drømmer om sommer.
+     reel: experience-id 16
+     products (stack): 420346
+
+  8. h2: Sculpting Wand Mauvy Matte
+     p: Kontur i flytende form, med applikatoren rett i tuben. Sculpting Wand fra NUDE Beauty i nyansen Mauvy Matte
+        gir form til ansiktet – se hvordan den blendes ut.
+     reel: experience-id 17
+     products (stack): 420350
+
+  9. h2: High Define Brow Pencil
+     p: For deg som vil fylle inn og tegne bryn hår for hår: High Define Brow Pencil fra NUDE Beauty i nyansen Ash
+        Brown, sett i bruk.
+     reel: experience-id 18
+     products (stack): 420351
+
+  10. h2: Cream Blush Cupid
+      p: Kremrouge gir kinnene en frisk glød, også i desember. Her legges Cream Blush i nyansen Cupid på med Double
+         Ended Buffer Brush fra NUDE Beauty.
+      reel: experience-id 19
+      products (stack): 420349, 420352
+
+  h2: Alt kan handles rett fra saken
+  p: Fant du noe du likte? Du legger produktene i handlekurven og betaler med Vipps uten å forlate saken, og
+     bestillingen sendes rett fra Faves.
+
+What Vio adds by itself (nothing to build): the brand's campaign gives a free gift (a Double Ended Buffer Brush) and
+free shipping with any purchase. Both appear in the cart as soon as a product is added. Only Vipps is offered.
+
+With 0.52.0 each reel plays on its own in the article and covers the screen with its own expand button. A later SDK
+version plays all the reels of an article as one feed when a reader opens one full screen, and takes the reel's
+full-screen setting and its first-time hints from Vio. That will need only the version bump.
+
+Staging is up 06:30-23:00 UTC on weekdays; outside those hours the products and the reels do not load.
+
+PART 3 - Check and report
+
+Check with ?vio_internal=1, each test in a new private window, on an iPhone (Safari) and an Android phone (Chrome):
+- every reel plays muted in the article, with its own products on the cards over the video;
+- the expand button makes a reel cover the screen; the close button brings the article back at the same place;
+- a product card (in the reel and in the product block under it) opens the product page;
+- after adding a product, the cart shows it plus the free brush ("Gratis") and free shipping;
+- the Vipps button opens Vipps test. Do not complete any purchase: we place the test order ourselves.
+- no [vio-reel] or [Vio] warnings and no errors in the console.
+
+Report: the SDK version installed (npm ls @vio-live/web-sdk shows one copy, 0.52.0), the article URL, a screenshot of
+the first two sections on a phone, a screenshot of the cart after adding one product, and any warning you saw.
+```
