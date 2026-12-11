@@ -45,9 +45,13 @@ los detalles del reel con Angelo en su teléfono, el colector, y revisar el trab
   emulados, uno de ellos con la mitad B guardada: todos abren a pantalla completa. Vuelta atrás: restaurar la
   revisión 1 del reel 1.
 - **Entrada suave en carrito y kasse:** [vio-web-sdk#226](https://github.com/vio-live/vio-web-sdk/pull/226),
-  **abierto, sin fusionar ni publicar**. Lo que llega cuando ya están abiertos (píldoras de los códigos, la
-  línea del regalo, filas de descuento, ahorro o envío, avisos y errores) se abre hasta su altura y aparece
-  poco a poco, en vez de saltar. Probado en WebKit y Chrome con los componentes reales y datos simulados.
+  fusionado a las 22:44 con el «fusiona y prepara la versión» de Angelo. Lo que llega cuando ya están abiertos
+  (píldoras de los códigos, la línea del regalo, filas de descuento, ahorro o envío, avisos y errores) se abre
+  hasta su altura y aparece poco a poco, en vez de saltar. Probado en WebKit y Chrome con los componentes
+  reales y datos simulados.
+- **SDK 0.55.0 preparada, sin publicar:** release
+  [#227](https://github.com/vio-live/vio-web-sdk/pull/227) fusionado en `main` (`56cbec7`) a las 22:46. Solo
+  lleva #226. npm sigue en 0.54.0 y el artículo en vivo también.
 - **Revisión del trabajo de la otra sesión** (varios códigos por campaña, quitar un código, carrito nuevo, lo
   que da un código): solo lectura, hallazgos pasados a esa sesión.
 
@@ -67,15 +71,15 @@ los detalles del reel con Angelo en su teléfono, el colector, y revisar el trab
   que los avisos esperen mientras algo tapa el reproductor.
 - En moteoglivsstil.no el rojo del precio rebajado es el del sitio (`#9a0808`), no el de Villoid (`#c40000`):
   el sitio fija `--vio-promo-price-color`. Recomendado dejarlo; sin respuesta.
-- #226 no se probó contra un backend: QA estaba dormido. Tampoco en un iPhone real.
+- La entrada suave (#226, 0.55.0) no se probó contra un backend: QA estaba dormido. Tampoco en un iPhone real.
 - No se comprobó si #76 (prueba de los avisos) está en la imagen de campañas de producción.
 - Sin lectores reales todavía: la lectura `reel` de producción responde vacía.
 - En el Mac de Angelo (Node 26) fallan 16 tests de la SDK también en `main` sin tocar
   (`klarna-confirm`, `cart-manager.quantity`, `vio-cart.stepper`): no dicen nada de un cambio.
 
 ## Next session
-- Angelo: fusionar #226 si le convence el vídeo de antes y después; entra en la siguiente versión de la SDK, y
-  Replit sube a ella.
+- Angelo publica la 0.55.0 en npm desde `main`; después Replit sube de 0.54.0 a 0.55.0 para que la entrada
+  suave llegue a los lectores. Comprobarla entonces en el artículo vivo.
 - Con lectores reales, leer los números del reel de producción y proponer (pantalla completa, avisos).
 - El pago de prueba con Vipps en el artículo vivo queda para mañana con Michael (lo lleva la otra sesión).
 - Pendientes de Angelo: los avisos y el diálogo de cookies; el rojo; si «el título» que pidió agrandar era el
