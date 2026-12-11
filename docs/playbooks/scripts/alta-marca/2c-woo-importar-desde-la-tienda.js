@@ -14,12 +14,17 @@ require('dotenv').config({ path: require('path').resolve('/usr/src/app', process
 const mysql = require('mysql2/promise'); const e = process.env;
 const B = Number(e.BRAND); const IDS = String(e.IDS || '').split(',').map((x) => Number(x.trim())).filter(Boolean);
 const APPLY = e.MODE === 'apply'; const EXPECT = JSON.parse(e.EXPECT || '{}'); /* optional: {wooId: [regular, sale]} as the shop's own pages show them */ const EDGE = String(e.EDGE || '').replace(/\/$/, '');
+// Woo REST devuelve `name` con entidades HTML («Lip &amp; Cheek»); Vio guarda el título en texto plano, como extensions
+// desde el 8/11 (89fc577). Sin esto, el 9/12 entraron títulos con «&amp;» a prod.
+const decodeEntities = (s) => String(s ?? '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const toDto = (p, currency) => {
   const regular = p.regular_price; const sale = p.sale_price;
   let amount = regular; let compareAt = '';
   if (sale && Number(sale) < Number(regular)) { amount = sale; compareAt = regular; }
   const dto = {
-    title: p.name, description: p.description,
+    title: decodeEntities(p.name), description: p.description,
     price: { amount, compareAt, currencyCode: currency },
     origin: 'WOOCOMMERCE', originId: p.id,
     images: (p.images || []).map((im, i) => ({ order: i, image: String(im.src).replace(/^http:\/\//, 'https://') })),
