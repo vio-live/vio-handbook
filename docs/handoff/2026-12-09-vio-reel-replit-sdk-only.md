@@ -123,7 +123,9 @@ version number.
 6. **No analytics of your own for it.** The reel declares its slot and reports its impressions, video
    events and product clicks.
 7. **Something should look or behave differently? Tell Vio.** It is changed in the SDK and reaches you
-   with the next version. Do not patch it locally, not even for a day.
+   with the next version. Do not patch it locally, not even for a day: no `pnpm patch` /
+   `patchedDependencies`, no `patch-package`, no edited copy of its `dist/`. Already carrying one?
+   Tell Vio, so the fix goes into the SDK and the patch can be dropped.
 
 ### What you may set
 

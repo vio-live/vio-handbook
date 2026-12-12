@@ -97,6 +97,13 @@ el kernel (ya está).
 > como no hay migración nueva, despacha el bump a los 12 micros solo. Comprobar después que `develop` de cada micro pina
 > la versión nueva. De noche QA está apagado: los deploys de develop salen rojos y se relanzan por la mañana.
 
+## Nota 2026-12-10 — el merge sin `[skip ci]` publica el kernel a medias
+
+> [claude, 2026-12-12] Con la feature de reseñas y especificaciones (package-database#42), el merge se hizo sin
+> `[skip ci]`. El run de push publicó la **1.0.299 con solo 4 de los 7 paquetes**. Arreglo: lanzar `pkg=all` (comando
+> de la nota anterior), que sacó la **1.0.300** con los siete y despachó el bump a los 12 micros. Si ya ha pasado,
+> no pines la versión a medias: espera a la siguiente completa y comprueba que cada micro la pina.
+
 ## Nota 2026-11-11 — deploys rojos por la descarga simultánea de imágenes
 
 > [claude, 2026-11-11] Con el bump a 1.0.291, 9 de los 12 deploys de QA salieron rojos con `Progress deadline

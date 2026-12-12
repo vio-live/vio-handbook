@@ -56,9 +56,13 @@ tienda; campaña **nueva, 15 %, sin fin**; los reels de prod **esperan** a que �
 
 ## Blockers / aprendido
 - Falta un vídeo de los que pasó Angelo: el de Chiron (`POSTET IG copy_C99E0A87…`, 4 productos, ya creados).
+  > [claude, 2026-12-12] Matiz: el vídeo de Chiron está en la hoja de Michael, pero el archivo nunca llegó; por eso
+  > no está en el artículo 202.
 - Kiss Lip Oil 07 Angel no tiene descripción larga en faves.no. Si Faves guarda ese producto en su tienda, el plugin
   volverá a mandar la descripción vacía: tienen que rellenarla allí.
 - El descuento de diciembre de faves.no lo pone un plugin de campañas: no está en el `sale_price` crudo.
+  > [claude, 2026-12-12] Corregido el 11/12: los precios de diciembre de faves.no son un `sale_price` fijo en Woo;
+  > el plugin de campañas no lo calcula aparte.
 - Una segunda campaña de la misma marca en la misma surface no cambia la atribución del artículo vivo porque sus 16
   bloques declaran `data-vio-campaign="4"` (visto en la página). Detalle y comprobaciones, en el
   [playbook](../../playbooks/alta-marca-en-articulo.md), pasos 2b y 6.
