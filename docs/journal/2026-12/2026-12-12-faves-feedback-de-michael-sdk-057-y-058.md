@@ -98,6 +98,18 @@ en UTC. La mañana está abajo, en [Mañana](#mañana).
   - la otra sesión, en móvil y ordenador: sobre el vídeo «−25%», el regalo y el contador, sin «Gratis frakt»; la
     tarjeta dice «Gratis frakt».
 
+- **Primer pedido real, de Michael** (17:47; comprobado leyendo la base, la Woo de Faves y el colector):
+  - pedido 4153 de Vio, campaña 10, artículo 202: Brow Pencil 187 kr, Brow Gel 134 kr, la brocha de regalo a 0;
+  - envío gratis (Posten, paquete en el buzón); total 321 kr;
+  - Vipps autorizó 321 kr, con los 59 kr del envío descontados;
+  - en la Woo de Faves es el pedido 142507, «Under behandling»: mismas líneas e IVA del 25 %, los dos códigos,
+    stock rebajado y los correos «Ny ordre» y de confirmación enviados;
+  - en analytics cuenta como 1 pedido y 321 kr de la campaña 10, pero sin atribuir a una visita, porque el
+    navegador no mandó eventos. Lo más probable es que abriera el enlace con `?vio_internal=1`. Angelo: lo
+    importante es que llegó a Faves; el resto de compradores no usará ese enlace.
+  - En la tabla `checkout`, el pedido figura con el total antes de descuentos (559 = 500 + 59). Lo cobrado está bien
+    en el pedido, en Vipps, en Woo y en analytics. Pendiente revisar quién lee ese campo.
+
 ## Decisions
 
 - **Contador:** en la ficha al abrirla, desde cualquier tarjeta; no en las tarjetas del artículo. En el vídeo se
@@ -131,7 +143,7 @@ en UTC. La mañana está abajo, en [Mañana](#mañana).
 - Angelo lo está mirando él mismo en el artículo; lo que quiera cambiar, mañana.
 - **Flecha sobre la foto de la ficha:** la ficha del SDK tiene su propia «›» sobre la foto. ¿Se quita como en las
   tarjetas? Sin respuesta.
-- **Pedido de prueba con Vipps** con Michael: paga él o Angelo.
+- Revisar quién lee `checkout.total_price`, que guarda el total antes de descuentos.
 - **Producto del regalo:** Commerce tiene que mandar `discount.giftProductId`. Es cambio de esquema más campaigns,
   lo lleva la otra sesión y necesita el OK de Angelo.
 - Limpiar worktrees viejos del SDK: `sdk-check-229`, `sdk-publish-0.56.0`, `sdk-publish-0.57.0`,
