@@ -112,6 +112,24 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     de vídeo por su cuenta, no porque se acabe el anterior;
   - no se puede separar deslizar de cerrar y bajar por el artículo: eso es lo que dirían los toques perdidos.
 
+- **SDK 0.58.1 en prod (20:13 UTC):** Angelo la publicó en npm a las 20:00. El agente de Replit subió `@vio-live/web-sdk`
+  a 0.58.1 en los dos `package.json`, el lockfile, la exclusión de `minimumReleaseAgeExclude` y la aserción de versión, sin
+  parche ni otros cambios (el primer `pnpm install` dio 404 mientras npm propagaba el paquete). Typecheck, tests y builds
+  pasan; republicado. Comprobado en vivo con WebKit (iPhone): el toque `reel_close` sale con `content_id`/`content_title`
+  y se envía al colector. Antes del arreglo se descartaba en el navegador.
+- **Por qué no convierte (análisis pedido por Angelo, ~21:30 Oslo):**
+  - El flujo funciona: recorrido en vivo reel → ficha → carrito (regalo y envío gratis) → Vipps, que muestra
+    «Faves.no, 134 kr». Sin `sdk_error` ni `checkout_error` en todo el día.
+  - Quien abre un producto se comporta como en los artículos anteriores: 1 de 46 añade al carrito.
+  - Lo anómalo es que casi nadie abre productos: el 4,4 % de las visitas, frente al 14–21 % de los cuatro artículos
+    anteriores (Careless 2, Faves 4, Boots 8, campaña 5), con la misma mezcla de tráfico (unos 60 % dagbladet.no, 40 % directo).
+  - El reel a pantalla completa al cargar lo ven 804 lectores, unos 7 s de media, en silencio (17 activan el sonido), y
+    23 abren el producto (2,7 %).
+  - Al cerrarlo, arriba quedan el titular y una foto que no se compra. El primer producto queda a unas dos pantallas, en
+    una página de unas 34 pantallas con 11 vídeos.
+  - Los bloques de producto bajo los vídeos: 28 sesiones deslizan y 11 abren.
+  - Con 46 aperturas, lo esperable eran 0–1 pedidos. El cero viene de las pocas aperturas, no de un fallo de compra.
+
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
@@ -125,3 +143,5 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
 
 - Si Michael quiere otro texto para la sección de Chiron, se cambia con el mismo tipo de parche en Replit.
 - Leer la prueba `ab-20261213-hgifbc` cuando cada mitad pase de 100 lectores.
+- Propuesto a Angelo, pendiente de su decisión: carrusel de productos con la oferta justo bajo el titular, y el reel 4
+  en Standard o detrás del carrusel. Con los toques ya llegando, medir mañana cuántos cierran el reel sin más.
