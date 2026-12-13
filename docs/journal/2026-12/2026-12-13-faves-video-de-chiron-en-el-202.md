@@ -99,7 +99,13 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     primero falla sin el arreglo. Typecheck y build limpios. La suite completa tiene 16 fallos que salen igual en `main`
     en esta máquina con Node 26 (mock de `fetch` en carrito y Klarna); no hay CI en el repo. Comprobado en vivo antes de
     escribirlo: el mismo toque con el artículo pasa el filtro del sitio y sin él no;
-  - falta: merge, versión 0.58.1, publicación en npm de Angelo y actualizar Replit.
+  - mergeada por mí con el OK de Angelo («Mergea»), y la versión 0.58.1 en
+    [vio-web-sdk#239](https://github.com/vio-live/vio-web-sdk/pull/239) (`main` en `700b944`). Falta: `npm publish` de Angelo
+    desde el worktree limpio `~/Documents/GitHub/vio-web-sdk-wt-reel-tap-content`, subir Replit a 0.58.1, republicar y
+    comprobar en `…/reel` que salen `taps[]`.
+- **Sin pedidos al cierre de la tarde:** 1.038 visitas, 1.017 ven Vio, 46 abren un producto, 1 llega a Vipps y deja caducar
+  el pago, 0 pedidos. El tráfico cae de unas 4 visitas por minuto (18:30–19:00 de Oslo) a 4 lectores entre las 20:00 y las
+  20:30: el empuje de dagbladet.no parece terminado. Propuesto a Angelo preguntar a Aller por el enlace y otro empuje.
 - **Lectura indirecta de si se pasa de vídeo** (todo el día; casi todo con pantalla completa al cargar):
   - el primer vídeo lo ven 804 lectores y solo 138 hasta el final; el segundo lo ven 460 (57 %);
   - la cadena sigue 460, 328, 246, 188, 152, 125, 103, con menos del 15 % de finales en cada vídeo. La mayoría pasa
