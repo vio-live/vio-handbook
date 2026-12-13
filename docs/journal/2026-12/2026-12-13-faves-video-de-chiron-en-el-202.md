@@ -59,19 +59,34 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     produktet»;
   - a las 18:09 UTC la lectura de la prueba ya repartía lectores reales: 3 en la A y 5 en la B, sobre los reels
     4, 5 y 11.
-- **Clics del carrusel:** en el carrusel de Replit (content `202`) hay 50 clics y solo 4 fichas vistas, mientras
-  que en los reels los clics y las fichas van 1 a 1. Abrir una ficha desde el carrusel sí manda `view_item` con
-  la campaña 10 y el producto correcto; pero cada apertura manda también `select_item` y `cta_click`, y cerrar la
-  ficha manda otro `cta_click`. Sin investigar todavía por qué el colector cuenta tan pocas fichas vistas.
-
+- **Fallo del carrusel encontrado y arreglado** (Angelo: «si investiga»; «Sí, arréglalo ya»):
+  - el desfase entre clics y fichas del carrusel (content `202`: 50 clics, 4 fichas) era una sola sesión: un
+    iPhone con Safari que tocó «Se mer» 46 veces en un minuto (16:55 UTC) sin que se abriera ninguna ficha. Los
+    otros cuatro lectores reales que usaron el carrusel o una tarjeta abrieron su ficha;
+  - causa, en el código del sitio en Replit: `VioCommerceHost` monta `<vio-cart>`, `<vio-checkout>` y
+    `<vio-product-detail>` solo al recibir `ml:vio-ready`, que la inicialización de Vio lanza una sola vez. Si
+    llega antes de que el componente escuche, la visita se queda sin ficha y «Se mer» manda el clic pero no abre
+    nada (solo la crea el reel del SDK si el lector toca antes un producto del vídeo). Afecta a las dos mitades
+    de la prueba y aceptes o no las cookies;
+  - reproducido en WebKit con perfil de iPhone y visitas nuevas marcadas como internas: la ficha faltaba en 3 de
+    8 cargas;
+  - arreglo del agente de Replit de prod, con pruebas, typecheck y build: `src/lib/vio.ts` recuerda que está
+    listo (`isVioReady()`) y `VioCommerceHost.tsx` lo mira al montar, y el `false` inicial ya no puede pisar un
+    `true` (más un test del aviso perdido). Republicado por mí; en vivo desde las 18:49 UTC;
+  - comprobado después: la ficha existe en 15 de 15 visitas nuevas y «Se mer» abre el producto correcto en todas
+    las probadas, en las dos mitades;
+  - de paso: en la analítica, «clic» es `select_item` y «ficha vista» es `view_item`. Abrir una ficha manda
+    además `cta_click`, que no cuenta como clic.
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
+- Decidir la prueba a las 20:15 de Oslo aunque el fallo del carrusel perjudicara antes a la mitad B (Angelo). Criterio
+  fijado antes de mirar: compras por lector asignado; si empatan, carrito por lector asignado; si siguen empatadas,
+  pantalla completa, que era lo que había.
 - Segunda posición y con sus productos (Angelo). Las marcas de tiempo y el texto de la sección (noruego) los puse
   yo; Angelo puede cambiarlos.
 
 ## Next session
 
 - Si Michael quiere otro texto para la sección de Chiron, se cambia con el mismo tipo de parche en Replit.
-- Mirar por qué el colector cuenta tan pocas fichas vistas desde el carrusel del artículo (50 clics, 4 fichas).
 - Leer la prueba `ab-20261213-hgifbc` cuando cada mitad pase de 100 lectores.
