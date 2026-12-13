@@ -157,6 +157,14 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     vídeo sube de 1.816 a 1.385 px.
   - La foto y su pie quedan tras la última sección, antes de «Skrevet av». `og:image` no cambia.
 
+- **Informe diario de la plataforma encendido para la campaña 10 (22:20 UTC, decisión de Angelo):**
+  - Lo encendí desde el dashboard, en la tarjeta «Daily report» del detalle de la campaña. Mismos destinatarios que
+    Villoid (Angelo y Michael), sin Cc, y Day 1 = 13/12.
+  - Comprobado: sigue encendido al recargar y «Preview PDF» del 13/12 sale bien («Dag 1», 3 páginas).
+  - El primero, el del 13/12, lo manda el CronJob `campaigns-report-daily` el 14/12 a las 06:00 UTC.
+  - Hasta ahora ningún informe cubría el 202. El PDF local de Faves de las 00:01 es de la campaña 4, el artículo de
+    noviembre, y el de la plataforma solo estaba encendido para la 5 y la 8.
+
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
