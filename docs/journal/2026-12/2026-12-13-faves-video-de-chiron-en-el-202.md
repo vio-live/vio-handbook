@@ -45,8 +45,8 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     a los 3 s.
 
 - **Tráfico (tarde):** Aller empezó a mandar lectores. A las 18:05 UTC el colector daba para la campaña 10, hoy:
-  915 páginas vistas del artículo (545 sesiones desde dagbladet.no, 370 directas), 83 clics en productos, 37 fichas vistas, 1 añadido al
-  al carrito y ninguna compra todavía.
+  915 páginas vistas del artículo (545 sesiones desde dagbladet.no, 370 directas), 83 clics en productos, 37 fichas
+  vistas, 1 añadido al carrito y ninguna compra todavía.
 - **Prueba A/B y tutorial en prod** (Angelo: «activa el AB test, y el tutorial»):
   - prueba `ab-20261213-hgifbc` en el reel 4, que es el primero de la página y por eso decide el reproductor
     (ADR-0057): mitad A a pantalla completa al cargar, mitad B en el artículo («Standard»), 50/50. Puesta por la
