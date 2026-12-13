@@ -130,6 +130,19 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
   - Los bloques de producto bajo los vídeos: 28 sesiones deslizan y 11 abren.
   - Con 46 aperturas, lo esperable eran 0–1 pedidos. El cero viene de las pocas aperturas, no de un fallo de compra.
 
+- **Cambios para que se abran más productos (Angelo: «ve con ambas»):**
+  - **Reel 4 en Standard (20:22 UTC):** con `reel-ops set 4 standard` y `publish 4`, que deja la revisión 5. Comprobado en
+    3 de 3 visitas nuevas que ya no se abre a pantalla completa al entrar. Para volver: `reel-ops rollback 4 4 --yes`.
+  - **Carrusel de productos arriba (en vivo 20:34 UTC):** el mismo mecanismo de bloque principal que el artículo 200.
+    - Es un bloque `vioProducts` en carrusel con slot propio `article-202-vio-top` y 10 productos: 422766, 422761,
+      422764, 421305, 422768, 422760, 422773, 422769, 422762, 421266.
+    - Lo mete un parche de arranque de un solo uso, `favesTopCarouselPatch.ts`, en el api-server. Solo toca el 202 y no
+      hace nada si ya se aplicó.
+    - Con él va el slot explícito en `ArticleRenderer` (`vioBlockSlot`). Los slots `-vio-1…11` no cambian.
+    - Orden en móvil: titular, autor, contador, carrusel, entradilla, foto de cabecera, cuerpo.
+    - Comprobado en vivo con WebKit (iPhone): los 10 ids en orden, la ficha se abre, y `select_item`, `view_item` y
+      `cta_click` llegan al colector con el artículo.
+
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
@@ -138,10 +151,12 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
   pantalla completa, que era lo que había.
 - Segunda posición y con sus productos (Angelo). Las marcas de tiempo y el texto de la sección (noruego) los puse
   yo; Angelo puede cambiarlos.
+- Reel 4 en Standard y carrusel arriba en el 202 (Angelo, 13/12 ~20:20 UTC). Los 10 productos y su orden los elegí yo:
+  los más abiertos del día, alternando marcas.
 
 ## Next session
 
 - Si Michael quiere otro texto para la sección de Chiron, se cambia con el mismo tipo de parche en Replit.
 - Leer la prueba `ab-20261213-hgifbc` cuando cada mitad pase de 100 lectores.
-- Propuesto a Angelo, pendiente de su decisión: carrusel de productos con la oferta justo bajo el titular, y el reel 4
-  en Standard o detrás del carrusel. Con los toques ya llegando, medir mañana cuántos cierran el reel sin más.
+- Mañana (14/12), comparar el porcentaje de visitas que abre un producto antes y después de las 20:34 UTC del 13/12.
+  Antes estaba en el 4,4 %; los artículos anteriores, en el 14–21 %. Mirar también los toques del reel, que ya llegan.
