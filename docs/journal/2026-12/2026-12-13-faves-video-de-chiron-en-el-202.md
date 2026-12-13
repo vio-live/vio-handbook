@@ -143,6 +143,20 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     - Comprobado en vivo con WebKit (iPhone): los 10 ids en orden, la ficha se abre, y `select_item`, `view_item` y
       `cta_click` llegan al colector con el artículo.
 
+- **Foto de cabecera al final y textos recortados (en vivo 20:48 UTC; Angelo eligió «al final del artículo» y los dos
+  textos cortos):**
+  - Hecho con el ajuste por artículo `heroCollage.placement = "end"`. Se conserva en el editor y en el CMS.
+  - Los textos van con un parche de arranque de un solo uso (`favesHeroEndTextsPatch.ts`). Solo cambia si todavía está
+    el texto viejo.
+  - Entradilla nueva: «Se månedens Faves-favoritter i bruk – kun her får du 25 % på Nude Beauty og Vendela Kirsebom,
+    gratis frakt og gave på kjøpet.»
+  - Primer párrafo nuevo: «Noen produkter må rett og slett ses i bruk. I de korte videoene under viser vi månedens
+    favoritter fra NUDE Beauty, Vendela Kirsebom og andre bestselgere hos Faves – og du kan handle dem rett under hver
+    video.»
+  - Comprobado en vivo en iPhone: arriba quedan contador, carrusel, entradilla, párrafo y Shaping Brow Gel. El primer
+    vídeo sube de 1.816 a 1.385 px.
+  - La foto y su pie quedan tras la última sección, antes de «Skrevet av». `og:image` no cambia.
+
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
