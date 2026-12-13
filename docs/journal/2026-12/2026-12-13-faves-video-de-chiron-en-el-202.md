@@ -77,6 +77,31 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     las probadas, en las dos mitades;
   - de paso: en la analítica, «clic» es `select_item` y «ficha vista» es `view_item`. Abrir una ficha manda
     además `cta_click`, que no cuenta como clic.
+- **Prueba A/B del reel 4 decidida a las 20:15 de Oslo** (Angelo: «dejes el que mejor funciona»):
+  - por mitades, 0 compras y 0 carritos en las dos. Por el criterio fijado antes de mirar, gana la pantalla completa;
+  - A, pantalla completa: 64 lectores, 86 % ven un vídeo, 22 s de vídeo por lector, 3,2 vídeos por espectador;
+  - B, vídeo en el artículo: 91 lectores, 48 % ven un vídeo, 11 s, 5,3 vídeos por espectador. En el artículo los
+    vídeos arrancan solos al pasar;
+  - aplicado con `reel-ops set 4 fullscreen-load` y `publish 4`: revisión 4 a las 19:15 UTC, sin prueba y con el tutorial
+    encendido. Para volver atrás: `reel-ops rollback 4 3 --yes`;
+  - comprobado en vivo: abre a pantalla completa aunque se fuerce cualquier mitad, y no sale ningún `experiment_exposure`;
+  - el reparto 64/91 quedó sin investigar; no cambia nada con los resultados empatados a cero.
+- **Los toques del reel no llegan al colector (ningún día):**
+  - el colector no tiene ni un `cta_click` con `cta_location=reel` en la superficie desde el 1/12: ni deslizar, ni
+    play, ni sonido, ni cerrar. Por eso «cambió de vídeo» y «deslizó los productos» salen siempre a 0;
+  - causa: el SDK lanza el toque y lo construye, pero sin el artículo de origen. `tapContext` de `vio-reel.ts` toma
+    `contentId`/`contentTitle` solo de los atributos `vio-content-id`/`vio-content-title`, que el sitio no pone. Los
+    eventos de vídeo usan `attribution()`, que sí los trae de `Vio.attribution(slot)`. El filtro del sitio (la envoltura
+    `hostWrapped` de `analytics.track`) tira todo evento sin artículo ni ranura conocida;
+  - reproducido en WebKit con perfil de iPhone: `reel_close` y `reel_next` llegan a `window` y no sale nada;
+  - arreglo propuesto en el SDK: que el toque tome ranura y artículo de `attribution()` como los vídeos. Hace falta
+    versión nueva, publicación de Angelo y actualizar Replit.
+- **Lectura indirecta de si se pasa de vídeo** (todo el día; casi todo con pantalla completa al cargar):
+  - el primer vídeo lo ven 804 lectores y solo 138 hasta el final; el segundo lo ven 460 (57 %);
+  - la cadena sigue 460, 328, 246, 188, 152, 125, 103, con menos del 15 % de finales en cada vídeo. La mayoría pasa
+    de vídeo por su cuenta, no porque se acabe el anterior;
+  - no se puede separar deslizar de cerrar y bajar por el artículo: eso es lo que dirían los toques perdidos.
+
 ## Decisions
 
 - Prueba A/B (pantalla completa al cargar frente a Standard) y tutorial encendidos en el reel 4 (Angelo, ~18:05 UTC).
