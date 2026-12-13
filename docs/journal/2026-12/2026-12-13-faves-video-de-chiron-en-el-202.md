@@ -94,8 +94,12 @@ segunda posicion, con sus productos?». Es el vídeo de Chiron de la hoja de Mic
     eventos de vídeo usan `attribution()`, que sí los trae de `Vio.attribution(slot)`. El filtro del sitio (la envoltura
     `hostWrapped` de `analytics.track`) tira todo evento sin artículo ni ranura conocida;
   - reproducido en WebKit con perfil de iPhone: `reel_close` y `reel_next` llegan a `window` y no sale nada;
-  - arreglo propuesto en el SDK: que el toque tome ranura y artículo de `attribution()` como los vídeos. Hace falta
-    versión nueva, publicación de Angelo y actualizar Replit.
+  - arreglo en el SDK (Angelo: «Dale»): [vio-web-sdk#238](https://github.com/vio-live/vio-web-sdk/pull/238). El toque toma
+    ranura y artículo de `attribution()` como los vídeos, y los atributos del tag siguen mandando. Dos tests; el
+    primero falla sin el arreglo. Typecheck y build limpios. La suite completa tiene 16 fallos que salen igual en `main`
+    en esta máquina con Node 26 (mock de `fetch` en carrito y Klarna); no hay CI en el repo. Comprobado en vivo antes de
+    escribirlo: el mismo toque con el artículo pasa el filtro del sitio y sin él no;
+  - falta: merge, versión 0.58.1, publicación en npm de Angelo y actualizar Replit.
 - **Lectura indirecta de si se pasa de vídeo** (todo el día; casi todo con pantalla completa al cargar):
   - el primer vídeo lo ven 804 lectores y solo 138 hasta el final; el segundo lo ven 460 (57 %);
   - la cadena sigue 460, 328, 246, 188, 152, 125, 103, con menos del 15 % de finales en cada vídeo. La mayoría pasa
