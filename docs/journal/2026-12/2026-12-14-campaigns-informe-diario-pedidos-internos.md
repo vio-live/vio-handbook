@@ -74,5 +74,35 @@ cuadraba. Lo encontrado:
 
 ## Next session
 
-- El informe del 15/12 a las 06:00 UTC: «hittil» con la nota de los 3 pedidos.
+- El informe del 15/12 a las 06:00 UTC: «hittil» con los 3 pedidos, ahora desde el colector (sin la línea «Inkludert over»).
 - La nota a Michael con la corrección del 13/12 la revisa Angelo antes de enviarse.
+
+## Tarde: el comprador, desmarcado en los datos del colector
+
+> [claude, 2026-12-14] El dashboard de la campaña 10 seguía dando 0 pedidos y 0 % de conversión el 13/12: el embudo,
+> «Over time» y «Articles» leen del colector, que no cuenta nada de un navegador marcado (ADR-0041 §5). Angelo
+> decidió corregir el dato, no la regla («metelo en la data»). Esto sustituye la decisión de la mañana de no
+> reescribir nunca los datos del colector, para este caso.
+
+- **El navegador:** uno solo, encontrado por los checkouts de los `order_paid` de 4154–4156 (sus 3 `add_payment_info`).
+  Tenía 99 eventos, todos `internal = 1`: 66 del 13/12 (1 visita, 23:41–23:54 Oslo) y 33 del 14/12 (1 visita, volvió).
+  No estaba en la lista manual `internal_browsers`. Ninguno de sus eventos traía `vio_internal` en la URL: la marca
+  venía de antes (el SDK la guarda en `localStorage`).
+- **El cambio:** en `vio_production.events` (VM `vio-analytics-ch`, `79.76.61.149`),
+  `ALTER TABLE events UPDATE internal = 0 WHERE client_app_id = 1 AND anon_id = <ese navegador> AND internal = 1`
+  con `mutations_sync = 2`. Mutación cerrada (`is_done 1`, `parts_to_do 0`, sin fallo); 99 filas pasan a `internal 0`; total
+  de la tabla igual (206 950). Antes hubo un ensayo en seco con el mismo script, que solo imprime conteos.
+- **Copia previa:** `/home/ubuntu/backups/events-comprador-4154-4156-antes-de-desmarcar-20261214.jsonl` en esa VM
+  (99 líneas, md5 `61cc143f4e193908333ad5ea3a8570a0`, permisos 600). Para deshacer basta con el `UPDATE` inverso.
+- **Después, colector 13/12:** 1 042 visitas, 48 con clic, 2 a pago, 1 con pedido; 3 compras, 498 kr, 1 sesión
+  compradora; `/orders` devuelve 4154–4156. El dashboard lo enseña en el embudo (Ordered 1, 0,1 % de las visitas),
+  en Vipps (1 pagado) y en Articles (3 pedidos, 498 kr).
+- **El informe diario no los cuenta dos veces:** `notCountedOf` solo suma los pedidos de Commerce que el colector no
+  conoce; ahora los conoce, así que la línea «Inkludert over…» deja de salir y las cifras vienen del colector. El
+  informe del 13/12 ya enviado decía 1 041 visitas; los datos dicen ahora 1 042.
+- **Lo que queda abierto:**
+  - El navegador sigue marcado en el propio teléfono del comprador: si vuelve, sus visitas nuevas no contarán.
+  - Ese día hubo 66 navegadores marcados en la campaña 10, y el 14/12 hay 18. Algunos llegan desde dagbladet.no
+    (6 el 13/12) o desde Facebook (5 el 14/12). Solo 3–4 por día traen la marca en la URL. Probablemente son
+    teléfonos del equipo: sin consentimiento el `anon_id` cambia en cada carga, pero la marca se queda. No está
+    comprobado, y no se ha tocado.
