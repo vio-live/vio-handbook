@@ -439,6 +439,9 @@ Lo que fijaron los agentes al construir la fase 1 y lo que confirmó la prueba d
 - `starts_at` es inclusivo y `ends_at` exclusivo. En el panel, «Ends» es el último día activo y se guarda como el comienzo del día siguiente en Oslo.
 - La API no da nombres de publisher: el panel dice «Publisher #id». Tampoco da ventas ni comisión por día: el resumen pinta clics por día y los totales del rango.
 - Importes siempre en unidades menores con su moneda, por moneda y sin sumar. El CSV los saca como números sin formato.
+- Cierre de mes: `GET /settlements` da a internal `openFrom`, el mes de Oslo de lo más viejo que un cierre se llevaría (ventas aprobadas sin liquidar por `decided_at`, ajustes sin liquidar por `created_at`), o null si no queda nada. El panel solo ofrece meses terminados, posteriores al último cerrado y desde `openFrom`; propone el más viejo y avisa si el elegido se lleva meses anteriores. Con `openFrom` null no ofrece ninguno.
+- El CORS de `/api/*` expone `Content-Disposition`, para que el panel guarde el CSV con el nombre de campaigns: `vio-red-<mes>-<brand|publisher>[-<userId>]-<MONEDA>.csv`.
+- Los motivos de revisión por pedido ilegible (`ORDER_NOT_FOUND`, `NO_CONNECTION`, `ORDER_UNREADABLE`, `PLATFORM_NOT_SUPPORTED`, `BAD_REQUEST`) tienen texto en el panel. El slug del título pasa ø a o, æ a ae y ß a ss (es el `utm_campaign`).
 
 **D8. Plugin Woo (1.1.0):** la cookie lleva Secure solo con `is_ssl()`. Sin Consent API, el seguimiento se permite (decisión 6, provisional) y se puede cortar con el filtro `viosync_red_tracking_allowed`.
 

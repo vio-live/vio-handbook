@@ -28,14 +28,14 @@ Límite que me puse: todo en ramas locales con tests y revisión. **Nada de push
 | Repo | Rama | Commits | Qué |
 |---|---|---|---|
 | `package-database` (kernel) | `feature/vio-red` | d261403, 99b15b9 | Migración `1794400000000-vio-red`: 8 tablas `network_*`, `link_key`, `review_cleared_reason`. Sin publicar. |
-| `vio-campaigns-microservice` | `feature/vio-red` | 20 (7328d75 … 40ba602, más los arreglos finales) | Núcleo de la red, rutas del panel, aprobación diaria (CronJob), liquidación, CSV, contrato con extensions y colector. |
+| `vio-campaigns-microservice` | `feature/vio-red` | 24 (7328d75 … e23f8c9) | Núcleo de la red, rutas del panel, aprobación diaria (CronJob), liquidación, CSV, contrato con extensions y colector. |
 | `vio-analytics` (colector) | `feature/vio-red` | 12 (86db6b9 … 6304dd9) | `vio_click` firmado, `/r/<code>`, `link_clicks` en ClickHouse, lecturas para campaigns, docs de despliegue y rotación. |
 | `vio-extensions-microservice` | `feature/vio-red` | 11 (f27101d … 202ebb7) | Eventos de pedido de Shopify y Woo, `POST /vio-red/order-snapshot`, outbox. |
 | `vio-woocommerce-sync` (plugin) | `feature/vio-red` | c7518c2, 9cb53ff, 4b2535a | 1.1.0 con `Click_Tracker`, apagado por defecto. |
 | `vio-sync` (apps de cliente) | `feature/vio-red-shopify-orders` (sobre `custom/client-app`) | 551067b | `orders/create` y `orders/paid` en los toml de las 6 apps de cliente y la gemela de QA. |
 | `vio-users-microservice` | `feature/vio-red-permisos` | 7e5fa82 | Permisos `network:*` en `account-type.ts`. |
 | `vio-base-api` | `feature/woo-callback-sin-claves-en-log` | 84f6408 | Sacar del log las claves REST del callback de Woo (requisito de D8). |
-| `webapp-vio-commerce` (panel) | `feature/vio-red` | bc95f21 … 5085644, más los arreglos finales | Sección «Vio Red» en `/vio-red` (pieza H): resumen, enlaces, ventas, liquidaciones, programas y títulos. |
+| `webapp-vio-commerce` (panel) | `feature/vio-red` | 12 (bc95f21 … ff85bd0) | Sección «Vio Red» en `/vio-red` (pieza H): resumen, enlaces, ventas, liquidaciones, programas y títulos. |
 
 - **Tests:** en verde en todos los repos. Los únicos fallos ya estaban antes y no son de Vio Red:
   - extensions: `shopify-compensacion` ×2;
@@ -55,6 +55,13 @@ Límite que me puse: todo en ramas locales con tests y revisión. **Nada de push
   Extras: rotación de secretos, y 0 fugas de IP, UA, tokens ni secretos en los logs.
   - **No cubierto:** el proceso real de extensions (Redis, Pub/Sub, relectura GraphQL y recorrido de Shopify), el plugin Woo, la liquidación con ventas reales (diciembre no ha terminado), Firebase real y la UI del panel en vivo.
 - **Arreglo mío tras la ronda:** el panel había vuelto a mostrar el número de pedido al publisher. Su revisor leyó campaigns antes de 500bef4, que lo quita. Se revirtió en el panel (5085644) y el ADR deja fijado que el publisher no lo ve.
+- **Arreglos menores tras la revisión del panel** (agente aparte):
+  - el cierre de mes propone el mes abierto más viejo y avisa si el elegido se lleva meses anteriores. Campaigns da `openFrom` para no proponer meses sin nada que liquidar;
+  - textos para los motivos de revisión de pedidos ilegibles;
+  - nombre del CSV igual que en campaigns, con `Content-Disposition` expuesto en el CORS;
+  - ø, æ y ß en el slug;
+  - comentario y README de campaigns sobre los permisos de users.
+  - Commits: panel 1bccba0, 4f0abc2, eee68a1, 0c07ca5 y ff85bd0; campaigns 1dfb882, c8a197a, d439fdd y e23f8c9.
 - **Docs corregidas:**
   - [arquitectura](../../architecture/vio-commerce.md): las migraciones viven en el kernel, no en base-api;
   - brief de extensions en `~/vio-commerce` (cab6644): los webhooks llegan por Pub/Sub, no por EventBridge;
