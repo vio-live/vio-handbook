@@ -86,7 +86,7 @@ Commerce solo guarda los pedidos que traen `vio_click`, y sin datos del comprado
   - Ya existen `svc-extensions` y `front-commerce`.
   - Hay que crear `svc-campaigns`, `svc-analytics`, `woo-plugin` y `shopify-app`, cada uno con su brief en `briefs/`.
 - **Revisor.** Revisa cada rama con ojo adversario (corrección, seguridad y datos personales) antes de dar una pieza por buena.
-- **Caminante de QA.** Recorre el flujo entero en QA como lo haría un lector real (lección «caminar el flow antes de declarar listo»).
+- **Caminante de QA.** Recorre el flujo entero en QA como lo haría un lector real (regla de Angelo: nada está listo sin recorrerlo entero como el usuario real).
 
 ## 5. Las tandas
 
