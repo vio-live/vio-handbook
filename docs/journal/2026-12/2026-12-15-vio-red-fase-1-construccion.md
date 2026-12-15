@@ -109,3 +109,15 @@ Decisiones de Angelo (ADR-0058, «Pendiente de Angelo», 1-10):
   - cabecera «Tested up to» del plugin;
   - `shopify app config validate` antes de desplegar los toml.
 - Aparte (tarea propuesta, no es de Vio Red): proteger `/woo/auth/callback` de base-api y que `PUT /woo/config` no devuelva las claves.
+
+> [claude, 2026-12-16] A las 22:45 UTC Angelo dio el OK: «abre las PRs y súbelo a QA». Las 10 decisiones siguen
+> abiertas; QA va con los valores provisionales. Esa misma noche:
+> - Las 9 PRs están abiertas.
+> - El colector está mergeado y desplegado en staging.
+> - Las variables de Vio Red están en el `.env` compartido de QA.
+>
+> El resto espera a que QA se encienda (07:30 UTC). Guion y estado:
+> [`handoff/2026-12-16-vio-red-a-qa.md`](../../handoff/2026-12-16-vio-red-a-qa.md).
+>
+> Corrección a la línea de arriba: el kernel no lo publica Angelo. Desde octubre lo publica `kernel-release.yml`
+> (`pkg=all`) en GitHub Actions, y lo puedo lanzar yo.
