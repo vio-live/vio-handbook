@@ -341,9 +341,9 @@ Una venta rechazada por `cancelled` o `unpaid` vuelve a `pending` si después ll
 
 | Servicio | Variables | Dónde |
 |---|---|---|
-| Campaigns | `VIO_RED_CLICK_SECRETS`, `VIO_RED_SNAPSHOT_TOKEN`, `VIO_RED_INTERNAL_TOKEN`, `VIO_RED_ACCEPT_TEST_ORDERS` (solo QA), `EXTENSIONS_URL` | QA: el `.env` del blob, más un commit para que se hornee en la imagen. Prod: el Secret `env-sc-campaigns`. |
+| Campaigns | `VIO_RED_CLICK_SECRETS`, `VIO_RED_SNAPSHOT_TOKEN`, `VIO_RED_INTERNAL_TOKEN`, `VIO_RED_LINK_HOST` (para el `shortUrl` del panel; sin ella avisa al arrancar y `shortUrl` sale null), `ANALYTICS_INTERNAL_TOKEN` (uno de los `INTERNAL_READ_TOKENS` del colector, nunca `INTERNAL_EVENTS_TOKEN`), `VIO_RED_ACCEPT_TEST_ORDERS` (solo QA), `EXTENSIONS_URL` | QA: el `.env` del blob, más un commit para que se hornee en la imagen. Prod: el Secret `env-sc-campaigns`. |
 | Extensions | `CAMPAIGNS_URL=http://campaigns`, `VIO_RED_INTERNAL_TOKEN`, `VIO_RED_ENABLED` | El `.env` del blob de cada entorno |
-| Colector | `LINK_HOST`, `VIO_RED_CLICK_SECRETS`, `LINKS_SNAPSHOT_URL`, `VIO_RED_SNAPSHOT_TOKEN`, `LINKS_CACHE_FILE` | El `.env` de la VM. Todas opcionales: sin ellas `/r/` da 404 y el resto sigue igual. |
+| Colector | `LINK_HOST`, `VIO_RED_CLICK_SECRETS`, `LINKS_SNAPSHOT_URL`, `VIO_RED_SNAPSHOT_TOKEN`, `LINKS_CACHE_FILE`, `LINKS_RATE_LIMIT_MAX` (600 por defecto), `LINKS_RATE_LIMIT_WINDOW_MS` | El `.env` de la VM. Todas opcionales: sin ellas `/r/` da 404 y el resto sigue igual. A medias o mal escritas, el colector arranca y sigue ingiriendo eventos con Vio Red apagado: una línea de error con los nombres de las variables (nunca los valores) y el motivo en `/health` (`links.reason`). `LINKS_SNAPSHOT_URL` en https (http solo a localhost), sin usuario ni contraseña. |
 
 **Orden:**
 1. Kernel: migración y publicación.
@@ -359,6 +359,89 @@ Una venta rechazada por `cancelled` o `unpaid` vuelve a `pending` si después ll
 
 **Prod:** solo con el OK de Angelo, paso a paso. Antes de Woo, el log de base-api tiene que estar arreglado (D8).
 
+## Contrato fijado durante la construcción (15/12)
+
+Lo que fijaron los agentes al construir la fase 1 y lo que confirmó la prueba de punta a punta en local. Donde no coincida con el texto de arriba, manda esto. Ramas y commits: [journal del 15/12](../journal/2026-12/2026-12-15-vio-red-fase-1-construccion.md).
+
+**D2. Modelo de datos** (kernel, migración `1794400000000-vio-red`, sin publicar):
+- `network_link.link_key`: `char(64)` ascii_bin, NOT NULL, única. Es el SHA-256 en hex minúscula de `${programId}|${titleId}|${norm(articleUrl)}|${norm(destinationUrl)}`.
+  - `norm(u)` parte de `new URL(u)`: esquema y host en minúsculas, host sin `www.`, sin fragmento, ruta sin barra final salvo `/`, query tal cual.
+  - La calcula campaigns. Vector de prueba: programa 7, título 3, `HTTPS://WWW.News.Example.com/a/1/?utm=X&b=2#top` y `https://www.shop.example.com` dan `196998ca6663bbe32e65f4e0d1593136ea6f5270da1ddb38d849c2b52f1a5a3d`.
+- `network_sale.review_cleared_reason`: `varchar(64)` NULL. El motivo de revisión de clic (`click_not_found`, `click_bot`, `click_internal`) que el equipo resolvió con `clear`.
+- `network_sale_adjustment.reason` admite `manual_reject_after_settlement` (ver D11).
+- `network_program.commission_value`: `decimal(10,4)`. Con `percent`, en puntos (10 = 10 %). Con `fixed`, en unidades **mayores** de `commission_currency` (50 = 50,00 NOK). Lo que calcula la venta (`*_minor`, `*_delta`) va en unidades menores; con `fixed`, la comisión en menores es `commission_value` × 10^decimales de la moneda.
+- `network_event_outbox.payload`: un evento (`snapshot`, `paid`, `cancelled`, `refunded`; `brandUserId` puede ser null solo en Shopify) o `{kind:'shopify_refresh', shop, orderGid, brandUserId|null}`. Nunca datos del comprador.
+- Desvíos del borrador:
+  - En `network_sale` el programa y el enlace admiten NULL: una venta rechazada puede no tener ninguno.
+  - Claves únicas de más: `network_title.slug`, `network_settlement.month`, `network_sale_adjustment(sale_id, refund_id)` y `network_journey_check(shop, order_gid)`.
+  - `claimed_until` tiene por defecto `'1970-01-01'`.
+  - `code` y `click_id` van en `ascii_bin`, para distinguir mayúsculas.
+  - `lines` es palabra reservada en MySQL y va entre comillas invertidas.
+  - El driver devuelve BIGINT y DECIMAL como texto; campaigns los convierte.
+
+**D3. Enlaces:**
+- Una combinación (programa, título, artículo, destino) es única por `link_key` en la base, sin cerrojo en proceso.
+- `POST /links` de una combinación que ya existe responde 200 con el enlace tal cual (pausado incluido) y `existing:true`. Uno nuevo responde 201 con `existing:false`. Si el INSERT choca, campaigns relee por la clave.
+- El destino es https, sin usuario, contraseña ni puerto propio, con el host exacto en `destination_hosts`. El colector aplica la misma regla al redirigir: si un destino no la cumple, `/r/` da 404.
+- Los hosts de `destination_hosts` y `domains` solo llevan `[a-z0-9.-]`; los internacionales, en punycode. Si no, 400 `INVALID_PROGRAM` o `INVALID_TITLE`.
+
+**D4. Secretos de `vio_click`:**
+- Las mismas reglas en campaigns y en el colector: kid de un carácter `[0-9a-z]`, secreto de 16 caracteres o más, sin kids repetidos.
+- Campaigns ignora una entrada inválida y avisa al arrancar con su posición y su kid, nunca el secreto. Sin ningún secreto válido, un snapshot que crearía una venta recibe 503 `VIO_RED_NOT_CONFIGURED` (extensions reintenta). Los eventos sobre ventas que ya existen siguen.
+- El colector, con una entrada inválida, apaga Vio Red (ver D13).
+- **Rotación:**
+  1. Se añade `kid:secreto`, con un kid nunca usado, a la lista de campaigns y se despliega.
+  2. Se pone primero en la del colector, con el viejo detrás.
+  - La firma se verifica al crear la venta, que puede llegar días después del pedido (recorrido de Shopify hasta 72 h, outbox de Woo con reintentos). Por eso campaigns conserva el kid viejo al menos la ventana de atribución más 14 días. Lo más simple es no quitarlo nunca, salvo filtración.
+  - Quitar un kid deja en `invalid_click` (final) las ventas pendientes de sus clics. Un kid no se reutiliza con otro secreto.
+  - La prueba de punta a punta lo confirmó: el colector firma con el kid nuevo, campaigns verifica con su segundo secreto y la venta se aprueba.
+
+**D5. Colector:**
+- Una instantánea de enlaces vacía (200 sin enlaces, o con todos descartados) no reemplaza una que los tiene, ni en memoria ni en `LINKS_CACHE_FILE`. Se registra un warn y sube `emptyRefused` en `/health`. Motivo: los enlaces se pausan, nunca se borran.
+- Toda petición a `/r`, `/r/` o `/r/…`, con cualquier método (OPTIONS y 404 incluidos), se registra sin IP ni query y a nivel warn como mínimo. Se hace con un `childLoggerFactory` global, no por ruta.
+- `GET /v1/stats/network/clicks` responde `{range:{from,to,tz}, by, filters, clicks, rows}`. Campaigns exige que el eco (`range`, `by`, `filters`) sea lo pedido; si no, los clics salen null. `by=link` devuelve como mucho 5000 enlaces, ordenados por clics.
+- `GET /v1/stats/network/click?click_id=…` responde `{exists, isBot, internal}`.
+
+**D5 y D6. Rutas entre servicios:** `GET /api/vio-red/links-snapshot` y `GET /internal/vio-red/shops` responden 503 `VIO_RED_NOT_READY` si falta una tabla o una columna de la red, nunca 200 con lista vacía. Con el esquema presente y sin filas, 200 con lista vacía.
+
+**D6. Eventos de pedido:**
+- `POST /internal/vio-red/order-events` recibe **un evento por llamada**: el cuerpo es el evento, nunca `{events:[...]}`.
+- Normalización de la tienda, igual en extensions y campaigns y probada con el fixture compartido `vio-red-contract.json` (sección `shopNormalization`), del que campaigns tiene una copia byte a byte:
+  - sin esquema, host en minúsculas y sin `www.`, con el puerto si lo tiene;
+  - el path conserva sus mayúsculas y pierde la barra final; fuera query y fragmento.
+  - Ejemplos: `https://WWW.Shop.Example/` → `shop.example`; `https://shop.example/Tienda/` → `shop.example/Tienda`; `http://shop.example:8080/es` → `shop.example:8080/es`.
+- La marca de cada evento Shopify (vía rápida, paid, cancelled, refunds, recorrido) es la que da `/shops` de campaigns para (plataforma, tienda). La conexión solo sirve para leer la tienda. Si la lista da dos marcas para una tienda, no se manda nada y se registra `ambiguous_brand`.
+- `refunds/create` y `orders/cancelled` de Shopify comparten el mensaje de Pub/Sub con el camino de Vio, así que la rama de Vio Red **nunca hace nack**: lo que campaigns no recibe va a `network_event_outbox`. Un reembolso sin líneas cuya relectura falla deja una entrada `shopify_refresh`. `orders/create` y `orders/paid` son solo de Vio Red y sí hacen nack si campaigns falla.
+- Drenado del outbox: cada entrada se revisa contra la lista de tiendas. Sin lista, espera; tienda no listada, se descarta; sin marca, toma la de la lista. El lease es de 15 minutos.
+
+**D7. Shopify:**
+- `orders/paid` hace primero lo mismo que `orders/create` (descarta pedidos de Vio; con clic manda el snapshot, sin él guarda la fila del recorrido) y después manda `paid`. Así no importa que Shopify agrupe o pierda uno de los dos webhooks.
+- La relectura de un pedido se hace por partes, hasta 480 líneas y menos de 50 reembolsos. Por encima, el pedido es ilegible (`ORDER_UNREADABLE`).
+
+**D10. Aprobación:**
+- `POST /vio-red/order-snapshot` (extensions) responde 200 con el snapshot tal cual. Errores, como `{code}`:
+  - permanentes, que pasan la venta a `needs_review` con ese código y no se vuelven a pedir: 400 `BAD_REQUEST`, 404 `ORDER_NOT_FOUND`, 404 `NO_CONNECTION`, 422 `ORDER_UNREADABLE`, 501 `PLATFORM_NOT_SUPPORTED`;
+  - transitorio, que difiere la venta: 502 `SHOP_UNAVAILABLE`;
+  - un 404 sin `code` significa que la ruta no está desplegada.
+- La aprobación agrupa por (plataforma, tienda): en serie dentro de cada tienda y 4 tiendas en paralelo como mucho. Cada snapshot espera hasta 90 s y se aprueba en lotes de 100.
+- Si la venta tiene en `review_cleared_reason` el mismo motivo de clic, no se vuelve a marcar. Los demás motivos, sí.
+- Los clics de bot o internos que salen del colector se rechazan al crear la venta (`invalid_click`, `test_order`). El paso 2 (`click_bot`, `click_internal` → `needs_review`) solo salta si ClickHouse contradice las marcas del id. En QA, con `VIO_RED_ACCEPT_TEST_ORDERS`, el clic interno se acepta y la venta se aprueba con `test=1`.
+
+**D11. Rechazo manual de una venta ya liquidada** (ya no es 409 `SALE_SETTLED`):
+- La venta pasa a `rejected/manual`. Sus importes y su `decided_at` se quedan como se cerraron.
+- Se crea un ajuste `manual_reject_after_settlement` con lo que quedaba, en negativo, que entra en el cierre siguiente. Ningún evento posterior mueve la venta.
+
+**D12. Panel** (`webapp-vio-commerce`, ruta `/vio-red`, sección `network` en la matriz de acceso, grupo Publishing):
+- `network:read` (marca, publisher, internal) ve la sección; `network:links` (publisher, internal) crea, pausa y reactiva enlaces; `network:manage` (solo internal) lleva programas, títulos, revisión, rechazo, cierre y CSV. Los mismos permisos están en campaigns y en users (`account-type.ts`, mismo orden). `ROLE_FEATURES` de vio-backend no los tiene: la fase 1 no gatea por ahí.
+- Sin sondeo previo: un 404 sin `code` de `/api/vio-red` oculta la sección en esa carga de página.
+- La venta del publisher **no** lleva `shopOrderId`; la de internal lleva además `reviewClearedReason`.
+- `POST /programs` y `/titles` exigen que `publisherUserId` sea una cuenta con rol publisher activo; si no, 422 `PUBLISHER_NOT_FOUND`. Un PATCH es parcial: no cambia el dueño, y null borra una fecha.
+- `starts_at` es inclusivo y `ends_at` exclusivo. En el panel, «Ends» es el último día activo y se guarda como el comienzo del día siguiente en Oslo.
+- La API no da nombres de publisher: el panel dice «Publisher #id». Tampoco da ventas ni comisión por día: el resumen pinta clics por día y los totales del rango.
+- Importes siempre en unidades menores con su moneda, por moneda y sin sumar. El CSV los saca como números sin formato.
+
+**D8. Plugin Woo (1.1.0):** la cookie lleva Secure solo con `is_ssl()`. Sin Consent API, el seguimiento se permite (decisión 6, provisional) y se puede cortar con el filtro `viosync_red_tracking_allowed`.
+
 ## Pendiente de Angelo
 
 1. Nivel de piloto automático: push, PRs, merge a develop y QA.
@@ -370,6 +453,7 @@ Una venta rechazada por `cancelled` o `unpaid` vuelve a `pending` si después ll
 7. `orders/create`: solo Villoid y Careless, o las 6 apps de cliente.
 8. Quién corre las migraciones del kernel en QA y en prod.
 9. La regla de otra red después del clic: provisionalmente, la venta se rechaza con `other_network`.
+10. Qué ve el publisher de cada venta. Hoy ve plataforma, tienda, fecha, base, líneas (producto, cantidad y precio neto) y su comisión, sin número de pedido. Las líneas dejan ver precios y unidades de la marca. El CSV de liquidación por publisher (ruta interna) sí lleva `shop_order_id`: hay que quitarlo si ese CSV se le entrega al publisher.
 
 ## Consecuencias
 
@@ -383,8 +467,8 @@ Una venta rechazada por `cancelled` o `unpaid` vuelve a `pending` si después ll
   - En Shopify la ventana es de 30 días como máximo y se reinicia con cada pedido.
   - El colector es un único proceso en el camino del lector.
   - En Woo, quien tenga las claves REST de la tienda puede fabricar meta.
-- **Documentación desfasada que hay que corregir:**
-  - `architecture/vio-commerce.md` (el esquema está en el kernel).
-  - Cabecera de `vio-client-dev.toml` y `docs/CUSTOM-APP.md:122`.
-  - `infra/README.md` y `DESPLIEGUE.md` del colector.
-  - Brief de extensions (todavía dice EventBridge).
+- **Documentación desfasada** (estado al 15/12):
+  - `architecture/vio-commerce.md` (el esquema está en el kernel): corregido.
+  - Brief de extensions (decía EventBridge): corregido en `~/vio-commerce/briefs/extensions.md`.
+  - `README.md` y `docs/DESPLIEGUE.md` del colector: los actualiza la rama `feature/vio-red` de analytics (9c4053a, b7b71a3). `infra/README.md` solo describe Terraform y no hace falta tocarlo.
+  - Cabecera de `vio-client-dev.toml` y `docs/CUSTOM-APP.md` de vio-sync: corregidos en la rama `feature/vio-red-shopify-orders` (551067b). Esa rama suscribe las 6 apps de cliente; si la decisión 7 deja solo algunas, se quitan los bloques de las demás. Cada config de cliente nueva tiene que copiar el bloque `vio-red-orders`.

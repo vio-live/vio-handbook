@@ -133,6 +133,13 @@ hay drift de versión** — la mayoría en `1.0.212`, pero `extensions` en `1.0.
 > **BD compartida, NO database-per-service.** Todos los servicios apuntan a la **misma MySQL**;
 > las entities/repos viven en `@reachu/database` y el **schema canónico (~54 entities) +
 > migraciones** vive en `base-api`. Los microservicios no declaran `@Entity` propias.
+>
+> [claude, 2026-12-15] **Corrección:** las migraciones de `base-api` se pararon en 2022
+> (`src/migrations`, la última es de marzo de 2022). Hoy las entities **y las migraciones** viven en el kernel
+> `package-database` (`@vio-/database`, `src/migrations/`, más de 200 archivos, con su copia en SQL plano en
+> `src/migrations/sql/`). Una tabla nueva se crea ahí y se publica con el kernel
+> ([ADR-0011](../decisions/0011-kernel-en-npm-de-vio.md)). Ejemplo: las 8 tablas `network_*` de Vio Red
+> ([ADR-0058](../decisions/0058-vio-red-red-de-afiliados-fase-1.md)), migración `1794400000000-vio-red`.
 
 ---
 
