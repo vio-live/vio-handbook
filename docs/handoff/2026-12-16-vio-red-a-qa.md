@@ -21,15 +21,15 @@ Contrato y decisiones: [ADR-0058](../decisions/0058-vio-red-red-de-afiliados-fas
 
 | Repo | PR | Base | Estado |
 |---|---|---|---|
-| package-database | [#45](https://github.com/vio-live/package-database/pull/45) | develop | abierta |
-| vio-campaigns-microservice | [#83](https://github.com/vio-live/vio-campaigns-microservice/pull/83) | develop | abierta |
+| package-database | [#45](https://github.com/vio-live/package-database/pull/45) | develop | mergeada el 16/12; kernel 1.0.302 |
+| vio-campaigns-microservice | [#83](https://github.com/vio-live/vio-campaigns-microservice/pull/83) | develop | mergeada el 16/12 |
 | vio-analytics | [#55](https://github.com/vio-live/vio-analytics/pull/55) | main | **mergeada** (`fb68f3d`, CI verde) |
-| vio-extensions-microservice | [#98](https://github.com/vio-live/vio-extensions-microservice/pull/98) | develop | abierta |
-| vio-users-microservice | [#34](https://github.com/vio-live/vio-users-microservice/pull/34) | develop | abierta |
-| vio-base-api | [#78](https://github.com/vio-live/vio-base-api/pull/78) | develop | abierta |
-| webapp-vio-commerce | [#136](https://github.com/vio-live/webapp-vio-commerce/pull/136) | develop | abierta (preview de Vercel en verde) |
+| vio-extensions-microservice | [#98](https://github.com/vio-live/vio-extensions-microservice/pull/98) | develop | mergeada el 16/12 |
+| vio-users-microservice | [#34](https://github.com/vio-live/vio-users-microservice/pull/34) | develop | mergeada el 16/12 |
+| vio-base-api | [#78](https://github.com/vio-live/vio-base-api/pull/78) | develop | mergeada el 16/12 |
+| webapp-vio-commerce | [#136](https://github.com/vio-live/webapp-vio-commerce/pull/136) | develop | mergeada el 16/12 (dashboard-staging) |
 | vio-woocommerce-sync | [#3](https://github.com/vio-live/vio-woocommerce-sync/pull/3) | main | abierta; **sin tag**: un tag publica en WordPress.org |
-| vio-shopify-sync | [#143](https://github.com/vio-live/vio-shopify-sync/pull/143) | custom/client-app | abierta |
+| vio-shopify-sync | [#143](https://github.com/vio-live/vio-shopify-sync/pull/143) + [#144](https://github.com/vio-live/vio-shopify-sync/pull/144) | custom/client-app | mergeadas el 16/12; solo desplegada la gemela de QA |
 
 **Colector de staging** (`events-staging.vio.live`, VM 129.151.196.99), con su `docs/DESPLIEGUE.md`:
 - Desplegado `fb68f3d`.
@@ -63,6 +63,49 @@ construir):
 - `ANALYTICS_INTERNAL_TOKEN` del blob es el token **completo** del colector de staging, puesto por Miguel el 20/10 para
   el espejo de compensaciones. Sirve para las lecturas de Vio Red. En prod, campaigns tiene que llevar uno de solo
   lectura (`INTERNAL_READ_TOKENS`).
+
+## Hecho el 16/12 con QA encendido (09:24–10:10 UTC)
+
+Angelo: «dale hoy».
+
+1. **Migración** en la MySQL de QA a las 09:25, con el script de abajo. La salida fue exactamente la esperada: las 8
+   tablas y la fila `VioRed1794400000000` en `migrations`.
+2. **Micros mergeados a `develop`**, todos con su `CI/CD` en verde:
+   - users #34, base-api #78 y campaigns #83, a las 09:25;
+   - extensions #98, a las 09:34, con campaigns ya arriba.
+3. **Comprobado en QA:**
+   - **campaigns:**
+     - la instantánea de enlaces contesta 200 con `links: []`, y 401 sin token;
+     - `/internal/vio-red/shops`, desde un pod, contesta 200 con `[]`;
+     - `/internal/vio-red/approve` contesta 403 `INTERNAL_ONLY` desde fuera;
+     - el CronJob `campaigns-vio-red-approve` corre a las `30 8 * * 1-5`.
+   - **extensions:** escribe `[vioRed] on, campaigns at http://campaigns` y Redis conecta.
+   - **El colector de staging** leyó la instantánea de campaigns a las 09:35.
+4. **Kernel:**
+   - #45 mergeado con `[skip ci]`, y `pkg=all` (run 49766531059) publicó los 7 paquetes en la **1.0.302** con su tag.
+   - Ojo: ya existía una **1.0.301 a medias** (4 paquetes) del 11/12, que el freno paró por las migraciones de
+     package-database#43/#44. Esas migraciones ya estaban en QA y en prod, así que la 1.0.302 lleva las dos tandas.
+   - El freno retuvo los bumps, como debía. Despachados a mano a los 12 micros entre las 09:46 y las 09:50, con 20 s
+     entre uno y otro. Los 12 pinan la 1.0.302 en `develop`, desplegaron en verde, tienen 0 reinicios y ningún
+     `Unknown column`, `Cannot find module` ni `QueryFailedError` al arrancar.
+5. **Panel:** webapp #136 mergeado. En Vercel, `develop` despliega al entorno `staging`, que es
+   `dashboard-staging.ecom.vio.live`. El despliegue está en Ready. Falta verlo con sesión iniciada.
+6. **App gemela de QA:**
+   - vio-shopify-sync #143 mergeado.
+   - El primer deploy de `vio-client-dev` falló: «Webhook subscription names must be unique». Shopify crea una
+     suscripción por topic, y el bloque con dos topics y un solo nombre da dos iguales. `config validate` no lo detecta.
+   - Arreglado en [#144](https://github.com/vio-live/vio-shopify-sync/pull/144) (mergeado): dos bloques,
+     `vio-red-orders-create` y `vio-red-orders-paid`, en los 7 toml.
+   - Desplegada la versión `vio-client-dev-vio-red-1` **solo** en la gemela.
+
+**Para prod, más adelante:**
+- `develop` de los 12 micros ya lleva el kernel 1.0.302, con las entidades de Vio Red. No rompe nada sin las tablas:
+  - campaigns contesta 503 `VIO_RED_NOT_READY`;
+  - extensions está apagado sin `VIO_RED_ENABLED`.
+- Aun así, la migración de Vio Red en prod va antes de encenderlo, como cualquier otra.
+
+**Queda la prueba de punta a punta (punto 7 del guion).** Necesita a Angelo para dos cosas: iniciar sesión en el panel
+y meter la contraseña de la tienda de desarrollo.
 
 ## Guion con QA encendido (desde ~07:55 UTC)
 
@@ -144,7 +187,7 @@ Va después, porque los micros no lo necesitan para compilar: usan SQL propio.
 1. Mergear #45 con `[skip ci]` en el título del merge:
    `gh pr merge 45 --repo vio-live/package-database --merge --subject "Merge pull request #45 from vio-live/feature/vio-red [skip ci]"`.
 2. `gh workflow run 350049503 --repo vio-live/package-database --ref develop -f pkg=all`.
-3. Seguir el run hasta que publique los 7 paquetes en la 1.0.301 con su tag. **No cancelarlo.**
+3. Seguir el run hasta que publique los 7 paquetes con su tag. **No cancelarlo.** (Salió la 1.0.302: ver arriba.)
 4. El freno de migraciones no despacha los bumps. Con la migración ya aplicada, despacharlos a mano a los 12 micros:
 
 ```bash
@@ -152,11 +195,11 @@ for r in vio-users-microservice vio-tracking-microservice vio-template-microserv
          vio-products-microservice vio-payment-processors-microservice vio-orders-microservice \
          vio-middleware-microservice vio-extensions-microservice vio-collection-microservice \
          vio-api-microservice vio-campaigns-microservice; do
-  gh api repos/vio-live/$r/dispatches -f event_type=kernel-published -f 'client_payload[version]=1.0.301'
+  gh api repos/vio-live/$r/dispatches -f event_type=kernel-published -f 'client_payload[version]=1.0.302'
 done
 ```
 
-5. Comprobar que el `develop` de cada micro pina la 1.0.301 y que los 12 despliegan.
+5. Comprobar que el `develop` de cada micro pina la versión nueva y que los 12 despliegan.
 
 ### 5. Panel
 
@@ -168,7 +211,7 @@ done
 
 1. Mergear #143 a `custom/client-app`.
 2. Desplegar **solo** `vio-client-dev`, que va al Pub/Sub de QA:
-   `shopify app deploy --config vio-client-dev --allow-updates`.
+   `shopify app deploy --config vio-client-dev --allow-updates` (hecho, tras el arreglo de #144).
 
 Las seis apps de cliente son producción. No se tocan: además, falta la decisión 7 del ADR (dos apps o las seis).
 
