@@ -79,8 +79,8 @@ az containerapp job list -g rg-vio-qa-sc \
 az containerapp job execution list -g rg-vio-qa-sc -n job-qa-sc-aks-stop -o table
 # correr a mano
 az containerapp job start -g rg-vio-qa-sc -n job-qa-sc-aks-start
-# logs
-az monitor log-analytics query -w $(az monitor log-analytics workspace show -g qa -n log-qa-ops --query customerId -o tsv) \
+# logs (el workspace es log-qa-sc-ops en rg-vio-qa-sc, NO log-qa-ops en el RG qa)
+az monitor log-analytics query -w $(az monitor log-analytics workspace show -g rg-vio-qa-sc -n log-qa-sc-ops --query customerId -o tsv) \
   --analytics-query "ContainerAppConsoleLogs_CL | where ContainerJobName_s startswith 'job-qa-aks' | project TimeGenerated, ContainerJobName_s, Log_s | order by TimeGenerated desc | take 20"
 ```
 
@@ -155,8 +155,11 @@ La identidad `id-qa-aks-scheduler` tiene el rol custom **`MySQL Start-Stop (vio-
 
 ## Pendiente
 
-- Sigue sin haber alerta si un job falla: hay que mirar el historial a mano
-  (`az containerapp job execution list`).
+- **Sigue sin haber alerta si un job falla, y el 18/12 costó cuatro horas**: `job-qa-sc-mysql-start`
+  falló a las 07:45 UTC, el cluster arrancó igual (los jobs son independientes y el de AKS no mira
+  si la base quedó lista) y staging estuvo medio caído hasta las 11:40, cuando se miró por
+  casualidad. Hay que mirar el historial a mano con `az containerapp job execution list`.
+  Ver el [journal del 18/12](../journal/2026-12/2026-12-18-la-base-de-staging-no-arranca-internalservererror.md).
 - **Al cambiar la hora a verano (último domingo de marzo) hay que bajar los cuatro cron una hora**,
   y al volver a invierno (último domingo de octubre) subirlos. No hay nada automático que lo haga;
   el síntoma de olvidarlo es que todo sale `Succeeded` pero a la hora local equivocada. **Al moverlos,
